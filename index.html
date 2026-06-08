@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Issue Repository</title>
+<style>
+body{font-family:Arial,sans-serif;margin:20px;background:#f5f5f5}
+.container{max-width:1100px;margin:auto}
+.card{background:#fff;padding:16px;border-radius:8px;margin-bottom:16px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+input,textarea,select{width:100%;padding:8px;margin:6px 0}
+button{padding:10px 14px;cursor:pointer}
+.issue{border:1px solid #ddd;padding:12px;margin-top:10px;border-radius:6px}
+img{max-width:250px;display:block;margin-top:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>My Issue Repository</h1>
+
+<div class="card">
+<h2>Add New Issue</h2>
+<input id="title" placeholder="Issue Title">
+<div class="row">
+<select id="category">
+<option>SQL</option>
+<option>PL/SQL</option>
+<option>Oracle</option>
+<option>IFS</option>
+<option>API</option>
+<option>Other</option>
+</select>
+<input id="tags" placeholder="Tags (comma separated)">
+</div>
+<textarea id="description" placeholder="Issue Description"></textarea>
+<textarea id="error" placeholder="Error Message"></textarea>
+<textarea id="solution" placeholder="Solution"></textarea>
+<input type="file" id="image" accept="image/*">
+<button onclick="saveIssue()">Save Issue</button>
+</div>
+
+<div class="card">
+<h2>Search Issues</h2>
+<input id="search" placeholder="Search title, category, tags, error..." oninput="renderIssues()">
+</div>
+
+<div class="card">
+<h2>Saved Issues</h2>
+<div id="issues"></div>
+</div>
+</div>
+
+<script>
+function getIssues(){
+ return JSON.parse(localStorage.getItem("issues") || "[]");
+}
+
+function saveIssue(){
+ const file = document.getElementById("image").files[0];
+ const reader = new FileReader();
+
+ reader.onload = function(){
+   const issues = getIssues();
+   issues.unshift({
+      title:title.value,
+      category:category.value,
+      tags:tags.value,
+      description:description.value,
+      error:error.value,
+      solution:solution.value,
+      image:file ? reader.result : "",
+      created:new Date().toLocaleString()
+   });
+   localStorage.setItem("issues", JSON.stringify(issues));
+   document.querySelectorAll("input, textarea").forEach(x=>{if(x.type!="file")x.value=""});
+   image.value="";
+   renderIssues();
+ };
+
+ if(file) reader.readAsDataURL(file);
+ else reader.onload();
+}
+
+function renderIssues(){
+ const q = search.value.toLowerCase();
+ const issues = getIssues().filter(i =>
+   Object.values(i).join(" ").toLowerCase().includes(q)
+ );
+
+ issuesDiv.innerHTML = issues.map((i,idx)=>`
+ <div class="issue">
+   <h3>${i.title}</h3>
+   <b>Category:</b> ${i.category}<br>
+   <b>Tags:</b> ${i.tags}<br>
+   <b>Date:</b> ${i.created}<br><br>
+   <b>Description:</b><br>${i.description}<br><br>
+   <b>Error:</b><br>${i.error}<br><br>
+   <b>Solution:</b><br>${i.solution}
+   ${i.image ? `<img src="${i.image}">` : ""}
+   <br><button onclick="deleteIssue(${idx})">Delete</button>
+ </div>`).join("");
+}
+
+function deleteIssue(index){
+ let issues = getIssues();
+ issues.splice(index,1);
+ localStorage.setItem("issues", JSON.stringify(issues));
+ renderIssues();
+}
+
+const issuesDiv = document.getElementById("issues");
+renderIssues();
+</script>
+</body>
+</html>
