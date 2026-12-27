@@ -1,0 +1,2845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Complete Oracle PL/SQL developer guide with detailed concepts, syntax, examples and IFS Cloud topics.">
+<title>Complete Oracle PL/SQL Developer Guide</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#182230;--muted:#667085;--line:#e4e9f0;--blue:#2457a7;--blue2:#eaf1ff;--code:#111827}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 Inter,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{max-width:1500px;margin:auto;padding:13px 24px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:750;color:#17365d;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.2}
+.search{margin-left:auto;max-width:430px;width:100%;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 14px 11px 38px;font:inherit;background:#f9fafb;outline:none}.search input:focus{border-color:#7aa2e8;box-shadow:0 0 0 3px #2457a71c}.search span{position:absolute;left:13px;top:8px;color:var(--muted)}
+.layout{max-width:1500px;margin:24px auto;padding:0 24px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 14px}
+.nav-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750;margin:0 8px 12px}
+aside a{display:block;text-decoration:none;color:#475467;padding:6px 9px;border-radius:7px;font-size:12.5px;line-height:1.4}aside a:hover{background:var(--blue2);color:var(--blue)}aside .toc-part{font-weight:750;color:#17365d;margin-top:9px;font-size:13px}aside .toc-topic{padding-left:17px}
+main{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,54px);box-shadow:0 8px 30px #18223008}
+.hero{padding:28px 30px;margin:-8px -8px 30px;background:linear-gradient(125deg,#edf4ff,#f7fbff 58%,#effaf5);border:1px solid #dce8f8;border-radius:14px}
+.eyebrow{color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.2;color:#17365d;margin:8px 0 10px} .hero p{margin:0;color:#526174;max-width:760px}
+h1:not(:first-child){font-size:25px;margin:48px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+h2{font-size:20px;line-height:1.35;margin:32px 0 12px;color:#1f4e79}h3{font-size:16px;margin:23px 0 8px;color:#245b86}
+p{margin:8px 0 13px}ul,ol{padding-left:24px}li{margin:4px 0}
+pre{background:var(--code);color:#e5e7eb;border-radius:10px;padding:17px 19px;overflow:auto;font:12.5px/1.6 Consolas,Monaco,monospace;margin:13px 0 19px;tab-size:4}pre code{white-space:pre}
+code{font-family:Consolas,Monaco,monospace;font-size:.92em;background:#eef2f7;color:#17365d;padding:2px 5px;border-radius:4px}pre code{background:none;color:inherit;padding:0}
+.table-wrap{overflow-x:auto;margin:13px 0 20px;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+th{background:#eaf1fa;color:#17365d;text-align:left;font-weight:750}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#fafbfd}
+a{color:var(--blue)}#no-results{display:none;padding:24px;background:#fff8e8;border-radius:10px;color:#754c00}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:260px}.topbar{flex-wrap:wrap}.search{order:3;max-width:none}}
+@media(max-width:560px){.layout{padding:0 10px;margin:12px auto}main{padding:20px 16px}.hero{padding:20px;margin:0 0 24px}.brand{white-space:normal}}
+@media print{header,aside,.search{display:none}.layout{display:block;margin:0;padding:0}main{border:0;box-shadow:none;padding:0}body{background:white}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header><div class="topbar"><div class="brand">PL/SQL DEVELOPER GUIDE<small>Beginner to advanced technical reference</small></div>
+<label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search concepts, keywords or examples…"></label></div></header>
+<div class="layout"><aside><div class="nav-title">Contents</div><a class="toc-part" href="#how-to-use-this-guide">How to use this guide</a>
+<a class="toc-part" href="#1-pl-sql-learning-roadmap">1. PL/SQL Learning Roadmap</a>
+<a class="toc-part" href="#part-1-pl-sql-fundamentals">PART 1 – PL/SQL FUNDAMENTALS</a>
+<a class="toc-topic" href="#2-introduction-to-pl-sql">2. Introduction to PL/SQL</a>
+<a class="toc-topic" href="#2-1-what-is-pl-sql">2.1 What is PL/SQL?</a>
+<a class="toc-topic" href="#2-2-advantages-of-pl-sql">2.2 Advantages of PL/SQL</a>
+<a class="toc-topic" href="#2-3-pl-sql-architecture">2.3 PL/SQL architecture</a>
+<a class="toc-topic" href="#3-pl-sql-block-structure">3. PL/SQL Block Structure</a>
+<a class="toc-topic" href="#3-1-anonymous-block">3.1 Anonymous block</a>
+<a class="toc-topic" href="#3-2-nested-block">3.2 Nested block</a>
+<a class="toc-topic" href="#4-variables-in-pl-sql">4. Variables in PL/SQL</a>
+<a class="toc-topic" href="#4-1-variable-declaration">4.1 Variable declaration</a>
+<a class="toc-topic" href="#4-2-variable-initialization">4.2 Variable initialization</a>
+<a class="toc-topic" href="#4-3-assignment-operator">4.3 Assignment operator</a>
+<a class="toc-topic" href="#4-4-constants">4.4 Constants</a>
+<a class="toc-topic" href="#4-5-variable-scope">4.5 Variable scope</a>
+<a class="toc-topic" href="#5-pl-sql-data-types">5. PL/SQL Data Types</a>
+<a class="toc-topic" href="#5-1-numeric-data-types">5.1 Numeric data types</a>
+<a class="toc-topic" href="#5-2-character-data-types">5.2 Character data types</a>
+<a class="toc-topic" href="#5-3-date-and-time-data-types">5.3 Date and time data types</a>
+<a class="toc-topic" href="#5-4-boolean-data-type">5.4 Boolean data type</a>
+<a class="toc-topic" href="#5-5-large-object-data-types">5.5 Large Object data types</a>
+<a class="toc-topic" href="#6-attribute-types-type-and-rowtype">6. Attribute Types: %TYPE and %ROWTYPE</a>
+<a class="toc-topic" href="#6-1-type">6.1 %TYPE</a>
+<a class="toc-topic" href="#6-2-rowtype">6.2 %ROWTYPE</a>
+<a class="toc-topic" href="#7-operators-in-pl-sql">7. Operators in PL/SQL</a>
+<a class="toc-topic" href="#7-1-arithmetic-operators">7.1 Arithmetic operators</a>
+<a class="toc-topic" href="#7-2-comparison-operators">7.2 Comparison operators</a>
+<a class="toc-topic" href="#7-3-logical-operators">7.3 Logical operators</a>
+<a class="toc-topic" href="#7-4-string-concatenation">7.4 String concatenation</a>
+<a class="toc-topic" href="#7-5-special-comparison-operators">7.5 Special comparison operators</a>
+<a class="toc-part" href="#part-2-conditional-and-looping-statements">PART 2 – CONDITIONAL AND LOOPING STATEMENTS</a>
+<a class="toc-topic" href="#8-conditional-statements">8. Conditional Statements</a>
+<a class="toc-topic" href="#8-1-if-statement">8.1 IF statement</a>
+<a class="toc-topic" href="#8-2-if-else-statement">8.2 IF ELSE statement</a>
+<a class="toc-topic" href="#8-3-if-elsif-else-statement">8.3 IF ELSIF ELSE statement</a>
+<a class="toc-topic" href="#8-4-nested-if">8.4 Nested IF</a>
+<a class="toc-topic" href="#8-5-case-statement">8.5 CASE statement</a>
+<a class="toc-topic" href="#9-looping-statements">9. Looping Statements</a>
+<a class="toc-topic" href="#9-1-simple-loop">9.1 Simple LOOP</a>
+<a class="toc-topic" href="#9-2-while-loop">9.2 WHILE LOOP</a>
+<a class="toc-topic" href="#9-3-for-loop-and-reverse">9.3 FOR LOOP and REVERSE</a>
+<a class="toc-topic" href="#9-4-nested-loop">9.4 Nested LOOP</a>
+<a class="toc-topic" href="#9-5-exit-and-exit-when">9.5 EXIT and EXIT WHEN</a>
+<a class="toc-topic" href="#9-6-continue-and-continue-when">9.6 CONTINUE and CONTINUE WHEN</a>
+<a class="toc-topic" href="#9-7-null-statement">9.7 NULL statement</a>
+<a class="toc-topic" href="#9-8-goto-and-labels">9.8 GOTO and labels</a>
+<a class="toc-part" href="#part-3-sql-statements-inside-pl-sql">PART 3 – SQL STATEMENTS INSIDE PL/SQL</a>
+<a class="toc-topic" href="#10-select-into">10. SELECT INTO</a>
+<a class="toc-topic" href="#11-insert">11. INSERT</a>
+<a class="toc-topic" href="#12-update">12. UPDATE</a>
+<a class="toc-topic" href="#13-delete">13. DELETE</a>
+<a class="toc-topic" href="#14-merge">14. MERGE</a>
+<a class="toc-topic" href="#15-transaction-control-statements">15. Transaction Control Statements</a>
+<a class="toc-part" href="#part-4-cursors">PART 4 – CURSORS</a>
+<a class="toc-topic" href="#16-what-is-a-cursor">16. What is a Cursor?</a>
+<a class="toc-topic" href="#17-implicit-cursor">17. Implicit Cursor</a>
+<a class="toc-topic" href="#18-explicit-cursor">18. Explicit Cursor</a>
+<a class="toc-topic" href="#18-1-cursor-for-loop">18.1 Cursor FOR LOOP</a>
+<a class="toc-topic" href="#18-2-parameterized-cursor">18.2 Parameterized Cursor</a>
+<a class="toc-topic" href="#18-3-cursor-for-update">18.3 Cursor FOR UPDATE</a>
+<a class="toc-topic" href="#18-4-ref-cursor-and-sys-refcursor">18.4 REF CURSOR and SYS_REFCURSOR</a>
+<a class="toc-part" href="#part-5-procedures-and-functions">PART 5 – PROCEDURES AND FUNCTIONS</a>
+<a class="toc-topic" href="#19-stored-procedures">19. Stored Procedures</a>
+<a class="toc-topic" href="#19-1-procedure-syntax-and-simple-procedure">19.1 Procedure syntax and simple procedure</a>
+<a class="toc-topic" href="#19-2-procedure-with-in-parameter">19.2 Procedure with IN parameter</a>
+<a class="toc-topic" href="#19-3-procedure-with-out-parameter">19.3 Procedure with OUT parameter</a>
+<a class="toc-topic" href="#19-4-procedure-with-in-out-parameter">19.4 Procedure with IN OUT parameter</a>
+<a class="toc-topic" href="#19-5-default-and-named-parameters">19.5 Default and named parameters</a>
+<a class="toc-topic" href="#20-functions">20. Functions</a>
+<a class="toc-topic" href="#20-1-function-with-multiple-parameters">20.1 Function with multiple parameters</a>
+<a class="toc-topic" href="#20-2-procedure-versus-function">20.2 Procedure versus Function</a>
+<a class="toc-part" href="#part-6-packages">PART 6 – PACKAGES</a>
+<a class="toc-topic" href="#21-what-is-a-package">21. What is a Package?</a>
+<a class="toc-topic" href="#22-package-specification">22. Package Specification</a>
+<a class="toc-topic" href="#23-package-body">23. Package Body</a>
+<a class="toc-topic" href="#24-calling-package-members">24. Calling Package Members</a>
+<a class="toc-topic" href="#25-public-and-private-members">25. Public and Private Members</a>
+<a class="toc-topic" href="#26-package-variables">26. Package Variables</a>
+<a class="toc-topic" href="#27-package-initialization-section">27. Package Initialization Section</a>
+<a class="toc-part" href="#part-7-exception-handling">PART 7 – EXCEPTION HANDLING</a>
+<a class="toc-topic" href="#28-what-is-exception-handling">28. What is Exception Handling?</a>
+<a class="toc-topic" href="#29-predefined-exceptions">29. Predefined Exceptions</a>
+<a class="toc-topic" href="#30-user-defined-exceptions">30. User-Defined Exceptions</a>
+<a class="toc-topic" href="#31-raise-statement">31. RAISE Statement</a>
+<a class="toc-topic" href="#32-raise-application-error">32. RAISE_APPLICATION_ERROR</a>
+<a class="toc-topic" href="#33-pragma-exception-init">33. PRAGMA EXCEPTION_INIT</a>
+<a class="toc-topic" href="#34-sqlcode-and-sqlerrm">34. SQLCODE and SQLERRM</a>
+<a class="toc-topic" href="#35-exception-propagation">35. Exception Propagation</a>
+<a class="toc-topic" href="#36-exception-handling-best-practices">36. Exception Handling Best Practices</a>
+<a class="toc-part" href="#part-8-records-and-collections">PART 8 – RECORDS AND COLLECTIONS</a>
+<a class="toc-topic" href="#37-records">37. Records</a>
+<a class="toc-topic" href="#37-1-user-defined-record">37.1 User-defined RECORD</a>
+<a class="toc-topic" href="#37-2-record-with-cursor">37.2 Record with cursor</a>
+<a class="toc-topic" href="#37-3-record-assignment">37.3 Record assignment</a>
+<a class="toc-topic" href="#38-collections">38. Collections</a>
+<a class="toc-topic" href="#39-associative-array">39. Associative Array</a>
+<a class="toc-topic" href="#40-nested-table">40. Nested Table</a>
+<a class="toc-topic" href="#41-varray">41. VARRAY</a>
+<a class="toc-topic" href="#42-collection-methods">42. Collection Methods</a>
+<a class="toc-topic" href="#43-collection-comparison">43. Collection Comparison</a>
+<a class="toc-part" href="#part-9-advanced-pl-sql">PART 9 – ADVANCED PL/SQL</a>
+<a class="toc-topic" href="#44-dynamic-sql">44. Dynamic SQL</a>
+<a class="toc-topic" href="#44-1-execute-immediate">44.1 EXECUTE IMMEDIATE</a>
+<a class="toc-topic" href="#44-2-dynamic-sql-with-using">44.2 Dynamic SQL with USING</a>
+<a class="toc-topic" href="#44-3-dynamic-insert">44.3 Dynamic INSERT</a>
+<a class="toc-topic" href="#44-4-dynamic-ddl">44.4 Dynamic DDL</a>
+<a class="toc-topic" href="#44-5-dbms-sql">44.5 DBMS_SQL</a>
+<a class="toc-topic" href="#45-bulk-collect">45. BULK COLLECT</a>
+<a class="toc-topic" href="#45-1-bulk-collect-with-limit">45.1 BULK COLLECT with LIMIT</a>
+<a class="toc-topic" href="#46-forall">46. FORALL</a>
+<a class="toc-topic" href="#46-1-forall-with-save-exceptions">46.1 FORALL with SAVE EXCEPTIONS</a>
+<a class="toc-topic" href="#47-pragma">47. PRAGMA</a>
+<a class="toc-topic" href="#47-1-autonomous-transaction">47.1 AUTONOMOUS_TRANSACTION</a>
+<a class="toc-topic" href="#47-2-inline">47.2 INLINE</a>
+<a class="toc-topic" href="#47-3-udf">47.3 UDF</a>
+<a class="toc-part" href="#part-10-triggers-and-database-objects">PART 10 – TRIGGERS AND DATABASE OBJECTS</a>
+<a class="toc-topic" href="#48-triggers">48. Triggers</a>
+<a class="toc-topic" href="#48-1-before-insert-trigger">48.1 BEFORE INSERT trigger</a>
+<a class="toc-topic" href="#48-2-after-update-trigger">48.2 AFTER UPDATE trigger</a>
+<a class="toc-topic" href="#48-3-statement-level-trigger">48.3 Statement-level trigger</a>
+<a class="toc-topic" href="#48-4-instead-of-trigger">48.4 INSTEAD OF trigger</a>
+<a class="toc-topic" href="#48-5-ddl-trigger">48.5 DDL trigger</a>
+<a class="toc-topic" href="#48-6-compound-trigger">48.6 Compound trigger</a>
+<a class="toc-topic" href="#49-sequences">49. Sequences</a>
+<a class="toc-topic" href="#50-views">50. Views</a>
+<a class="toc-topic" href="#50-1-materialized-view">50.1 Materialized view</a>
+<a class="toc-topic" href="#51-synonyms">51. Synonyms</a>
+<a class="toc-topic" href="#52-database-links">52. Database Links</a>
+<a class="toc-topic" href="#53-object-types">53. Object Types</a>
+<a class="toc-part" href="#part-11-additional-pl-sql-features">PART 11 – ADDITIONAL PL/SQL FEATURES</a>
+<a class="toc-topic" href="#54-subtypes">54. Subtypes</a>
+<a class="toc-topic" href="#55-anchored-declarations">55. Anchored Declarations</a>
+<a class="toc-topic" href="#56-conditional-compilation">56. Conditional Compilation</a>
+<a class="toc-topic" href="#57-function-based-sql-features">57. Function-Based SQL Features</a>
+<a class="toc-topic" href="#57-1-deterministic-function">57.1 Deterministic function</a>
+<a class="toc-topic" href="#57-2-result-cache">57.2 Result cache</a>
+<a class="toc-topic" href="#57-3-pipelined-table-function">57.3 Pipelined table function</a>
+<a class="toc-topic" href="#58-hierarchical-queries">58. Hierarchical Queries</a>
+<a class="toc-topic" href="#59-analytic-functions">59. Analytic Functions</a>
+<a class="toc-topic" href="#60-dbms-output">60. DBMS_OUTPUT</a>
+<a class="toc-topic" href="#61-dbms-lock">61. DBMS_LOCK</a>
+<a class="toc-topic" href="#62-dbms-scheduler">62. DBMS_SCHEDULER</a>
+<a class="toc-part" href="#part-12-json-xml-file-handling-and-rest-apis">PART 12 – JSON, XML, FILE HANDLING AND REST APIs</a>
+<a class="toc-topic" href="#63-json-handling">63. JSON Handling</a>
+<a class="toc-topic" href="#63-1-json-object-t">63.1 JSON_OBJECT_T</a>
+<a class="toc-topic" href="#63-2-json-array-t">63.2 JSON_ARRAY_T</a>
+<a class="toc-topic" href="#63-3-reading-json">63.3 Reading JSON</a>
+<a class="toc-topic" href="#64-xml-handling">64. XML Handling</a>
+<a class="toc-topic" href="#65-file-handling-using-utl-file">65. File Handling Using UTL_FILE</a>
+<a class="toc-topic" href="#66-rest-api-integration-using-utl-http">66. REST API Integration Using UTL_HTTP</a>
+<a class="toc-part" href="#part-13-performance-optimization">PART 13 – PERFORMANCE OPTIMIZATION</a>
+<a class="toc-topic" href="#67-pl-sql-performance-concepts">67. PL/SQL Performance Concepts</a>
+<a class="toc-topic" href="#67-1-context-switching">67.1 Context Switching</a>
+<a class="toc-topic" href="#67-2-bulk-processing">67.2 Bulk Processing</a>
+<a class="toc-topic" href="#67-3-bind-variables">67.3 Bind Variables</a>
+<a class="toc-topic" href="#67-4-avoid-select">67.4 Avoid SELECT *</a>
+<a class="toc-topic" href="#67-5-avoid-unnecessary-cursors">67.5 Avoid Unnecessary Cursors</a>
+<a class="toc-topic" href="#67-6-use-appropriate-indexes">67.6 Use Appropriate Indexes</a>
+<a class="toc-topic" href="#67-7-avoid-functions-on-indexed-columns">67.7 Avoid Functions on Indexed Columns</a>
+<a class="toc-topic" href="#67-8-use-exists-for-existence-checks">67.8 Use EXISTS for existence checks</a>
+<a class="toc-topic" href="#67-9-plsql-optimize-level-and-plsql-code-type">67.9 PLSQL_OPTIMIZE_LEVEL and PLSQL_CODE_TYPE</a>
+<a class="toc-topic" href="#68-performance-analysis-tools">68. Performance Analysis Tools</a>
+<a class="toc-topic" href="#68-1-explain-plan">68.1 EXPLAIN PLAN</a>
+<a class="toc-topic" href="#68-2-dbms-application-info">68.2 DBMS_APPLICATION_INFO</a>
+<a class="toc-topic" href="#68-3-compile-time-warnings">68.3 Compile-time warnings</a>
+<a class="toc-part" href="#part-14-security-and-error-diagnostics">PART 14 – SECURITY AND ERROR DIAGNOSTICS</a>
+<a class="toc-topic" href="#69-pl-sql-security-concepts">69. PL/SQL Security Concepts</a>
+<a class="toc-topic" href="#69-1-authid-definer">69.1 AUTHID DEFINER</a>
+<a class="toc-topic" href="#69-2-authid-current-user">69.2 AUTHID CURRENT_USER</a>
+<a class="toc-topic" href="#69-3-dbms-assert">69.3 DBMS_ASSERT</a>
+<a class="toc-topic" href="#69-4-sql-injection">69.4 SQL Injection</a>
+<a class="toc-topic" href="#70-error-logging">70. Error Logging</a>
+<a class="toc-part" href="#part-15-ifs-cloud-and-pl-sql-development">PART 15 – IFS CLOUD AND PL/SQL DEVELOPMENT</a>
+<a class="toc-topic" href="#71-ifs-package-naming-and-structure">71. IFS Package Naming and Structure</a>
+<a class="toc-topic" href="#72-important-ifs-development-concepts">72. Important IFS Development Concepts</a>
+<a class="toc-topic" href="#73-client-sys-example">73. Client_SYS Example</a>
+<a class="toc-topic" href="#74-error-sys-example">74. Error_SYS Example</a>
+<a class="toc-topic" href="#75-ifs-events-and-pl-sql">75. IFS Events and PL/SQL</a>
+<a class="toc-topic" href="#76-ifs-rest-integration-and-json">76. IFS REST Integration and JSON</a>
+<a class="toc-part" href="#part-16-complete-pl-sql-keyword-and-concept-reference">PART 16 – COMPLETE PL/SQL KEYWORD AND CONCEPT REFERENCE</a>
+<a class="toc-topic" href="#77-pl-sql-structural-keywords">77. PL/SQL Structural Keywords</a>
+<a class="toc-topic" href="#78-conditional-and-loop-keywords">78. Conditional and Loop Keywords</a>
+<a class="toc-topic" href="#79-cursor-keywords">79. Cursor Keywords</a>
+<a class="toc-topic" href="#80-exception-keywords">80. Exception Keywords</a>
+<a class="toc-topic" href="#81-transaction-keywords">81. Transaction Keywords</a>
+<a class="toc-topic" href="#82-common-sql-keywords-used-in-pl-sql">82. Common SQL Keywords Used in PL/SQL</a>
+<a class="toc-topic" href="#83-common-pl-sql-built-in-functions">83. Common PL/SQL Built-in Functions</a>
+<a class="toc-topic" href="#84-important-pl-sql-attributes">84. Important PL/SQL Attributes</a>
+<a class="toc-part" href="#part-17-important-practical-programming-patterns">PART 17 – IMPORTANT PRACTICAL PROGRAMMING PATTERNS</a>
+<a class="toc-topic" href="#85-validate-before-insert">85. Validate Before INSERT</a>
+<a class="toc-topic" href="#86-check-whether-a-record-exists">86. Check Whether a Record Exists</a>
+<a class="toc-topic" href="#87-process-records-with-a-cursor-and-exception-handling">87. Process Records with a Cursor and Exception Handling</a>
+<a class="toc-topic" href="#88-complete-package-based-application-example">88. Complete Package-Based Application Example</a>
+<a class="toc-topic" href="#package-specification">Package specification</a>
+<a class="toc-topic" href="#package-body">Package body</a>
+<a class="toc-topic" href="#execute">Execute</a>
+<a class="toc-part" href="#part-18-pl-sql-developer-learning-checklist">PART 18 – PL/SQL DEVELOPER LEARNING CHECKLIST</a>
+<a class="toc-topic" href="#fundamentals">Fundamentals</a>
+<a class="toc-topic" href="#control-flow">Control flow</a>
+<a class="toc-topic" href="#sql-integration">SQL integration</a>
+<a class="toc-topic" href="#cursors">Cursors</a>
+<a class="toc-topic" href="#program-units">Program units</a>
+<a class="toc-topic" href="#error-handling">Error handling</a>
+<a class="toc-topic" href="#records-and-collections">Records and collections</a>
+<a class="toc-topic" href="#advanced-programming">Advanced programming</a>
+<a class="toc-topic" href="#database-development">Database development</a>
+<a class="toc-topic" href="#enterprise-development">Enterprise development</a>
+<a class="toc-part" href="#part-19-recommended-learning-order">PART 19 – RECOMMENDED LEARNING ORDER</a>
+<a class="toc-topic" href="#recommended-practical-projects">Recommended practical projects</a>
+<a class="toc-part" href="#part-20-official-oracle-documentation">PART 20 – OFFICIAL ORACLE DOCUMENTATION</a>
+<a class="toc-part" href="#expanded-reference">EXPANDED REFERENCE</a>
+<a class="toc-topic" href="#deeper-concepts">Deeper explanations and code walkthroughs</a>
+<a class="toc-topic" href="#builtin-sql-functions">Oracle built-in SQL functions</a>
+<a class="toc-topic" href="#builtin-plsql-packages">Built-in PL/SQL packages</a>
+<a class="toc-topic" href="#function-patterns">Common function patterns</a>
+<a class="toc-topic" href="#debugging-errors">Debugging and error handling</a>
+<a class="toc-topic" href="#practice-lab">Practice lab</a>
+</aside>
+
+<main id="content"><div class="hero"><div class="eyebrow">Oracle Database · Technical Handbook</div>
+<h1>Complete Oracle PL/SQL Developer Guide</h1><p>Detailed concepts, meanings, practical syntax, code examples, performance techniques and IFS Cloud development references.</p></div>
+<div id="no-results">No matching content found. Try a different keyword.</div>
+<p>COMPLETE ORACLE PL/SQL
+DEVELOPER GUIDE</p>
+<p>Beginner to Advanced | Concepts, Syntax, Examples and IFS Cloud Applications</p>
+<p>A practical technical reference for Oracle PL/SQL development</p>
+<h1 id="how-to-use-this-guide">How to use this guide</h1>
+<p>This guide covers Oracle PL/SQL concepts from fundamentals to advanced development. It is designed as a technical reference for real-time project work, debugging queries, developing APIs, writing database procedures, and preparing for PL/SQL developer interviews.</p>
+<p>The examples use illustrative EMPLOYEES, DEPARTMENTS and related tables. If these tables do not exist in your database, create equivalent sample tables or adapt the examples to your schema.</p>
+<p>IFS Cloud note: IFS Cloud uses Oracle database concepts in many implementations, but it also has its own framework, generated APIs, metadata, transaction handling and supported development patterns. Check the installed IFS release before using framework-specific APIs.</p>
+<h1 id="1-pl-sql-learning-roadmap">1. PL/SQL Learning Roadmap</h1>
+<div class="table-wrap"><table><tr><th>Stage</th><th>Topics</th></tr><tr><td>1. Fundamentals</td><td>Architecture, block structure, variables, constants, data types and operators</td></tr><tr><td>2. Control flow</td><td>IF, CASE, LOOP, WHILE LOOP, FOR LOOP, EXIT and CONTINUE</td></tr><tr><td>3. SQL inside PL/SQL</td><td>SELECT INTO, INSERT, UPDATE, DELETE, MERGE and transaction control</td></tr><tr><td>4. Cursors</td><td>Implicit, explicit, parameterized cursors, cursor FOR loops and REF CURSOR</td></tr><tr><td>5. Procedures and functions</td><td>Parameters, parameter modes, return values and stored program units</td></tr><tr><td>6. Packages</td><td>Specification, body, public/private members and initialization</td></tr><tr><td>7. Exception handling</td><td>Predefined/user-defined exceptions, RAISE and RAISE_APPLICATION_ERROR</td></tr><tr><td>8. Records and collections</td><td>%TYPE, %ROWTYPE, associative arrays, nested tables, VARRAY and bulk processing</td></tr><tr><td>9. Advanced PL/SQL</td><td>Dynamic SQL, BULK COLLECT, FORALL, pipelined functions and autonomous transactions</td></tr><tr><td>10. Database programming</td><td>Triggers, views, sequences, database links, object types and scheduler jobs</td></tr><tr><td>11. Performance</td><td>Execution plans, indexing, bulk operations, context switching and profiling</td></tr><tr><td>12. Enterprise development</td><td>REST APIs, JSON, XML, file handling, logging, security and IFS examples</td></tr></table></div>
+<h1 id="part-1-pl-sql-fundamentals">PART 1 – PL/SQL FUNDAMENTALS</h1>
+<h2 id="2-introduction-to-pl-sql">2. Introduction to PL/SQL</h2>
+<h3 id="2-1-what-is-pl-sql">2.1 What is PL/SQL?</h3>
+<p>PL/SQL stands for Procedural Language extensions to SQL. It is Oracle&#x27;s procedural programming language that combines SQL statements with programming features such as variables, constants, conditional statements, loops, procedures, functions, cursors, exception handling, packages and triggers.</p>
+<p>SQL is primarily used to retrieve and manipulate database data, whereas PL/SQL allows you to implement business logic around SQL operations.</p>
+<p>SQL example:</p>
+<pre><code>SELECT employee_name, salary
+FROM employees
+WHERE employee_id = 101;</code></pre>
+<p>PL/SQL example:</p>
+<pre><code>DECLARE
+    v_employee_name VARCHAR2(100);
+    v_salary        NUMBER;
+BEGIN
+    SELECT employee_name, salary
+    INTO v_employee_name, v_salary
+    FROM employees
+    WHERE employee_id = 101;
+
+    DBMS_OUTPUT.PUT_LINE(&#x27;Employee: &#x27; || v_employee_name);
+    DBMS_OUTPUT.PUT_LINE(&#x27;Salary: &#x27; || v_salary);
+END;
+/</code></pre>
+<p>Explanation: SQL retrieves the employee details; PL/SQL stores the values in variables, processes the information and displays the result.</p>
+<h3 id="2-2-advantages-of-pl-sql">2.2 Advantages of PL/SQL</h3>
+<ul><li>Supports procedural programming.</li></ul>
+<ul><li>Reduces repeated database communication.</li></ul>
+<ul><li>Supports reusable program units.</li></ul>
+<ul><li>Provides exception handling.</li></ul>
+<ul><li>Supports modular programming through packages.</li></ul>
+<ul><li>Allows business logic to execute inside the database.</li></ul>
+<ul><li>Supports transaction management.</li></ul>
+<ul><li>Provides bulk processing for performance optimization.</li></ul>
+<h3 id="2-3-pl-sql-architecture">2.3 PL/SQL architecture</h3>
+<p>PL/SQL works with the Oracle SQL engine. The PL/SQL engine handles procedural statements, while the SQL engine handles SQL statements. Both work together to execute a PL/SQL program.</p>
+<h2 id="3-pl-sql-block-structure">3. PL/SQL Block Structure</h2>
+<p>Every PL/SQL program is organized into blocks.</p>
+<pre><code>DECLARE
+    -- Declaration section
+    v_name VARCHAR2(100);
+BEGIN
+    -- Executable section
+    v_name := &#x27;Kalpesh&#x27;;
+    DBMS_OUTPUT.PUT_LINE(v_name);
+EXCEPTION
+    -- Exception handling section
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE(SQLERRM);
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>Section</th><th>Meaning</th><th>Mandatory?</th></tr><tr><td>DECLARE</td><td>Defines variables, constants, cursors and types</td><td>No</td></tr><tr><td>BEGIN</td><td>Contains executable statements</td><td>Yes</td></tr><tr><td>EXCEPTION</td><td>Handles runtime errors</td><td>No</td></tr><tr><td>END</td><td>Ends the block</td><td>Yes</td></tr></table></div>
+<h3 id="3-1-anonymous-block">3.1 Anonymous block</h3>
+<p>An anonymous block is a PL/SQL block without a permanent database name. It is useful for testing logic, executing temporary statements and debugging.</p>
+<pre><code>BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Hello PL/SQL&#x27;);
+END;
+/</code></pre>
+<h3 id="3-2-nested-block">3.2 Nested block</h3>
+<p>A PL/SQL block can contain another PL/SQL block. Inner blocks can access visible outer-block variables.</p>
+<pre><code>DECLARE
+    v_outer NUMBER := 100;
+BEGIN
+    DECLARE
+        v_inner NUMBER := 200;
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(v_outer);
+        DBMS_OUTPUT.PUT_LINE(v_inner);
+    END;
+END;
+/</code></pre>
+<h2 id="4-variables-in-pl-sql">4. Variables in PL/SQL</h2>
+<h3 id="4-1-variable-declaration">4.1 Variable declaration</h3>
+<p>A variable is a named memory location used to store a value during program execution.</p>
+<pre><code>variable_name datatype [NOT NULL] [:= value];
+
+DECLARE
+    v_employee_id NUMBER;
+    v_name        VARCHAR2(100);
+    v_salary      NUMBER(10,2);
+BEGIN
+    v_employee_id := 101;
+    v_name := &#x27;Rahul&#x27;;
+    v_salary := 25000;
+    DBMS_OUTPUT.PUT_LINE(v_name);
+END;
+/</code></pre>
+<h3 id="4-2-variable-initialization">4.2 Variable initialization</h3>
+<pre><code>DECLARE
+    v_salary NUMBER := 30000;
+    v_bonus  NUMBER DEFAULT 5000;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+    DBMS_OUTPUT.PUT_LINE(v_bonus);
+END;
+/</code></pre>
+<h3 id="4-3-assignment-operator">4.3 Assignment operator</h3>
+<p>PL/SQL uses := for assignment, = for comparison in conditions, and =&gt; to associate an actual parameter with a named parameter.</p>
+<pre><code>DECLARE
+    v_number NUMBER;
+BEGIN
+    v_number := 100;
+END;
+/</code></pre>
+<h3 id="4-4-constants">4.4 Constants</h3>
+<p>A constant is a variable whose value cannot be changed after initialization. Use constants for fixed tax rates, percentages and configuration values.</p>
+<pre><code>DECLARE
+    c_tax_rate CONSTANT NUMBER := 18;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(c_tax_rate);
+END;
+/</code></pre>
+<h3 id="4-5-variable-scope">4.5 Variable scope</h3>
+<p>Variables may be local to a block, visible in nested blocks, or declared in a package to be shared by package members during the session.</p>
+<pre><code>DECLARE
+    v_company VARCHAR2(50) := &#x27;ABC&#x27;;
+BEGIN
+    DECLARE
+        v_employee VARCHAR2(50) := &#x27;Rahul&#x27;;
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(v_company);
+        DBMS_OUTPUT.PUT_LINE(v_employee);
+    END;
+END;
+/</code></pre>
+<h2 id="5-pl-sql-data-types">5. PL/SQL Data Types</h2>
+<h3 id="5-1-numeric-data-types">5.1 Numeric data types</h3>
+<div class="table-wrap"><table><tr><th>Data type</th><th>Meaning</th><th>Example</th></tr><tr><td>NUMBER</td><td>Numeric values</td><td>NUMBER(10,2)</td></tr><tr><td>PLS_INTEGER</td><td>Integer values</td><td>PLS_INTEGER</td></tr><tr><td>BINARY_INTEGER</td><td>Integer values</td><td>BINARY_INTEGER</td></tr><tr><td>BINARY_FLOAT</td><td>Single-precision floating point</td><td>BINARY_FLOAT</td></tr><tr><td>BINARY_DOUBLE</td><td>Double-precision floating point</td><td>BINARY_DOUBLE</td></tr></table></div>
+<pre><code>DECLARE
+    v_salary NUMBER(10,2) := 25000.50;
+    v_count  PLS_INTEGER := 10;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+END;
+/</code></pre>
+<h3 id="5-2-character-data-types">5.2 Character data types</h3>
+<div class="table-wrap"><table><tr><th>Data type</th><th>Meaning</th></tr><tr><td>CHAR</td><td>Fixed-length character data</td></tr><tr><td>VARCHAR2</td><td>Variable-length character data</td></tr><tr><td>NCHAR</td><td>Fixed-length national character data</td></tr><tr><td>NVARCHAR2</td><td>Variable-length national character data</td></tr><tr><td>LONG</td><td>Legacy large character data type</td></tr></table></div>
+<pre><code>DECLARE
+    v_name VARCHAR2(100) := &#x27;Kalpesh&#x27;;
+    v_code CHAR(5) := &#x27;IFS&#x27;;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_name);
+END;
+/</code></pre>
+<h3 id="5-3-date-and-time-data-types">5.3 Date and time data types</h3>
+<div class="table-wrap"><table><tr><th>Data type</th><th>Meaning</th></tr><tr><td>DATE</td><td>Date and time up to seconds</td></tr><tr><td>TIMESTAMP</td><td>Date and fractional seconds</td></tr><tr><td>TIMESTAMP WITH TIME ZONE</td><td>Timestamp including time zone</td></tr><tr><td>TIMESTAMP WITH LOCAL TIME ZONE</td><td>Normalized to database time zone and displayed in session time zone</td></tr><tr><td>INTERVAL YEAR TO MONTH</td><td>Year and month duration</td></tr><tr><td>INTERVAL DAY TO SECOND</td><td>Day and time duration</td></tr></table></div>
+<pre><code>DECLARE
+    v_date DATE := SYSDATE;
+    v_timestamp TIMESTAMP := SYSTIMESTAMP;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_date);
+    DBMS_OUTPUT.PUT_LINE(v_timestamp);
+END;
+/</code></pre>
+<h3 id="5-4-boolean-data-type">5.4 Boolean data type</h3>
+<p>PL/SQL BOOLEAN stores TRUE, FALSE or NULL. It is not interchangeable with SQL NUMBER or VARCHAR2. Newer Oracle Database releases have additional SQL BOOLEAN support depending on version.</p>
+<pre><code>DECLARE
+    v_status BOOLEAN := TRUE;
+BEGIN
+    IF v_status THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Active&#x27;);
+    END IF;
+END;
+/</code></pre>
+<h3 id="5-5-large-object-data-types">5.5 Large Object data types</h3>
+<div class="table-wrap"><table><tr><th>Data type</th><th>Meaning</th></tr><tr><td>CLOB</td><td>Large character data</td></tr><tr><td>NCLOB</td><td>Large national character data</td></tr><tr><td>BLOB</td><td>Binary data</td></tr><tr><td>BFILE</td><td>External binary file reference</td></tr></table></div>
+<p>Use LOB types for documents, images, attachments, XML and large text content.</p>
+<h2 id="6-attribute-types-type-and-rowtype">6. Attribute Types: %TYPE and %ROWTYPE</h2>
+<h3 id="6-1-type">6.1 %TYPE</h3>
+<p>%TYPE declares a variable using the data type of an existing database column or another variable.</p>
+<pre><code>DECLARE
+    v_salary employees.salary%TYPE;
+BEGIN
+    SELECT salary
+    INTO v_salary
+    FROM employees
+    WHERE employee_id = 101;
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+END;
+/</code></pre>
+<p>Advantages: avoids manually defining data types, follows changes to the referenced column&#x27;s datatype, and reduces datatype mismatch errors.</p>
+<h3 id="6-2-rowtype">6.2 %ROWTYPE</h3>
+<p>%ROWTYPE declares a record containing fields corresponding to the columns of a table, view or cursor.</p>
+<pre><code>DECLARE
+    v_employee employees%ROWTYPE;
+BEGIN
+    SELECT *
+    INTO v_employee
+    FROM employees
+    WHERE employee_id = 101;
+    DBMS_OUTPUT.PUT_LINE(v_employee.employee_name);
+    DBMS_OUTPUT.PUT_LINE(v_employee.salary);
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>%TYPE</th><th>%ROWTYPE</th></tr><tr><td>Represents one column&#x27;s data type</td><td>Represents an entire row structure</td></tr><tr><td>Stores a single value</td><td>Stores multiple fields</td></tr><tr><td>Useful for individual variables</td><td>Useful for complete records</td></tr></table></div>
+<h2 id="7-operators-in-pl-sql">7. Operators in PL/SQL</h2>
+<h3 id="7-1-arithmetic-operators">7.1 Arithmetic operators</h3>
+<div class="table-wrap"><table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td>+</td><td>Addition</td><td>A + B</td></tr><tr><td>-</td><td>Subtraction</td><td>A - B</td></tr><tr><td>*</td><td>Multiplication</td><td>A * B</td></tr><tr><td>/</td><td>Division</td><td>A / B</td></tr><tr><td>**</td><td>Exponentiation</td><td>A ** B</td></tr></table></div>
+<pre><code>DECLARE
+    a NUMBER := 20;
+    b NUMBER := 10;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(a + b);
+    DBMS_OUTPUT.PUT_LINE(a - b);
+    DBMS_OUTPUT.PUT_LINE(a * b);
+    DBMS_OUTPUT.PUT_LINE(a / b);
+END;
+/</code></pre>
+<h3 id="7-2-comparison-operators">7.2 Comparison operators</h3>
+<div class="table-wrap"><table><tr><th>Operator</th><th>Meaning</th></tr><tr><td>=</td><td>Equal</td></tr><tr><td>!=</td><td>Not equal</td></tr><tr><td>&lt;&gt;</td><td>Not equal</td></tr><tr><td>&gt;</td><td>Greater than</td></tr><tr><td>&lt;</td><td>Less than</td></tr><tr><td>&gt;=</td><td>Greater than or equal</td></tr><tr><td>&lt;=</td><td>Less than or equal</td></tr></table></div>
+<h3 id="7-3-logical-operators">7.3 Logical operators</h3>
+<div class="table-wrap"><table><tr><th>Operator</th><th>Meaning</th></tr><tr><td>AND</td><td>Both conditions must be true</td></tr><tr><td>OR</td><td>At least one condition must be true</td></tr><tr><td>NOT</td><td>Reverses the condition</td></tr></table></div>
+<h3 id="7-4-string-concatenation">7.4 String concatenation</h3>
+<p>The || operator combines strings.</p>
+<pre><code>DECLARE
+    v_first_name VARCHAR2(50) := &#x27;Kalpesh&#x27;;
+    v_last_name  VARCHAR2(50) := &#x27;Talesha&#x27;;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_first_name || &#x27; &#x27; || v_last_name);
+END;
+/</code></pre>
+<h3 id="7-5-special-comparison-operators">7.5 Special comparison operators</h3>
+<p>BETWEEN checks a range; IN checks membership in a list; LIKE performs pattern matching; IS NULL checks NULL; EXISTS checks whether a subquery returns rows; ANY compares against any returned value; ALL compares against all returned values.</p>
+<pre><code>IF v_salary BETWEEN 20000 AND 50000 THEN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Salary within range&#x27;);
+END IF;</code></pre>
+<h1 id="part-2-conditional-and-looping-statements">PART 2 – CONDITIONAL AND LOOPING STATEMENTS</h1>
+<h2 id="8-conditional-statements">8. Conditional Statements</h2>
+<h3 id="8-1-if-statement">8.1 IF statement</h3>
+<pre><code>IF condition THEN
+    statements;
+END IF;
+
+DECLARE
+    v_salary NUMBER := 30000;
+BEGIN
+    IF v_salary &gt; 20000 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Eligible&#x27;);
+    END IF;
+END;
+/</code></pre>
+<h3 id="8-2-if-else-statement">8.2 IF ELSE statement</h3>
+<pre><code>DECLARE
+    v_salary NUMBER := 15000;
+BEGIN
+    IF v_salary &gt;= 20000 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;High Salary&#x27;);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(&#x27;Low Salary&#x27;);
+    END IF;
+END;
+/</code></pre>
+<h3 id="8-3-if-elsif-else-statement">8.3 IF ELSIF ELSE statement</h3>
+<p>Use ELSIF, not ELSEIF.</p>
+<pre><code>DECLARE
+    v_marks NUMBER := 75;
+BEGIN
+    IF v_marks &gt;= 90 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Grade A&#x27;);
+    ELSIF v_marks &gt;= 75 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Grade B&#x27;);
+    ELSIF v_marks &gt;= 60 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Grade C&#x27;);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(&#x27;Grade D&#x27;);
+    END IF;
+END;
+/</code></pre>
+<h3 id="8-4-nested-if">8.4 Nested IF</h3>
+<pre><code>DECLARE
+    v_salary NUMBER := 40000;
+    v_experience NUMBER := 3;
+BEGIN
+    IF v_salary &gt; 30000 THEN
+        IF v_experience &gt;= 2 THEN
+            DBMS_OUTPUT.PUT_LINE(&#x27;Eligible for promotion&#x27;);
+        ELSE
+            DBMS_OUTPUT.PUT_LINE(&#x27;Experience insufficient&#x27;);
+        END IF;
+    END IF;
+END;
+/</code></pre>
+<h3 id="8-5-case-statement">8.5 CASE statement</h3>
+<p>Simple CASE compares one expression with alternatives.</p>
+<pre><code>DECLARE
+    v_grade CHAR(1) := &#x27;A&#x27;;
+BEGIN
+    CASE v_grade
+        WHEN &#x27;A&#x27; THEN DBMS_OUTPUT.PUT_LINE(&#x27;Excellent&#x27;);
+        WHEN &#x27;B&#x27; THEN DBMS_OUTPUT.PUT_LINE(&#x27;Good&#x27;);
+        WHEN &#x27;C&#x27; THEN DBMS_OUTPUT.PUT_LINE(&#x27;Average&#x27;);
+        ELSE DBMS_OUTPUT.PUT_LINE(&#x27;Invalid Grade&#x27;);
+    END CASE;
+END;
+/</code></pre>
+<p>Searched CASE evaluates independent conditions.</p>
+<pre><code>DECLARE
+    v_salary NUMBER := 45000;
+BEGIN
+    CASE
+        WHEN v_salary &gt;= 50000 THEN DBMS_OUTPUT.PUT_LINE(&#x27;High&#x27;);
+        WHEN v_salary &gt;= 30000 THEN DBMS_OUTPUT.PUT_LINE(&#x27;Medium&#x27;);
+        ELSE DBMS_OUTPUT.PUT_LINE(&#x27;Low&#x27;);
+    END CASE;
+END;
+/</code></pre>
+<p>A CASE statement executes PL/SQL statements. A CASE expression returns a value.</p>
+<pre><code>DECLARE
+    v_salary NUMBER := 40000;
+    v_category VARCHAR2(20);
+BEGIN
+    v_category :=
+        CASE
+            WHEN v_salary &gt;= 50000 THEN &#x27;HIGH&#x27;
+            WHEN v_salary &gt;= 30000 THEN &#x27;MEDIUM&#x27;
+            ELSE &#x27;LOW&#x27;
+        END;
+    DBMS_OUTPUT.PUT_LINE(v_category);
+END;
+/</code></pre>
+<h2 id="9-looping-statements">9. Looping Statements</h2>
+<h3 id="9-1-simple-loop">9.1 Simple LOOP</h3>
+<pre><code>DECLARE
+    v_count NUMBER := 1;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(v_count);
+        v_count := v_count + 1;
+        EXIT WHEN v_count &gt; 5;
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="9-2-while-loop">9.2 WHILE LOOP</h3>
+<pre><code>DECLARE
+    v_count NUMBER := 1;
+BEGIN
+    WHILE v_count &lt;= 5 LOOP
+        DBMS_OUTPUT.PUT_LINE(v_count);
+        v_count := v_count + 1;
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="9-3-for-loop-and-reverse">9.3 FOR LOOP and REVERSE</h3>
+<pre><code>BEGIN
+    FOR i IN 1..5 LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+
+    FOR i IN REVERSE 1..5 LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="9-4-nested-loop">9.4 Nested LOOP</h3>
+<pre><code>BEGIN
+    FOR i IN 1..3 LOOP
+        FOR j IN 1..3 LOOP
+            DBMS_OUTPUT.PUT_LINE(&#x27;I = &#x27; || i || &#x27;, J = &#x27; || j);
+        END LOOP;
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="9-5-exit-and-exit-when">9.5 EXIT and EXIT WHEN</h3>
+<pre><code>BEGIN
+    FOR i IN 1..10 LOOP
+        EXIT WHEN i = 6;
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="9-6-continue-and-continue-when">9.6 CONTINUE and CONTINUE WHEN</h3>
+<pre><code>BEGIN
+    FOR i IN 1..5 LOOP
+        CONTINUE WHEN i = 3;
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+/</code></pre>
+<p>Output: 1, 2, 4, 5.</p>
+<h3 id="9-7-null-statement">9.7 NULL statement</h3>
+<p>NULL is a statement that does nothing. It can be used as a placeholder or in intentionally empty exception branches.</p>
+<pre><code>BEGIN
+    IF 1 = 1 THEN
+        NULL;
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(&#x27;Other&#x27;);
+    END IF;
+END;
+/</code></pre>
+<h3 id="9-8-goto-and-labels">9.8 GOTO and labels</h3>
+<p>GOTO transfers execution to a labeled statement within the same PL/SQL program unit. Avoid it in normal development because it can make program flow difficult to maintain.</p>
+<pre><code>BEGIN
+    GOTO display_message;
+    DBMS_OUTPUT.PUT_LINE(&#x27;Skipped&#x27;);
+    &lt;&lt;display_message&gt;&gt;
+    DBMS_OUTPUT.PUT_LINE(&#x27;Hello PL/SQL&#x27;);
+END;
+/</code></pre>
+<h1 id="part-3-sql-statements-inside-pl-sql">PART 3 – SQL STATEMENTS INSIDE PL/SQL</h1>
+<h2 id="10-select-into">10. SELECT INTO</h2>
+<p>SELECT INTO retrieves database values and stores them in PL/SQL variables. It must return exactly one row: no rows raise NO_DATA_FOUND; multiple rows raise TOO_MANY_ROWS.</p>
+<pre><code>DECLARE
+    v_name employees.employee_name%TYPE;
+BEGIN
+    SELECT employee_name
+    INTO v_name
+    FROM employees
+    WHERE employee_id = 101;
+    DBMS_OUTPUT.PUT_LINE(v_name);
+END;
+/</code></pre>
+<pre><code>DECLARE
+    v_name VARCHAR2(100);
+BEGIN
+    SELECT employee_name INTO v_name
+    FROM employees
+    WHERE department_id = 10;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;No employee found&#x27;);
+    WHEN TOO_MANY_ROWS THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Multiple employees found&#x27;);
+END;
+/</code></pre>
+<h2 id="11-insert">11. INSERT</h2>
+<pre><code>INSERT INTO table_name (column1, column2)
+VALUES (value1, value2);
+
+BEGIN
+    INSERT INTO employees (employee_id, employee_name, salary)
+    VALUES (101, &#x27;Rahul&#x27;, 30000);
+    COMMIT;
+END;
+/</code></pre>
+<p>INSERT using SELECT:</p>
+<pre><code>INSERT INTO employee_backup (employee_id, employee_name, salary)
+SELECT employee_id, employee_name, salary
+FROM employees
+WHERE department_id = 10;</code></pre>
+<h2 id="12-update">12. UPDATE</h2>
+<pre><code>BEGIN
+    UPDATE employees
+    SET salary = 35000
+    WHERE employee_id = 101;
+    COMMIT;
+END;
+/</code></pre>
+<p>Multiple columns can be updated in one statement:</p>
+<pre><code>UPDATE employees
+SET salary = 40000,
+    department_id = 20
+WHERE employee_id = 101;</code></pre>
+<p>Always verify the WHERE condition before executing UPDATE statements.</p>
+<h2 id="13-delete">13. DELETE</h2>
+<pre><code>BEGIN
+    DELETE FROM employees
+    WHERE employee_id = 101;
+    COMMIT;
+END;
+/</code></pre>
+<p>DELETE FROM employees removes all rows but is still a DML statement and can be rolled back before commit.</p>
+<h2 id="14-merge">14. MERGE</h2>
+<p>MERGE performs an UPDATE when a matching record exists and an INSERT when it does not. This is often called an UPSERT.</p>
+<pre><code>MERGE INTO employee_target t
+USING employee_source s
+ON (t.employee_id = s.employee_id)
+WHEN MATCHED THEN
+    UPDATE SET t.salary = s.salary
+WHEN NOT MATCHED THEN
+    INSERT (employee_id, salary)
+    VALUES (s.employee_id, s.salary);</code></pre>
+<p>Use MERGE for synchronizing tables, importing data, and inserting or updating records in one statement.</p>
+<h2 id="15-transaction-control-statements">15. Transaction Control Statements</h2>
+<div class="table-wrap"><table><tr><th>Statement</th><th>Purpose</th></tr><tr><td>COMMIT</td><td>Saves transaction changes</td></tr><tr><td>ROLLBACK</td><td>Reverses uncommitted changes</td></tr><tr><td>SAVEPOINT</td><td>Creates a rollback point</td></tr><tr><td>ROLLBACK TO</td><td>Rolls back to a savepoint</td></tr><tr><td>SET TRANSACTION</td><td>Sets transaction characteristics</td></tr></table></div>
+<pre><code>BEGIN
+    UPDATE employees SET salary = 35000 WHERE employee_id = 101;
+    SAVEPOINT sp1;
+    UPDATE employees SET salary = 45000 WHERE employee_id = 102;
+    ROLLBACK TO sp1;
+    COMMIT;
+END;
+/</code></pre>
+<p>SET TRANSACTION READ ONLY must be the first statement in the transaction. DDL statements generally cause implicit commits in Oracle.</p>
+<h1 id="part-4-cursors">PART 4 – CURSORS</h1>
+<h2 id="16-what-is-a-cursor">16. What is a Cursor?</h2>
+<p>A cursor is a pointer to a SQL statement&#x27;s result set. It allows PL/SQL to process query results. The two main types are implicit and explicit cursors.</p>
+<h2 id="17-implicit-cursor">17. Implicit Cursor</h2>
+<p>Oracle automatically creates an implicit cursor when executing SQL statements. You do not declare, open or close it.</p>
+<pre><code>BEGIN
+    UPDATE employees
+    SET salary = salary + 5000
+    WHERE department_id = 10;
+    DBMS_OUTPUT.PUT_LINE(&#x27;Rows Updated: &#x27; || SQL%ROWCOUNT);
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Meaning</th></tr><tr><td>SQL%FOUND</td><td>TRUE if the last SQL statement affected at least one row</td></tr><tr><td>SQL%NOTFOUND</td><td>TRUE if the last SQL statement affected no rows</td></tr><tr><td>SQL%ROWCOUNT</td><td>Number of rows affected</td></tr><tr><td>SQL%ISOPEN</td><td>Always FALSE for an implicit cursor</td></tr></table></div>
+<h2 id="18-explicit-cursor">18. Explicit Cursor</h2>
+<p>An explicit cursor is declared by the developer to process a query that can return multiple rows. Its four operations are DECLARE, OPEN, FETCH and CLOSE.</p>
+<pre><code>DECLARE
+    CURSOR c_employee IS
+        SELECT employee_id, employee_name, salary FROM employees;
+    v_id employees.employee_id%TYPE;
+    v_name employees.employee_name%TYPE;
+    v_salary employees.salary%TYPE;
+BEGIN
+    OPEN c_employee;
+    LOOP
+        FETCH c_employee INTO v_id, v_name, v_salary;
+        EXIT WHEN c_employee%NOTFOUND;
+        DBMS_OUTPUT.PUT_LINE(v_id || &#x27; - &#x27; || v_name || &#x27; - &#x27; || v_salary);
+    END LOOP;
+    CLOSE c_employee;
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Meaning</th></tr><tr><td>cursor_name%FOUND</td><td>TRUE if the last FETCH returned a row</td></tr><tr><td>cursor_name%NOTFOUND</td><td>TRUE if the last FETCH did not return a row</td></tr><tr><td>cursor_name%ROWCOUNT</td><td>Number of rows fetched so far</td></tr><tr><td>cursor_name%ISOPEN</td><td>TRUE if the cursor is open</td></tr></table></div>
+<h3 id="18-1-cursor-for-loop">18.1 Cursor FOR LOOP</h3>
+<p>A cursor FOR LOOP automatically opens, fetches and closes the cursor.</p>
+<pre><code>DECLARE
+    CURSOR c_employee IS
+        SELECT employee_id, employee_name, salary FROM employees;
+BEGIN
+    FOR rec IN c_employee LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            rec.employee_id || &#x27; - &#x27; || rec.employee_name || &#x27; - &#x27; || rec.salary
+        );
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="18-2-parameterized-cursor">18.2 Parameterized Cursor</h3>
+<pre><code>DECLARE
+    CURSOR c_employee(p_dept_id NUMBER) IS
+        SELECT employee_id, employee_name
+        FROM employees
+        WHERE department_id = p_dept_id;
+BEGIN
+    FOR rec IN c_employee(10) LOOP
+        DBMS_OUTPUT.PUT_LINE(rec.employee_name);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="18-3-cursor-for-update">18.3 Cursor FOR UPDATE</h3>
+<p>FOR UPDATE locks selected rows for subsequent updates. WHERE CURRENT OF updates the row currently pointed to by the cursor.</p>
+<pre><code>DECLARE
+    CURSOR c_employee IS
+        SELECT employee_id, salary
+        FROM employees
+        WHERE department_id = 10
+        FOR UPDATE OF salary;
+BEGIN
+    FOR rec IN c_employee LOOP
+        UPDATE employees
+        SET salary = salary + 1000
+        WHERE CURRENT OF c_employee;
+    END LOOP;
+    COMMIT;
+END;
+/</code></pre>
+<h3 id="18-4-ref-cursor-and-sys-refcursor">18.4 REF CURSOR and SYS_REFCURSOR</h3>
+<p>A REF CURSOR is a cursor variable that can refer to different query result sets and can be passed between program units. A strong REF CURSOR has a defined return row type; a weak REF CURSOR does not. SYS_REFCURSOR is Oracle&#x27;s predefined weak REF CURSOR type.</p>
+<pre><code>DECLARE
+    TYPE t_employee_cursor IS REF CURSOR;
+    c_employee t_employee_cursor;
+    v_name employees.employee_name%TYPE;
+BEGIN
+    OPEN c_employee FOR
+        SELECT employee_name FROM employees;
+    LOOP
+        FETCH c_employee INTO v_name;
+        EXIT WHEN c_employee%NOTFOUND;
+        DBMS_OUTPUT.PUT_LINE(v_name);
+    END LOOP;
+    CLOSE c_employee;
+END;
+/</code></pre>
+<pre><code>CREATE OR REPLACE PROCEDURE get_employees (
+    p_result OUT SYS_REFCURSOR
+)
+IS
+BEGIN
+    OPEN p_result FOR
+        SELECT employee_id, employee_name FROM employees;
+END;
+/</code></pre>
+<p>REF CURSORs are commonly used to return result sets to applications, reporting systems and custom APIs.</p>
+<h1 id="part-5-procedures-and-functions">PART 5 – PROCEDURES AND FUNCTIONS</h1>
+<h2 id="19-stored-procedures">19. Stored Procedures</h2>
+<p>A procedure is a named PL/SQL program unit stored in the database. It performs an operation and can accept parameters.</p>
+<h3 id="19-1-procedure-syntax-and-simple-procedure">19.1 Procedure syntax and simple procedure</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE display_message
+IS
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Welcome to PL/SQL&#x27;);
+END;
+/
+
+BEGIN
+    display_message;
+END;
+/
+
+-- Or:
+EXEC display_message;</code></pre>
+<h3 id="19-2-procedure-with-in-parameter">19.2 Procedure with IN parameter</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE get_employee (
+    p_employee_id IN NUMBER
+)
+IS
+    v_name employees.employee_name%TYPE;
+BEGIN
+    SELECT employee_name INTO v_name
+    FROM employees
+    WHERE employee_id = p_employee_id;
+    DBMS_OUTPUT.PUT_LINE(v_name);
+END;
+/
+
+EXEC get_employee(101);</code></pre>
+<h3 id="19-3-procedure-with-out-parameter">19.3 Procedure with OUT parameter</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE get_salary (
+    p_employee_id IN NUMBER,
+    p_salary OUT NUMBER
+)
+IS
+BEGIN
+    SELECT salary INTO p_salary
+    FROM employees
+    WHERE employee_id = p_employee_id;
+END;
+/
+
+DECLARE
+    v_salary NUMBER;
+BEGIN
+    get_salary(101, v_salary);
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+END;
+/</code></pre>
+<h3 id="19-4-procedure-with-in-out-parameter">19.4 Procedure with IN OUT parameter</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE increase_salary (
+    p_salary IN OUT NUMBER
+)
+IS
+BEGIN
+    p_salary := p_salary + 5000;
+END;
+/
+
+DECLARE
+    v_salary NUMBER := 30000;
+BEGIN
+    increase_salary(v_salary);
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+END;
+/</code></pre>
+<h3 id="19-5-default-and-named-parameters">19.5 Default and named parameters</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE display_employee (
+    p_employee_id IN NUMBER DEFAULT 101
+)
+IS
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(p_employee_id);
+END;
+/
+
+EXEC display_employee;
+EXEC display_employee(105);
+
+BEGIN
+    get_employee(p_employee_id =&gt; 101);
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>Mode</th><th>Receives input</th><th>Returns output</th></tr><tr><td>IN</td><td>Yes</td><td>No</td></tr><tr><td>OUT</td><td>No</td><td>Yes</td></tr><tr><td>IN OUT</td><td>Yes</td><td>Yes</td></tr></table></div>
+<h2 id="20-functions">20. Functions</h2>
+<p>A function is a named PL/SQL program unit that returns a value using RETURN.</p>
+<pre><code>CREATE OR REPLACE FUNCTION calculate_bonus (
+    p_salary IN NUMBER
+)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN p_salary * 0.10;
+END;
+/
+
+DECLARE
+    v_bonus NUMBER;
+BEGIN
+    v_bonus := calculate_bonus(50000);
+    DBMS_OUTPUT.PUT_LINE(v_bonus);
+END;
+/
+
+SELECT calculate_bonus(50000) FROM dual;</code></pre>
+<h3 id="20-1-function-with-multiple-parameters">20.1 Function with multiple parameters</h3>
+<pre><code>CREATE OR REPLACE FUNCTION calculate_total (
+    p_amount IN NUMBER,
+    p_tax IN NUMBER
+)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN p_amount + (p_amount * p_tax / 100);
+END;
+/
+
+SELECT calculate_total(10000, 18) FROM dual;</code></pre>
+<h3 id="20-2-procedure-versus-function">20.2 Procedure versus Function</h3>
+<div class="table-wrap"><table><tr><th>Procedure</th><th>Function</th></tr><tr><td>Performs an operation</td><td>Computes and returns a value</td></tr><tr><td>Does not require a RETURN value</td><td>Must have a RETURN type and return a value</td></tr><tr><td>Can have IN, OUT and IN OUT parameters</td><td>Can have IN, OUT and IN OUT parameters in PL/SQL</td></tr><tr><td>Called as a PL/SQL statement</td><td>Can be used in expressions</td></tr><tr><td>Cannot directly be used as a SQL expression</td><td>Can be called from SQL when SQL restrictions are satisfied</td></tr></table></div>
+<p>Functions called from SQL have restrictions on the operations they can perform. They cannot freely perform transaction control or arbitrary DML in the context of a SQL query.</p>
+<h1 id="part-6-packages">PART 6 – PACKAGES</h1>
+<h2 id="21-what-is-a-package">21. What is a Package?</h2>
+<p>A package groups related procedures, functions, variables, constants, cursors, types and exceptions. It helps organize large PL/SQL applications. A package contains a specification and a body.</p>
+<h2 id="22-package-specification">22. Package Specification</h2>
+<p>The specification declares public members that can be accessed outside the package.</p>
+<pre><code>CREATE OR REPLACE PACKAGE employee_pkg
+IS
+    PROCEDURE get_employee(p_employee_id IN NUMBER);
+    FUNCTION calculate_bonus(p_salary IN NUMBER) RETURN NUMBER;
+END employee_pkg;
+/</code></pre>
+<h2 id="23-package-body">23. Package Body</h2>
+<p>The package body implements procedures and functions declared in the specification.</p>
+<pre><code>CREATE OR REPLACE PACKAGE BODY employee_pkg
+IS
+    PROCEDURE get_employee(p_employee_id IN NUMBER)
+    IS
+        v_name VARCHAR2(100);
+    BEGIN
+        SELECT employee_name INTO v_name
+        FROM employees
+        WHERE employee_id = p_employee_id;
+        DBMS_OUTPUT.PUT_LINE(v_name);
+    END get_employee;
+
+    FUNCTION calculate_bonus(p_salary IN NUMBER)
+    RETURN NUMBER
+    IS
+    BEGIN
+        RETURN p_salary * 0.10;
+    END calculate_bonus;
+END employee_pkg;
+/</code></pre>
+<h2 id="24-calling-package-members">24. Calling Package Members</h2>
+<pre><code>BEGIN
+    employee_pkg.get_employee(101);
+    DBMS_OUTPUT.PUT_LINE(employee_pkg.calculate_bonus(50000));
+END;
+/</code></pre>
+<h2 id="25-public-and-private-members">25. Public and Private Members</h2>
+<p>Public members are declared in the package specification. Private members are declared only in the package body and are accessible only within that package body.</p>
+<pre><code>CREATE OR REPLACE PACKAGE BODY employee_pkg
+IS
+    PROCEDURE validate_employee
+    IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Validation completed&#x27;);
+    END;
+
+    PROCEDURE get_employee(p_employee_id IN NUMBER)
+    IS
+    BEGIN
+        validate_employee;
+        DBMS_OUTPUT.PUT_LINE(p_employee_id);
+    END;
+END employee_pkg;
+/</code></pre>
+<h2 id="26-package-variables">26. Package Variables</h2>
+<p>Variables declared in a package can retain their values throughout the lifetime of the package instantiation in a database session.</p>
+<pre><code>CREATE OR REPLACE PACKAGE counter_pkg
+IS
+    g_counter NUMBER := 0;
+    PROCEDURE increment_counter;
+END counter_pkg;
+/
+
+CREATE OR REPLACE PACKAGE BODY counter_pkg
+IS
+    PROCEDURE increment_counter
+    IS
+    BEGIN
+        g_counter := g_counter + 1;
+    END;
+END counter_pkg;
+/
+
+BEGIN
+    counter_pkg.increment_counter;
+    counter_pkg.increment_counter;
+    DBMS_OUTPUT.PUT_LINE(counter_pkg.g_counter);
+END;
+/</code></pre>
+<p>Output: 2.</p>
+<h2 id="27-package-initialization-section">27. Package Initialization Section</h2>
+<p>A package body can contain initialization code that runs when the package is first instantiated in a session.</p>
+<pre><code>CREATE OR REPLACE PACKAGE BODY employee_pkg
+IS
+    PROCEDURE display_message
+    IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Hello&#x27;);
+    END;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Package initialized&#x27;);
+END employee_pkg;
+/</code></pre>
+<p>Packages are used to group related business logic, reuse common functions, manage application-level variables, provide modular architecture and control access to internal implementation.</p>
+<h1 id="part-7-exception-handling">PART 7 – EXCEPTION HANDLING</h1>
+<h2 id="28-what-is-exception-handling">28. What is Exception Handling?</h2>
+<p>Exception handling detects and handles errors during PL/SQL execution. An unhandled runtime exception terminates the current PL/SQL block.</p>
+<pre><code>BEGIN
+    statements;
+EXCEPTION
+    WHEN exception_name THEN
+        statements;
+    WHEN OTHERS THEN
+        statements;
+END;
+/</code></pre>
+<h2 id="29-predefined-exceptions">29. Predefined Exceptions</h2>
+<div class="table-wrap"><table><tr><th>Exception</th><th>Meaning</th><th>Typical error</th></tr><tr><td>NO_DATA_FOUND</td><td>SELECT INTO returned no rows</td><td>ORA-01403</td></tr><tr><td>TOO_MANY_ROWS</td><td>SELECT INTO returned multiple rows</td><td>ORA-01422</td></tr><tr><td>ZERO_DIVIDE</td><td>Division by zero</td><td>ORA-01476</td></tr><tr><td>DUP_VAL_ON_INDEX</td><td>Duplicate value in unique constraint</td><td>ORA-00001</td></tr><tr><td>INVALID_CURSOR</td><td>Invalid cursor operation</td><td>ORA-01001</td></tr><tr><td>CURSOR_ALREADY_OPEN</td><td>Cursor already open</td><td>ORA-06511</td></tr><tr><td>VALUE_ERROR</td><td>Conversion or value error</td><td>ORA-06502</td></tr><tr><td>STORAGE_ERROR</td><td>Memory storage error</td><td>ORA-06500</td></tr><tr><td>TIMEOUT_ON_RESOURCE</td><td>Timeout while waiting for a resource</td><td>ORA-00051</td></tr><tr><td>LOGIN_DENIED</td><td>Invalid login credentials</td><td>ORA-01017</td></tr></table></div>
+<pre><code>DECLARE
+    v_name VARCHAR2(100);
+BEGIN
+    SELECT employee_name INTO v_name
+    FROM employees
+    WHERE employee_id = 999;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Employee not found&#x27;);
+END;
+/</code></pre>
+<h2 id="30-user-defined-exceptions">30. User-Defined Exceptions</h2>
+<pre><code>DECLARE
+    e_invalid_salary EXCEPTION;
+    v_salary NUMBER := -5000;
+BEGIN
+    IF v_salary &lt; 0 THEN
+        RAISE e_invalid_salary;
+    END IF;
+EXCEPTION
+    WHEN e_invalid_salary THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Invalid salary&#x27;);
+END;
+/</code></pre>
+<h2 id="31-raise-statement">31. RAISE Statement</h2>
+<p>RAISE explicitly raises an exception. Inside an exception handler, a bare RAISE re-raises the currently handled exception.</p>
+<pre><code>DECLARE
+    e_invalid_employee EXCEPTION;
+BEGIN
+    RAISE e_invalid_employee;
+EXCEPTION
+    WHEN e_invalid_employee THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Invalid employee&#x27;);
+END;
+/</code></pre>
+<h2 id="32-raise-application-error">32. RAISE_APPLICATION_ERROR</h2>
+<p>Raises application-specific Oracle errors. The error number must be between -20000 and -20999.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE validate_salary (
+    p_salary IN NUMBER
+)
+IS
+BEGIN
+    IF p_salary &lt; 0 THEN
+        RAISE_APPLICATION_ERROR(-20001, &#x27;Salary cannot be negative&#x27;);
+    END IF;
+END;
+/</code></pre>
+<h2 id="33-pragma-exception-init">33. PRAGMA EXCEPTION_INIT</h2>
+<p>Associates a user-defined exception with an Oracle error number.</p>
+<pre><code>DECLARE
+    e_custom_error EXCEPTION;
+    PRAGMA EXCEPTION_INIT(e_custom_error, -20001);
+BEGIN
+    RAISE_APPLICATION_ERROR(-20001, &#x27;Custom Error&#x27;);
+EXCEPTION
+    WHEN e_custom_error THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Handled custom error&#x27;);
+END;
+/</code></pre>
+<h2 id="34-sqlcode-and-sqlerrm">34. SQLCODE and SQLERRM</h2>
+<div class="table-wrap"><table><tr><th>Function</th><th>Meaning</th></tr><tr><td>SQLCODE</td><td>Returns the Oracle error number</td></tr><tr><td>SQLERRM</td><td>Returns the Oracle error message</td></tr></table></div>
+<pre><code>BEGIN
+    DECLARE
+        v_result NUMBER;
+    BEGIN
+        v_result := 100 / 0;
+    END;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Code: &#x27; || SQLCODE);
+        DBMS_OUTPUT.PUT_LINE(&#x27;Error: &#x27; || SQLERRM);
+END;
+/</code></pre>
+<h2 id="35-exception-propagation">35. Exception Propagation</h2>
+<p>If an exception is not handled in the current block, it propagates to the enclosing block.</p>
+<pre><code>BEGIN
+    BEGIN
+        RAISE VALUE_ERROR;
+    END;
+EXCEPTION
+    WHEN VALUE_ERROR THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Outer block handled the error&#x27;);
+END;
+/</code></pre>
+<h2 id="36-exception-handling-best-practices">36. Exception Handling Best Practices</h2>
+<ul><li>Handle expected exceptions explicitly.</li></ul>
+<ul><li>Avoid WHEN OTHERS without a meaningful handling strategy.</li></ul>
+<ul><li>Log errors with sufficient context.</li></ul>
+<ul><li>Use RAISE when an error must be propagated.</li></ul>
+<ul><li>Avoid silently suppressing errors.</li></ul>
+<ul><li>Do not assume COMMIT or ROLLBACK occurs automatically when an exception is raised.</li></ul>
+<h1 id="part-8-records-and-collections">PART 8 – RECORDS AND COLLECTIONS</h1>
+<h2 id="37-records">37. Records</h2>
+<p>A record is a composite variable that stores multiple related fields, potentially with different data types.</p>
+<h3 id="37-1-user-defined-record">37.1 User-defined RECORD</h3>
+<pre><code>DECLARE
+    TYPE t_employee IS RECORD (
+        employee_id NUMBER,
+        employee_name VARCHAR2(100),
+        salary NUMBER
+    );
+    v_employee t_employee;
+BEGIN
+    v_employee.employee_id := 101;
+    v_employee.employee_name := &#x27;Rahul&#x27;;
+    v_employee.salary := 30000;
+    DBMS_OUTPUT.PUT_LINE(v_employee.employee_name);
+END;
+/</code></pre>
+<h3 id="37-2-record-with-cursor">37.2 Record with cursor</h3>
+<pre><code>DECLARE
+    CURSOR c_employee IS
+        SELECT employee_id, employee_name, salary FROM employees;
+    v_employee c_employee%ROWTYPE;
+BEGIN
+    OPEN c_employee;
+    FETCH c_employee INTO v_employee;
+    DBMS_OUTPUT.PUT_LINE(v_employee.employee_name);
+    CLOSE c_employee;
+END;
+/</code></pre>
+<h3 id="37-3-record-assignment">37.3 Record assignment</h3>
+<pre><code>DECLARE
+    TYPE t_employee IS RECORD (id NUMBER, name VARCHAR2(100));
+    v_emp1 t_employee;
+    v_emp2 t_employee;
+BEGIN
+    v_emp1.id := 101;
+    v_emp1.name := &#x27;Rahul&#x27;;
+    v_emp2 := v_emp1;
+END;
+/</code></pre>
+<h2 id="38-collections">38. Collections</h2>
+<p>A collection is a group of elements of the same data type. Oracle supports associative arrays, nested tables and VARRAYs.</p>
+<h2 id="39-associative-array">39. Associative Array</h2>
+<p>An associative array is indexed by integer or string keys.</p>
+<pre><code>DECLARE
+    TYPE t_names IS TABLE OF VARCHAR2(100) INDEX BY PLS_INTEGER;
+    v_names t_names;
+BEGIN
+    v_names(1) := &#x27;Rahul&#x27;;
+    v_names(2) := &#x27;Amit&#x27;;
+    v_names(3) := &#x27;Kalpesh&#x27;;
+    DBMS_OUTPUT.PUT_LINE(v_names(3));
+END;
+/</code></pre>
+<p>String-indexed associative array:</p>
+<pre><code>DECLARE
+    TYPE t_salary IS TABLE OF NUMBER INDEX BY VARCHAR2(30);
+    v_salary t_salary;
+BEGIN
+    v_salary(&#x27;Rahul&#x27;) := 30000;
+    v_salary(&#x27;Amit&#x27;) := 40000;
+    DBMS_OUTPUT.PUT_LINE(v_salary(&#x27;Rahul&#x27;));
+END;
+/</code></pre>
+<h2 id="40-nested-table">40. Nested Table</h2>
+<p>A nested table can grow dynamically and can be stored as a database column when declared as a schema-level collection type.</p>
+<pre><code>DECLARE
+    TYPE t_numbers IS TABLE OF NUMBER;
+    v_numbers t_numbers := t_numbers(10, 20, 30);
+BEGIN
+    v_numbers.EXTEND;
+    v_numbers(4) := 40;
+    DBMS_OUTPUT.PUT_LINE(v_numbers(4));
+END;
+/</code></pre>
+<h2 id="41-varray">41. VARRAY</h2>
+<p>A VARRAY has a predefined maximum number of elements.</p>
+<pre><code>DECLARE
+    TYPE t_numbers IS VARRAY(5) OF NUMBER;
+    v_numbers t_numbers := t_numbers(10, 20, 30);
+BEGIN
+    v_numbers.EXTEND;
+    v_numbers(4) := 40;
+    DBMS_OUTPUT.PUT_LINE(v_numbers(4));
+END;
+/</code></pre>
+<h2 id="42-collection-methods">42. Collection Methods</h2>
+<div class="table-wrap"><table><tr><th>Method</th><th>Meaning</th></tr><tr><td>COUNT</td><td>Returns number of existing elements</td></tr><tr><td>FIRST</td><td>Returns first index</td></tr><tr><td>LAST</td><td>Returns last index</td></tr><tr><td>PRIOR(n)</td><td>Returns previous existing index</td></tr><tr><td>NEXT(n)</td><td>Returns next existing index</td></tr><tr><td>EXISTS(n)</td><td>Checks whether an element exists</td></tr><tr><td>EXTEND</td><td>Adds elements to nested table or VARRAY</td></tr><tr><td>TRIM</td><td>Removes elements from the end</td></tr><tr><td>DELETE</td><td>Deletes elements from the collection</td></tr><tr><td>LIMIT</td><td>Returns maximum size; relevant to VARRAY</td></tr></table></div>
+<pre><code>DECLARE
+    TYPE t_numbers IS TABLE OF NUMBER;
+    v_numbers t_numbers := t_numbers(10, 20, 30);
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Count: &#x27; || v_numbers.COUNT);
+    DBMS_OUTPUT.PUT_LINE(&#x27;First: &#x27; || v_numbers.FIRST);
+    DBMS_OUTPUT.PUT_LINE(&#x27;Last: &#x27; || v_numbers.LAST);
+    v_numbers.EXTEND;
+    v_numbers(4) := 40;
+    v_numbers.DELETE(2);
+    DBMS_OUTPUT.PUT_LINE(
+        &#x27;Exists: &#x27; ||
+        CASE WHEN v_numbers.EXISTS(2) THEN &#x27;YES&#x27; ELSE &#x27;NO&#x27; END
+    );
+END;
+/</code></pre>
+<h2 id="43-collection-comparison">43. Collection Comparison</h2>
+<div class="table-wrap"><table><tr><th>Feature</th><th>Associative Array</th><th>Nested Table</th><th>VARRAY</th></tr><tr><td>Index</td><td>Integer/string</td><td>Integer</td><td>Integer</td></tr><tr><td>Maximum size</td><td>No predefined limit</td><td>No predefined limit</td><td>Fixed maximum</td></tr><tr><td>Can have gaps</td><td>Yes</td><td>Yes, after DELETE</td><td>Generally dense</td></tr><tr><td>Database storage</td><td>PL/SQL only</td><td>Yes, with SQL type</td><td>Yes, with SQL type</td></tr><tr><td>EXTEND</td><td>No</td><td>Yes</td><td>Yes</td></tr></table></div>
+<h1 id="part-9-advanced-pl-sql">PART 9 – ADVANCED PL/SQL</h1>
+<h2 id="44-dynamic-sql">44. Dynamic SQL</h2>
+<p>Dynamic SQL allows SQL statements to be constructed and executed at runtime. It is useful when table names, column names or SQL statements are not known at compile time.</p>
+<h3 id="44-1-execute-immediate">44.1 EXECUTE IMMEDIATE</h3>
+<pre><code>DECLARE
+    v_table_name VARCHAR2(100) := &#x27;EMPLOYEES&#x27;;
+    v_count NUMBER;
+BEGIN
+    EXECUTE IMMEDIATE
+        &#x27;SELECT COUNT(*) FROM &#x27; || v_table_name
+        INTO v_count;
+    DBMS_OUTPUT.PUT_LINE(v_count);
+END;
+/</code></pre>
+<h3 id="44-2-dynamic-sql-with-using">44.2 Dynamic SQL with USING</h3>
+<pre><code>DECLARE
+    v_salary NUMBER;
+    v_employee_id NUMBER := 101;
+BEGIN
+    EXECUTE IMMEDIATE
+        &#x27;SELECT salary FROM employees WHERE employee_id = :id&#x27;
+    INTO v_salary
+    USING v_employee_id;
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+END;
+/</code></pre>
+<h3 id="44-3-dynamic-insert">44.3 Dynamic INSERT</h3>
+<pre><code>DECLARE
+    v_employee_id NUMBER := 105;
+    v_name VARCHAR2(100) := &#x27;Amit&#x27;;
+BEGIN
+    EXECUTE IMMEDIATE
+        &#x27;INSERT INTO employees (employee_id, employee_name) VALUES (:1, :2)&#x27;
+    USING v_employee_id, v_name;
+    COMMIT;
+END;
+/</code></pre>
+<h3 id="44-4-dynamic-ddl">44.4 Dynamic DDL</h3>
+<pre><code>BEGIN
+    EXECUTE IMMEDIATE
+        &#x27;CREATE TABLE test_table (id NUMBER, name VARCHAR2(100))&#x27;;
+END;
+/</code></pre>
+<p>DDL statements such as CREATE and DROP cause implicit commits in Oracle. Use bind variables for values. Table and column names cannot be bound as ordinary values; validate dynamic identifiers using methods such as DBMS_ASSERT.</p>
+<h3 id="44-5-dbms-sql">44.5 DBMS_SQL</h3>
+<p>DBMS_SQL supports dynamic SQL when statement structure or input/output variables are not known in advance. Typical operations include OPEN_CURSOR, PARSE, BIND_VARIABLE, DEFINE_COLUMN, EXECUTE, FETCH_ROWS, COLUMN_VALUE and CLOSE_CURSOR.</p>
+<pre><code>DECLARE
+    v_cursor NUMBER;
+    v_count NUMBER;
+BEGIN
+    v_cursor := DBMS_SQL.OPEN_CURSOR;
+    DBMS_SQL.PARSE(v_cursor,
+        &#x27;SELECT COUNT(*) FROM employees&#x27;,
+        DBMS_SQL.NATIVE);
+    DBMS_SQL.DEFINE_COLUMN(v_cursor, 1, v_count);
+    DBMS_SQL.EXECUTE(v_cursor);
+    IF DBMS_SQL.FETCH_ROWS(v_cursor) &gt; 0 THEN
+        DBMS_SQL.COLUMN_VALUE(v_cursor, 1, v_count);
+    END IF;
+    DBMS_OUTPUT.PUT_LINE(v_count);
+    DBMS_SQL.CLOSE_CURSOR(v_cursor);
+EXCEPTION
+    WHEN OTHERS THEN
+        IF DBMS_SQL.IS_OPEN(v_cursor) THEN
+            DBMS_SQL.CLOSE_CURSOR(v_cursor);
+        END IF;
+        RAISE;
+END;
+/</code></pre>
+<h2 id="45-bulk-collect">45. BULK COLLECT</h2>
+<p>BULK COLLECT retrieves multiple rows from SQL into a PL/SQL collection in one operation. It reduces communication overhead between the SQL and PL/SQL engines.</p>
+<pre><code>DECLARE
+    TYPE t_names IS TABLE OF employees.employee_name%TYPE;
+    v_names t_names;
+BEGIN
+    SELECT employee_name BULK COLLECT INTO v_names
+    FROM employees;
+    FOR i IN 1..v_names.COUNT LOOP
+        DBMS_OUTPUT.PUT_LINE(v_names(i));
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="45-1-bulk-collect-with-limit">45.1 BULK COLLECT with LIMIT</h3>
+<p>LIMIT is useful when retrieving a large number of rows in batches to control memory consumption.</p>
+<pre><code>DECLARE
+    CURSOR c_employee IS
+        SELECT employee_id, employee_name FROM employees;
+    TYPE t_employee IS TABLE OF c_employee%ROWTYPE;
+    v_employees t_employee;
+BEGIN
+    OPEN c_employee;
+    LOOP
+        FETCH c_employee BULK COLLECT INTO v_employees LIMIT 100;
+        EXIT WHEN v_employees.COUNT = 0;
+        FOR i IN 1..v_employees.COUNT LOOP
+            DBMS_OUTPUT.PUT_LINE(v_employees(i).employee_name);
+        END LOOP;
+    END LOOP;
+    CLOSE c_employee;
+END;
+/</code></pre>
+<h2 id="46-forall">46. FORALL</h2>
+<p>FORALL executes DML statements in batches using collection elements. It is generally more efficient than repeatedly executing the same DML statement in a conventional FOR LOOP.</p>
+<pre><code>DECLARE
+    TYPE t_ids IS TABLE OF NUMBER;
+    v_ids t_ids := t_ids(101, 102, 103);
+BEGIN
+    FORALL i IN 1..v_ids.COUNT
+        UPDATE employees
+        SET salary = salary + 1000
+        WHERE employee_id = v_ids(i);
+    COMMIT;
+END;
+/</code></pre>
+<h3 id="46-1-forall-with-save-exceptions">46.1 FORALL with SAVE EXCEPTIONS</h3>
+<p>SAVE EXCEPTIONS allows bulk DML to continue when individual iterations fail, then reports errors through SQL%BULK_EXCEPTIONS.</p>
+<pre><code>DECLARE
+    TYPE t_ids IS TABLE OF NUMBER;
+    v_ids t_ids := t_ids(101, 102, 103);
+BEGIN
+    FORALL i IN 1..v_ids.COUNT SAVE EXCEPTIONS
+        UPDATE employees
+        SET salary = salary + 1000
+        WHERE employee_id = v_ids(i);
+EXCEPTION
+    WHEN OTHERS THEN
+        FOR i IN 1..SQL%BULK_EXCEPTIONS.COUNT LOOP
+            DBMS_OUTPUT.PUT_LINE(
+                &#x27;Index: &#x27; || SQL%BULK_EXCEPTIONS(i).ERROR_INDEX
+            );
+            DBMS_OUTPUT.PUT_LINE(
+                &#x27;Error: &#x27; || SQL%BULK_EXCEPTIONS(i).ERROR_CODE
+            );
+        END LOOP;
+        RAISE;
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>BULK COLLECT</th><th>FORALL</th></tr><tr><td>Retrieves rows from SQL into collections</td><td>Sends DML operations in batches</td></tr><tr><td>SQL to PL/SQL</td><td>PL/SQL to SQL</td></tr><tr><td>Used with SELECT and FETCH</td><td>Used with INSERT, UPDATE and DELETE</td></tr><tr><td>Improves retrieval performance</td><td>Improves DML performance</td></tr></table></div>
+<h2 id="47-pragma">47. PRAGMA</h2>
+<p>PRAGMA is a compiler directive that provides instructions to the PL/SQL compiler.</p>
+<div class="table-wrap"><table><tr><th>Pragma</th><th>Purpose</th></tr><tr><td>AUTONOMOUS_TRANSACTION</td><td>Makes a routine independent of the main transaction</td></tr><tr><td>EXCEPTION_INIT</td><td>Associates an exception with an Oracle error number</td></tr><tr><td>RESTRICT_REFERENCES</td><td>Legacy purity-level directive</td></tr><tr><td>SERIALLY_REUSABLE</td><td>Allows package state to be reused across server calls</td></tr><tr><td>INLINE</td><td>Requests subprogram inlining</td></tr><tr><td>UDF</td><td>Indicates a function is intended for SQL use</td></tr><tr><td>SUPPRESSES_WARNING_6009</td><td>Controls a specific compiler warning in supported releases</td></tr></table></div>
+<h3 id="47-1-autonomous-transaction">47.1 AUTONOMOUS_TRANSACTION</h3>
+<p>An autonomous transaction runs independently of the caller&#x27;s transaction and is commonly used for logging.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE log_error (
+    p_message IN VARCHAR2
+)
+IS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+BEGIN
+    INSERT INTO error_log (error_message, log_date)
+    VALUES (p_message, SYSDATE);
+    COMMIT;
+END;
+/</code></pre>
+<p>Its COMMIT or ROLLBACK does not commit or roll back the caller&#x27;s transaction.</p>
+<h3 id="47-2-inline">47.2 INLINE</h3>
+<pre><code>BEGIN
+    PRAGMA INLINE(calculate_bonus, &#x27;YES&#x27;);
+    NULL;
+END;
+/</code></pre>
+<p>Inlining is a compiler optimization request, not a guarantee.</p>
+<h3 id="47-3-udf">47.3 UDF</h3>
+<pre><code>CREATE OR REPLACE FUNCTION get_double(p_number NUMBER)
+RETURN NUMBER
+IS
+    PRAGMA UDF;
+BEGIN
+    RETURN p_number * 2;
+END;
+/</code></pre>
+<h1 id="part-10-triggers-and-database-objects">PART 10 – TRIGGERS AND DATABASE OBJECTS</h1>
+<h2 id="48-triggers">48. Triggers</h2>
+<p>A trigger is a stored PL/SQL program unit that automatically executes when a specified database event occurs.</p>
+<div class="table-wrap"><table><tr><th>Trigger type</th><th>Meaning</th></tr><tr><td>BEFORE</td><td>Executes before the triggering operation</td></tr><tr><td>AFTER</td><td>Executes after the triggering operation</td></tr><tr><td>INSTEAD OF</td><td>Executes instead of DML on a view</td></tr><tr><td>ROW LEVEL</td><td>Executes once for each affected row</td></tr><tr><td>STATEMENT LEVEL</td><td>Executes once for the entire statement</td></tr><tr><td>DDL</td><td>Executes for database DDL events</td></tr><tr><td>DATABASE EVENT</td><td>Executes for events such as logon and logoff</td></tr></table></div>
+<h3 id="48-1-before-insert-trigger">48.1 BEFORE INSERT trigger</h3>
+<pre><code>CREATE OR REPLACE TRIGGER trg_employee
+BEFORE INSERT ON employees
+FOR EACH ROW
+BEGIN
+    :NEW.created_date := SYSDATE;
+END;
+/</code></pre>
+<h3 id="48-2-after-update-trigger">48.2 AFTER UPDATE trigger</h3>
+<pre><code>CREATE OR REPLACE TRIGGER trg_salary_audit
+AFTER UPDATE OF salary ON employees
+FOR EACH ROW
+BEGIN
+    INSERT INTO salary_audit
+        (employee_id, old_salary, new_salary, changed_date)
+    VALUES
+        (:OLD.employee_id, :OLD.salary, :NEW.salary, SYSDATE);
+END;
+/</code></pre>
+<p>:OLD refers to values before the DML operation. :NEW refers to values after or being assigned by the DML operation.</p>
+<h3 id="48-3-statement-level-trigger">48.3 Statement-level trigger</h3>
+<pre><code>CREATE OR REPLACE TRIGGER trg_employee_insert
+AFTER INSERT ON employees
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Employee inserted&#x27;);
+END;
+/</code></pre>
+<h3 id="48-4-instead-of-trigger">48.4 INSTEAD OF trigger</h3>
+<pre><code>CREATE OR REPLACE TRIGGER trg_employee_view
+INSTEAD OF INSERT ON employee_view
+FOR EACH ROW
+BEGIN
+    INSERT INTO employees (employee_id, employee_name)
+    VALUES (:NEW.employee_id, :NEW.employee_name);
+END;
+/</code></pre>
+<h3 id="48-5-ddl-trigger">48.5 DDL trigger</h3>
+<pre><code>CREATE OR REPLACE TRIGGER trg_ddl_audit
+AFTER DDL ON SCHEMA
+BEGIN
+    INSERT INTO ddl_audit (object_name, event_date)
+    VALUES (ORA_DICT_OBJ_NAME, SYSDATE);
+END;
+/</code></pre>
+<h3 id="48-6-compound-trigger">48.6 Compound trigger</h3>
+<p>A compound trigger allows multiple timing sections within one trigger and can share state across those sections.</p>
+<pre><code>CREATE OR REPLACE TRIGGER trg_employee_compound
+FOR INSERT OR UPDATE ON employees
+COMPOUND TRIGGER
+    BEFORE STATEMENT IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Statement started&#x27;);
+    END BEFORE STATEMENT;
+
+    AFTER EACH ROW IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Employee: &#x27; || :NEW.employee_id);
+    END AFTER EACH ROW;
+
+    AFTER STATEMENT IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Statement completed&#x27;);
+    END AFTER STATEMENT;
+END trg_employee_compound;
+/</code></pre>
+<p>Triggers should be used carefully. Excessive business logic in triggers can make application behavior difficult to trace.</p>
+<h2 id="49-sequences">49. Sequences</h2>
+<p>A sequence generates numeric values, commonly used for primary keys.</p>
+<pre><code>CREATE SEQUENCE employee_seq
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+NOCYCLE
+CACHE 20;
+
+INSERT INTO employees (employee_id, employee_name)
+VALUES (employee_seq.NEXTVAL, &#x27;Rahul&#x27;);</code></pre>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Meaning</th></tr><tr><td>NEXTVAL</td><td>Generates the next sequence value</td></tr><tr><td>CURRVAL</td><td>Returns the current value in the session after NEXTVAL has been called</td></tr><tr><td>START WITH</td><td>Initial sequence value</td></tr><tr><td>INCREMENT BY</td><td>Increment between values</td></tr><tr><td>MINVALUE / MAXVALUE</td><td>Sequence bounds</td></tr><tr><td>CYCLE / NOCYCLE</td><td>Whether sequence can restart at its limit</td></tr><tr><td>CACHE / NOCACHE</td><td>Whether values are preallocated in memory</td></tr><tr><td>ORDER / NOORDER</td><td>Ordering behavior</td></tr></table></div>
+<p>Sequences can have gaps and do not guarantee gapless numbering.</p>
+<h2 id="50-views">50. Views</h2>
+<p>A view is a logical representation of data based on a SQL query.</p>
+<pre><code>CREATE OR REPLACE VIEW employee_view AS
+SELECT employee_id, employee_name, salary
+FROM employees
+WHERE salary &gt; 20000;
+
+SELECT * FROM employee_view;</code></pre>
+<p>Types include simple, complex, materialized, updatable and read-only views.</p>
+<h3 id="50-1-materialized-view">50.1 Materialized view</h3>
+<p>A materialized view stores query results physically and can be refreshed.</p>
+<pre><code>CREATE MATERIALIZED VIEW employee_summary
+BUILD IMMEDIATE
+REFRESH COMPLETE ON DEMAND
+AS
+SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id;</code></pre>
+<h2 id="51-synonyms">51. Synonyms</h2>
+<p>A synonym provides an alternative name for a database object. Synonyms can be private or public.</p>
+<pre><code>CREATE SYNONYM emp FOR employees;
+
+SELECT * FROM emp;</code></pre>
+<h2 id="52-database-links">52. Database Links</h2>
+<p>A database link connects one Oracle database to another.</p>
+<pre><code>CREATE DATABASE LINK remote_db
+CONNECT TO remote_user
+IDENTIFIED BY &quot;password&quot;
+USING &#x27;REMOTE_SERVICE&#x27;;
+
+SELECT * FROM employees@remote_db;</code></pre>
+<p>Use database links to access remote database objects. Protect credentials and follow organizational security requirements.</p>
+<h2 id="53-object-types">53. Object Types</h2>
+<p>Oracle supports user-defined object types.</p>
+<pre><code>CREATE OR REPLACE TYPE employee_type AS OBJECT (
+    employee_id NUMBER,
+    employee_name VARCHAR2(100),
+    salary NUMBER
+);
+/
+
+CREATE TABLE employee_objects OF employee_type;
+
+INSERT INTO employee_objects
+VALUES (employee_type(101, &#x27;Rahul&#x27;, 30000));</code></pre>
+<h1 id="part-11-additional-pl-sql-features">PART 11 – ADDITIONAL PL/SQL FEATURES</h1>
+<h2 id="54-subtypes">54. Subtypes</h2>
+<p>A subtype defines a new name for an existing datatype, optionally restricting its range or nullability.</p>
+<pre><code>DECLARE
+    SUBTYPE t_salary IS NUMBER(10,2);
+    v_salary t_salary := 30000;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_salary);
+END;
+/</code></pre>
+<h2 id="55-anchored-declarations">55. Anchored Declarations</h2>
+<p>Anchored declarations derive a datatype from an existing variable or database object. Examples: v_salary employees.salary%TYPE; and v_employee employees%ROWTYPE.</p>
+<h2 id="56-conditional-compilation">56. Conditional Compilation</h2>
+<p>Conditional compilation allows PL/SQL code to be included or excluded depending on compiler settings.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE test_compile
+IS
+BEGIN
+    $IF $$DEBUG_MODE $THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Debug enabled&#x27;);
+    $ELSE
+        DBMS_OUTPUT.PUT_LINE(&#x27;Debug disabled&#x27;);
+    $END
+END;
+/</code></pre>
+<p>Compilation flags can be defined through PLSQL_CCFLAGS.</p>
+<h2 id="57-function-based-sql-features">57. Function-Based SQL Features</h2>
+<div class="table-wrap"><table><tr><th>Feature</th><th>Meaning</th></tr><tr><td>Deterministic function</td><td>Declares that identical inputs produce identical results</td></tr><tr><td>Result cache</td><td>Caches function results under supported conditions</td></tr><tr><td>Pipelined function</td><td>Returns rows incrementally through a collection interface</td></tr><tr><td>Table function</td><td>Returns a collection that SQL can query</td></tr><tr><td>SQL macro</td><td>Generates SQL expressions or table expressions in supported releases</td></tr><tr><td>Function in WITH clause</td><td>Defines a local PL/SQL function for a SQL statement in supported releases</td></tr></table></div>
+<h3 id="57-1-deterministic-function">57.1 Deterministic function</h3>
+<pre><code>CREATE OR REPLACE FUNCTION get_square(p_number NUMBER)
+RETURN NUMBER DETERMINISTIC
+IS
+BEGIN
+    RETURN p_number * p_number;
+END;
+/</code></pre>
+<p>Do not mark a function DETERMINISTIC unless it genuinely returns the same result for the same inputs independently of changing database or session state.</p>
+<h3 id="57-2-result-cache">57.2 Result cache</h3>
+<pre><code>CREATE OR REPLACE FUNCTION get_department_name(p_department_id NUMBER)
+RETURN VARCHAR2
+RESULT_CACHE
+IS
+    v_name VARCHAR2(100);
+BEGIN
+    SELECT department_name INTO v_name
+    FROM departments
+    WHERE department_id = p_department_id;
+    RETURN v_name;
+END;
+/</code></pre>
+<p>Oracle manages the result cache and invalidation for supported dependencies.</p>
+<h3 id="57-3-pipelined-table-function">57.3 Pipelined table function</h3>
+<pre><code>CREATE OR REPLACE TYPE t_number_table AS TABLE OF NUMBER;
+/
+
+CREATE OR REPLACE FUNCTION generate_numbers
+RETURN t_number_table PIPELINED
+IS
+BEGIN
+    FOR i IN 1..5 LOOP
+        PIPE ROW(i);
+    END LOOP;
+    RETURN;
+END;
+/
+
+SELECT * FROM TABLE(generate_numbers());</code></pre>
+<h2 id="58-hierarchical-queries">58. Hierarchical Queries</h2>
+<p>Oracle SQL supports hierarchical queries for parent-child relationships.</p>
+<pre><code>SELECT employee_id, employee_name, manager_id, LEVEL
+FROM employees
+START WITH manager_id IS NULL
+CONNECT BY PRIOR employee_id = manager_id;</code></pre>
+<p>Important keywords: START WITH, CONNECT BY, PRIOR, LEVEL, CONNECT_BY_ROOT, SYS_CONNECT_BY_PATH, CONNECT_BY_ISLEAF and NOCYCLE. Use for employee structures, organizational hierarchies, bills of materials and parent-child data.</p>
+<h2 id="59-analytic-functions">59. Analytic Functions</h2>
+<p>Analytic functions calculate across related rows without collapsing them into a single grouped row.</p>
+<div class="table-wrap"><table><tr><th>Function</th><th>Meaning</th></tr><tr><td>ROW_NUMBER</td><td>Assigns unique sequential row numbers</td></tr><tr><td>RANK</td><td>Assigns ranking with gaps for ties</td></tr><tr><td>DENSE_RANK</td><td>Assigns ranking without gaps</td></tr><tr><td>LAG</td><td>Retrieves a previous row&#x27;s value</td></tr><tr><td>LEAD</td><td>Retrieves a subsequent row&#x27;s value</td></tr><tr><td>FIRST_VALUE</td><td>Retrieves the first value in a window</td></tr><tr><td>LAST_VALUE</td><td>Retrieves the last value in a window</td></tr><tr><td>NTILE</td><td>Divides rows into buckets</td></tr><tr><td>SUM OVER</td><td>Calculates a windowed sum</td></tr><tr><td>COUNT OVER</td><td>Calculates a windowed count</td></tr></table></div>
+<pre><code>SELECT employee_id, employee_name, salary,
+       ROW_NUMBER() OVER (
+           PARTITION BY department_id
+           ORDER BY salary DESC
+       ) AS rn
+FROM employees;</code></pre>
+<p>Analytic functions are SQL features rather than PL/SQL-only constructs, but they are essential for Oracle database developers.</p>
+<h2 id="60-dbms-output">60. DBMS_OUTPUT</h2>
+<p>DBMS_OUTPUT is used to display messages during PL/SQL execution. Enable the DBMS Output panel in SQL Developer to see messages.</p>
+<pre><code>BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#x27;Hello World&#x27;);
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>Method</th><th>Use</th></tr><tr><td>PUT</td><td>Displays text without automatically adding a newline</td></tr><tr><td>PUT_LINE</td><td>Displays text followed by a newline</td></tr><tr><td>NEW_LINE</td><td>Inserts a newline</td></tr><tr><td>GET_LINE</td><td>Retrieves one buffered output line</td></tr><tr><td>GET_LINES</td><td>Retrieves multiple buffered output lines</td></tr><tr><td>ENABLE</td><td>Enables output buffering</td></tr><tr><td>DISABLE</td><td>Disables output buffering</td></tr></table></div>
+<h2 id="61-dbms-lock">61. DBMS_LOCK</h2>
+<p>DBMS_LOCK provides synchronization mechanisms such as user-defined locks. Use cases include coordinating sessions and managing application-level synchronization.</p>
+<h2 id="62-dbms-scheduler">62. DBMS_SCHEDULER</h2>
+<p>DBMS_SCHEDULER is used to schedule database jobs.</p>
+<pre><code>BEGIN
+    DBMS_SCHEDULER.CREATE_JOB(
+        job_name        =&gt; &#x27;EMPLOYEE_JOB&#x27;,
+        job_type        =&gt; &#x27;PLSQL_BLOCK&#x27;,
+        job_action      =&gt; &#x27;BEGIN NULL; END;&#x27;,
+        start_date      =&gt; SYSTIMESTAMP,
+        repeat_interval =&gt; &#x27;FREQ=DAILY&#x27;,
+        enabled         =&gt; TRUE
+    );
+END;
+/</code></pre>
+<p>Other important procedures include CREATE_JOB, ENABLE, DISABLE, RUN_JOB, DROP_JOB and SET_ATTRIBUTE.</p>
+<h1 id="part-12-json-xml-file-handling-and-rest-apis">PART 12 – JSON, XML, FILE HANDLING AND REST APIs</h1>
+<h2 id="63-json-handling">63. JSON Handling</h2>
+<p>JSON is widely used for exchanging data between applications and APIs. Oracle provides JSON support through SQL functions and PL/SQL object types.</p>
+<h3 id="63-1-json-object-t">63.1 JSON_OBJECT_T</h3>
+<pre><code>DECLARE
+    v_json JSON_OBJECT_T;
+BEGIN
+    v_json := JSON_OBJECT_T();
+    v_json.PUT(&#x27;employee_id&#x27;, 101);
+    v_json.PUT(&#x27;employee_name&#x27;, &#x27;Rahul&#x27;);
+    v_json.PUT(&#x27;salary&#x27;, 30000);
+    DBMS_OUTPUT.PUT_LINE(v_json.TO_STRING);
+END;
+/</code></pre>
+<h3 id="63-2-json-array-t">63.2 JSON_ARRAY_T</h3>
+<pre><code>DECLARE
+    v_array JSON_ARRAY_T;
+BEGIN
+    v_array := JSON_ARRAY_T();
+    v_array.APPEND(&#x27;SQL&#x27;);
+    v_array.APPEND(&#x27;PLSQL&#x27;);
+    v_array.APPEND(&#x27;Oracle&#x27;);
+    DBMS_OUTPUT.PUT_LINE(v_array.TO_STRING);
+END;
+/</code></pre>
+<h3 id="63-3-reading-json">63.3 Reading JSON</h3>
+<pre><code>DECLARE
+    v_json JSON_OBJECT_T;
+    v_name VARCHAR2(100);
+BEGIN
+    v_json := JSON_OBJECT_T.PARSE(
+        &#x27;{&quot;employee_id&quot;:101,&quot;employee_name&quot;:&quot;Rahul&quot;}&#x27;
+    );
+    v_name := v_json.GET_STRING(&#x27;employee_name&#x27;);
+    DBMS_OUTPUT.PUT_LINE(v_name);
+END;
+/</code></pre>
+<h2 id="64-xml-handling">64. XML Handling</h2>
+<p>Oracle supports XML processing using XMLTYPE and SQL/XML functions.</p>
+<pre><code>DECLARE
+    v_xml XMLTYPE;
+BEGIN
+    v_xml := XMLTYPE(
+        &#x27;&lt;employee&gt;&lt;id&gt;101&lt;/id&gt;&lt;name&gt;Rahul&lt;/name&gt;&lt;/employee&gt;&#x27;
+    );
+    DBMS_OUTPUT.PUT_LINE(v_xml.GETCLOBVAL());
+END;
+/</code></pre>
+<p>Important XML features include XMLTYPE, XMLTABLE, XMLELEMENT, XMLFOREST, XMLAGG, XMLQUERY, XMLCAST and XMLSERIALIZE.</p>
+<pre><code>SELECT x.employee_id, x.employee_name
+FROM XMLTABLE(
+    &#x27;/employees/employee&#x27;
+    PASSING XMLTYPE(
+        &#x27;&lt;employees&gt;&lt;employee&gt;&lt;id&gt;101&lt;/id&gt;&lt;name&gt;Rahul&lt;/name&gt;&lt;/employee&gt;&lt;/employees&gt;&#x27;
+    )
+    COLUMNS
+        employee_id NUMBER PATH &#x27;id&#x27;,
+        employee_name VARCHAR2(100) PATH &#x27;name&#x27;
+) x;</code></pre>
+<h2 id="65-file-handling-using-utl-file">65. File Handling Using UTL_FILE</h2>
+<p>UTL_FILE reads and writes files in permitted database server directories.</p>
+<pre><code>CREATE OR REPLACE DIRECTORY my_dir AS &#x27;/oracle/files&#x27;;
+GRANT READ, WRITE ON DIRECTORY my_dir TO my_user;
+
+DECLARE
+    v_file UTL_FILE.FILE_TYPE;
+BEGIN
+    v_file := UTL_FILE.FOPEN(&#x27;MY_DIR&#x27;, &#x27;employee.txt&#x27;, &#x27;W&#x27;);
+    UTL_FILE.PUT_LINE(v_file, &#x27;Hello PL/SQL&#x27;);
+    UTL_FILE.FCLOSE(v_file);
+END;
+/</code></pre>
+<p>Important methods: FOPEN, FCLOSE, PUT, PUT_LINE, GET_LINE, FGETATTR, IS_OPEN and FCLOSE_ALL. Always close files safely, including in exception-handling code.</p>
+<h2 id="66-rest-api-integration-using-utl-http">66. REST API Integration Using UTL_HTTP</h2>
+<p>UTL_HTTP allows PL/SQL programs to make HTTP requests.</p>
+<pre><code>DECLARE
+    v_request UTL_HTTP.REQ;
+    v_response UTL_HTTP.RESP;
+    v_text VARCHAR2(32767);
+BEGIN
+    v_request := UTL_HTTP.BEGIN_REQUEST(
+        &#x27;https://example.com/api/employees&#x27;, &#x27;GET&#x27;
+    );
+    v_response := UTL_HTTP.GET_RESPONSE(v_request);
+    BEGIN
+        LOOP
+            UTL_HTTP.READ_TEXT(v_response, v_text);
+            DBMS_OUTPUT.PUT_LINE(v_text);
+        END LOOP;
+    EXCEPTION
+        WHEN UTL_HTTP.END_OF_BODY THEN
+            NULL;
+    END;
+    UTL_HTTP.END_RESPONSE(v_response);
+EXCEPTION
+    WHEN OTHERS THEN
+        BEGIN
+            UTL_HTTP.END_RESPONSE(v_response);
+        EXCEPTION
+            WHEN OTHERS THEN NULL;
+        END;
+        RAISE;
+END;
+/</code></pre>
+<p>Important considerations: configure network ACL permissions; configure certificates and wallets for HTTPS when needed; handle HTTP status codes; implement timeouts; avoid hardcoding credentials; process large responses in chunks; and handle JSON or XML response bodies.</p>
+<p>In IFS Cloud, use the platform&#x27;s supported REST and integration APIs rather than assuming direct database access to external services.</p>
+<h1 id="part-13-performance-optimization">PART 13 – PERFORMANCE OPTIMIZATION</h1>
+<h2 id="67-pl-sql-performance-concepts">67. PL/SQL Performance Concepts</h2>
+<p>Correct output is important, but producing it efficiently is equally important, especially when processing thousands or millions of database records.</p>
+<h3 id="67-1-context-switching">67.1 Context Switching</h3>
+<p>PL/SQL and SQL use separate execution engines. Repeated switching between them can affect performance.</p>
+<pre><code>-- Row-by-row approach
+BEGIN
+    FOR i IN 1..10000 LOOP
+        UPDATE employees
+        SET salary = salary + 100
+        WHERE employee_id = i;
+    END LOOP;
+    COMMIT;
+END;
+/
+
+-- Set-based approach
+BEGIN
+    UPDATE employees
+    SET salary = salary + 100
+    WHERE employee_id BETWEEN 1 AND 10000;
+    COMMIT;
+END;
+/</code></pre>
+<p>Whenever possible, use a single SQL statement instead of processing rows individually.</p>
+<h3 id="67-2-bulk-processing">67.2 Bulk Processing</h3>
+<p>Use BULK COLLECT for retrieving multiple records, FORALL for executing multiple DML operations, and LIMIT to control memory consumption.</p>
+<h3 id="67-3-bind-variables">67.3 Bind Variables</h3>
+<pre><code>SELECT employee_name
+FROM employees
+WHERE employee_id = :employee_id;
+
+EXECUTE IMMEDIATE
+    &#x27;SELECT employee_name FROM employees WHERE employee_id = :id&#x27;
+INTO v_name
+USING p_employee_id;</code></pre>
+<p>Bind variables allow SQL statements to reuse execution plans and reduce parsing overhead.</p>
+<h3 id="67-4-avoid-select">67.4 Avoid SELECT *</h3>
+<pre><code>-- Avoid retrieving unnecessary columns
+SELECT employee_id, employee_name, salary
+FROM employees;</code></pre>
+<h3 id="67-5-avoid-unnecessary-cursors">67.5 Avoid Unnecessary Cursors</h3>
+<p>If a requirement can be achieved using a single SQL statement, avoid introducing a cursor and processing every record individually.</p>
+<h3 id="67-6-use-appropriate-indexes">67.6 Use Appropriate Indexes</h3>
+<pre><code>CREATE INDEX idx_employee_id
+ON employees(employee_id);</code></pre>
+<p>Indexes help Oracle locate rows efficiently, but they add overhead to INSERT, UPDATE and DELETE operations. Do not create indexes unnecessarily.</p>
+<h3 id="67-7-avoid-functions-on-indexed-columns">67.7 Avoid Functions on Indexed Columns</h3>
+<pre><code>-- Potentially less index-friendly
+SELECT *
+FROM employees
+WHERE TRUNC(hire_date) = DATE &#x27;2026-01-01&#x27;;
+
+-- Range condition
+SELECT *
+FROM employees
+WHERE hire_date &gt;= DATE &#x27;2026-01-01&#x27;
+AND hire_date &lt; DATE &#x27;2026-01-02&#x27;;</code></pre>
+<h3 id="67-8-use-exists-for-existence-checks">67.8 Use EXISTS for existence checks</h3>
+<pre><code>SELECT CASE
+           WHEN EXISTS (
+               SELECT 1
+               FROM employees
+               WHERE employee_id = 101
+           )
+           THEN &#x27;YES&#x27;
+           ELSE &#x27;NO&#x27;
+       END
+FROM dual;</code></pre>
+<p>EXISTS is useful for SQL-only existence checks. A COUNT query may also be appropriate when the actual count is required.</p>
+<h3 id="67-9-plsql-optimize-level-and-plsql-code-type">67.9 PLSQL_OPTIMIZE_LEVEL and PLSQL_CODE_TYPE</h3>
+<pre><code>ALTER SESSION SET PLSQL_OPTIMIZE_LEVEL = 2;
+ALTER SESSION SET PLSQL_CODE_TYPE = NATIVE;</code></pre>
+<p>PLSQL_OPTIMIZE_LEVEL controls compiler optimization; the default is generally 2. PLSQL_CODE_TYPE controls interpreted or native compilation. Native compilation benefits depend on workload and environment.</p>
+<h2 id="68-performance-analysis-tools">68. Performance Analysis Tools</h2>
+<div class="table-wrap"><table><tr><th>Tool</th><th>Use</th></tr><tr><td>EXPLAIN PLAN</td><td>Displays an estimated execution plan</td></tr><tr><td>DBMS_XPLAN</td><td>Displays execution plan information</td></tr><tr><td>SQL Trace</td><td>Captures SQL execution statistics</td></tr><tr><td>TKPROF</td><td>Formats SQL trace output</td></tr><tr><td>DBMS_PROFILER</td><td>Profiles PL/SQL execution</td></tr><tr><td>DBMS_HPROF</td><td>Hierarchical PL/SQL profiler</td></tr><tr><td>DBMS_APPLICATION_INFO</td><td>Sets application/module/action information</td></tr><tr><td>V$SQL</td><td>Provides SQL execution statistics</td></tr><tr><td>V$SESSION</td><td>Shows session information</td></tr><tr><td>V$SQL_PLAN</td><td>Provides SQL execution plan information</td></tr></table></div>
+<h3 id="68-1-explain-plan">68.1 EXPLAIN PLAN</h3>
+<pre><code>EXPLAIN PLAN FOR
+SELECT *
+FROM employees
+WHERE employee_id = 101;
+
+SELECT *
+FROM TABLE(DBMS_XPLAN.DISPLAY);</code></pre>
+<h3 id="68-2-dbms-application-info">68.2 DBMS_APPLICATION_INFO</h3>
+<pre><code>BEGIN
+    DBMS_APPLICATION_INFO.SET_MODULE(
+        module_name =&gt; &#x27;EMPLOYEE_PROCESS&#x27;,
+        action_name =&gt; &#x27;SALARY_UPDATE&#x27;
+    );
+END;
+/</code></pre>
+<h3 id="68-3-compile-time-warnings">68.3 Compile-time warnings</h3>
+<pre><code>ALTER SESSION SET PLSQL_WARNINGS = &#x27;ENABLE:ALL&#x27;;</code></pre>
+<p>Compiler warnings help identify possible code problems during compilation.</p>
+<h1 id="part-14-security-and-error-diagnostics">PART 14 – SECURITY AND ERROR DIAGNOSTICS</h1>
+<h2 id="69-pl-sql-security-concepts">69. PL/SQL Security Concepts</h2>
+<h3 id="69-1-authid-definer">69.1 AUTHID DEFINER</h3>
+<p>By default, stored PL/SQL program units generally use definer&#x27;s rights.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE get_employee
+AUTHID DEFINER
+IS
+BEGIN
+    NULL;
+END;
+/</code></pre>
+<h3 id="69-2-authid-current-user">69.2 AUTHID CURRENT_USER</h3>
+<p>Invoker&#x27;s rights uses the invoker&#x27;s applicable privileges.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE get_employee
+AUTHID CURRENT_USER
+IS
+BEGIN
+    NULL;
+END;
+/</code></pre>
+<div class="table-wrap"><table><tr><th>DEFINER</th><th>CURRENT_USER</th></tr><tr><td>Uses definer&#x27;s rights</td><td>Uses invoker&#x27;s rights</td></tr><tr><td>Executes with owner&#x27;s applicable privileges</td><td>Uses invoker&#x27;s applicable privileges</td></tr><tr><td>Default behavior for most stored PL/SQL units</td><td>Must be explicitly specified</td></tr></table></div>
+<h3 id="69-3-dbms-assert">69.3 DBMS_ASSERT</h3>
+<p>DBMS_ASSERT provides functions for validating SQL identifiers and certain SQL input values.</p>
+<pre><code>DECLARE
+    v_table_name VARCHAR2(100);
+BEGIN
+    v_table_name := DBMS_ASSERT.SIMPLE_SQL_NAME(&#x27;EMPLOYEES&#x27;);
+    DBMS_OUTPUT.PUT_LINE(v_table_name);
+END;
+/</code></pre>
+<p>Useful methods: SIMPLE_SQL_NAME, SQL_OBJECT_NAME, QUALIFIED_SQL_NAME, SCHEMA_NAME, ENQUOTE_NAME and ENQUOTE_LITERAL.</p>
+<h3 id="69-4-sql-injection">69.4 SQL Injection</h3>
+<p>SQL injection occurs when untrusted input is concatenated into dynamic SQL.</p>
+<pre><code>-- Unsafe
+v_sql := &#x27;SELECT * FROM employees WHERE employee_id = &#x27; || p_employee_id;
+
+-- Safer
+EXECUTE IMMEDIATE
+    &#x27;SELECT employee_name FROM employees WHERE employee_id = :id&#x27;
+INTO v_name
+USING p_employee_id;</code></pre>
+<p>Use bind variables for data values and validate dynamic object names.</p>
+<h2 id="70-error-logging">70. Error Logging</h2>
+<p>A good enterprise application should maintain meaningful error logs.</p>
+<pre><code>CREATE TABLE error_log (
+    log_id NUMBER,
+    error_code NUMBER,
+    error_message VARCHAR2(4000),
+    error_date DATE,
+    module_name VARCHAR2(100)
+);
+
+CREATE OR REPLACE PROCEDURE log_error (
+    p_error_code IN NUMBER,
+    p_error_message IN VARCHAR2,
+    p_module_name IN VARCHAR2
+)
+IS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+BEGIN
+    INSERT INTO error_log (
+        log_id, error_code, error_message, error_date, module_name
+    )
+    VALUES (
+        error_seq.NEXTVAL, p_error_code, p_error_message, SYSDATE, p_module_name
+    );
+    COMMIT;
+END;
+/
+
+BEGIN
+    NULL;
+EXCEPTION
+    WHEN OTHERS THEN
+        log_error(SQLCODE, SQLERRM, &#x27;EMPLOYEE_PROCESS&#x27;);
+        RAISE;
+END;
+/</code></pre>
+<h1 id="part-15-ifs-cloud-and-pl-sql-development">PART 15 – IFS CLOUD AND PL/SQL DEVELOPMENT</h1>
+<p>IFS Cloud development uses Oracle PL/SQL concepts in many implementations. However, IFS Cloud is not simply a collection of unrestricted Oracle PL/SQL programs. IFS has its own framework, generated APIs, metadata, transaction handling and supported development patterns. Availability of particular APIs depends on the IFS release and application architecture.</p>
+<h2 id="71-ifs-package-naming-and-structure">71. IFS Package Naming and Structure</h2>
+<pre><code>CREATE OR REPLACE PACKAGE C_Employee_API IS
+    PROCEDURE Create_Employee (
+        p_emp_no IN VARCHAR2,
+        p_name IN VARCHAR2
+    );
+    FUNCTION Get_Employee_Name (
+        p_emp_no IN VARCHAR2
+    ) RETURN VARCHAR2;
+END C_Employee_API;
+/
+
+CREATE OR REPLACE PACKAGE BODY C_Employee_API IS
+    PROCEDURE Create_Employee (
+        p_emp_no IN VARCHAR2,
+        p_name IN VARCHAR2
+    )
+    IS
+    BEGIN
+        INSERT INTO C_EMPLOYEE_TAB (EMP_NO, NAME)
+        VALUES (p_emp_no, p_name);
+    END Create_Employee;
+
+    FUNCTION Get_Employee_Name (p_emp_no IN VARCHAR2)
+    RETURN VARCHAR2
+    IS
+        v_name VARCHAR2(100);
+    BEGIN
+        SELECT NAME INTO v_name
+        FROM C_EMPLOYEE_TAB
+        WHERE EMP_NO = p_emp_no;
+        RETURN v_name;
+    END Get_Employee_Name;
+END C_Employee_API;
+/</code></pre>
+<p>This is an illustrative Oracle example, not a complete IFS-generated package implementation.</p>
+<h2 id="72-important-ifs-development-concepts">72. Important IFS Development Concepts</h2>
+<div class="table-wrap"><table><tr><th>Concept</th><th>Meaning / Purpose</th></tr><tr><td>_API</td><td>Application programming interface package; exposes business operations</td></tr><tr><td>_TAB</td><td>Database table naming convention; stores application records</td></tr><tr><td>_VIEW</td><td>Database view naming convention; exposes database data</td></tr><tr><td>_LU</td><td>Logical Unit; represents a business object</td></tr><tr><td>_SYS</td><td>System-related implementation naming convention</td></tr><tr><td>Client_SYS</td><td>IFS framework package for client attribute strings and related operations</td></tr><tr><td>Error_SYS</td><td>IFS framework package for application errors</td></tr><tr><td>Transaction_SYS</td><td>IFS framework package supporting background transaction processing</td></tr><tr><td>Dictionary_SYS</td><td>IFS framework package for dictionary-related functionality</td></tr><tr><td>Fnd_Session_API</td><td>Framework session API</td></tr><tr><td>Fnd_User_API</td><td>Framework user API</td></tr><tr><td>Event_SYS</td><td>Framework event functionality</td></tr></table></div>
+<p>Exact package methods and recommended usage should be checked against the installed IFS release.</p>
+<h2 id="73-client-sys-example">73. Client_SYS Example</h2>
+<p>IFS uses attribute strings in several framework operations.</p>
+<pre><code>DECLARE
+    v_attr VARCHAR2(32000);
+BEGIN
+    Client_SYS.Clear_Attr(v_attr);
+    Client_SYS.Add_To_Attr(&#x27;EMP_NO&#x27;, &#x27;1001&#x27;, v_attr);
+    Client_SYS.Add_To_Attr(&#x27;NAME&#x27;, &#x27;Kalpesh&#x27;, v_attr);
+    DBMS_OUTPUT.PUT_LINE(v_attr);
+END;
+/</code></pre>
+<p>CLEAR_ATTR initializes the attribute string. ADD_TO_ATTR adds attribute names and values. The attribute string can be passed to supported IFS framework APIs.</p>
+<h2 id="74-error-sys-example">74. Error_SYS Example</h2>
+<p>IFS framework error handling commonly uses Error_SYS to raise application errors. Verify the exact method signature and error message conventions in the target IFS release.</p>
+<pre><code>BEGIN
+    IF 100 &lt; 0 THEN
+        Error_SYS.Record_General(
+            &#x27;C_EMPLOYEE&#x27;,
+            &#x27;INVALIDSALARY: Salary cannot be negative&#x27;
+        );
+    END IF;
+END;
+/</code></pre>
+<h2 id="75-ifs-events-and-pl-sql">75. IFS Events and PL/SQL</h2>
+<p>IFS events can trigger actions when configured business conditions are met. A typical implementation involves defining the event, defining event conditions, configuring event actions, calling supported APIs where required, and testing event execution and error handling.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE C_NOTIFY_EMPLOYEE (
+    p_emp_no IN VARCHAR2
+)
+IS
+BEGIN
+    -- Notification business logic
+    DBMS_OUTPUT.PUT_LINE(&#x27;Employee: &#x27; || p_emp_no);
+END;
+/</code></pre>
+<p>The actual IFS event configuration and invocation depend on the event type and IFS framework.</p>
+<h2 id="76-ifs-rest-integration-and-json">76. IFS REST Integration and JSON</h2>
+<p>A common integration flow involves calling an external REST endpoint, passing request parameters, receiving JSON, parsing the response, validating returned information, inserting or updating IFS business records, and logging errors and integration status.</p>
+<pre><code>DECLARE
+    v_response CLOB;
+    v_json JSON_OBJECT_T;
+    v_status VARCHAR2(100);
+BEGIN
+    v_response := &#x27;{&quot;status&quot;:&quot;SUCCESS&quot;}&#x27;;
+    v_json := JSON_OBJECT_T.PARSE(v_response);
+    v_status := v_json.GET_STRING(&#x27;status&#x27;);
+    IF v_status = &#x27;SUCCESS&#x27; THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Integration successful&#x27;);
+    END IF;
+END;
+/</code></pre>
+<p>For IFS Cloud, use integration mechanisms supported by the installed release, including approved REST sender and framework APIs where applicable.</p>
+<h1 id="part-16-complete-pl-sql-keyword-and-concept-reference">PART 16 – COMPLETE PL/SQL KEYWORD AND CONCEPT REFERENCE</h1>
+<h2 id="77-pl-sql-structural-keywords">77. PL/SQL Structural Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>DECLARE</td><td>Starts the declaration section</td></tr><tr><td>BEGIN</td><td>Starts executable statements</td></tr><tr><td>END</td><td>Ends a block</td></tr><tr><td>EXCEPTION</td><td>Starts exception handling</td></tr><tr><td>IS</td><td>Introduces a declaration or program body</td></tr><tr><td>AS</td><td>Alternative to IS in many declarations</td></tr><tr><td>CREATE</td><td>Creates a database object</td></tr><tr><td>OR REPLACE</td><td>Replaces an existing object</td></tr><tr><td>PROCEDURE</td><td>Declares a procedure</td></tr><tr><td>FUNCTION</td><td>Declares a function</td></tr><tr><td>PACKAGE</td><td>Declares a package</td></tr><tr><td>BODY</td><td>Declares a package body</td></tr><tr><td>RETURN</td><td>Returns a function value</td></tr><tr><td>AUTHID</td><td>Specifies rights model</td></tr><tr><td>CONSTANT</td><td>Declares a constant</td></tr><tr><td>TYPE</td><td>Declares a user-defined type</td></tr><tr><td>SUBTYPE</td><td>Declares a subtype</td></tr><tr><td>RECORD</td><td>Declares a record type</td></tr><tr><td>CURSOR</td><td>Declares a cursor</td></tr><tr><td>REF</td><td>Refers to a cursor or object reference</td></tr><tr><td>PRAGMA</td><td>Compiler directive</td></tr></table></div>
+<h2 id="78-conditional-and-loop-keywords">78. Conditional and Loop Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>IF</td><td>Starts a conditional statement</td></tr><tr><td>THEN</td><td>Starts the TRUE branch</td></tr><tr><td>ELSE</td><td>Alternative branch</td></tr><tr><td>ELSIF</td><td>Additional condition</td></tr><tr><td>CASE</td><td>Multiple-condition selection</td></tr><tr><td>WHEN</td><td>Condition or exception branch</td></tr><tr><td>LOOP</td><td>Starts a loop</td></tr><tr><td>WHILE</td><td>Conditional loop</td></tr><tr><td>FOR</td><td>Iterative loop</td></tr><tr><td>IN</td><td>Specifies range or membership</td></tr><tr><td>REVERSE</td><td>Reverses FOR LOOP direction</td></tr><tr><td>EXIT</td><td>Exits a loop</td></tr><tr><td>CONTINUE</td><td>Skips an iteration</td></tr><tr><td>GOTO</td><td>Transfers control to a label</td></tr><tr><td>NULL</td><td>Performs no operation</td></tr></table></div>
+<h2 id="79-cursor-keywords">79. Cursor Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>OPEN</td><td>Opens a cursor</td></tr><tr><td>FETCH</td><td>Retrieves cursor rows</td></tr><tr><td>CLOSE</td><td>Closes a cursor</td></tr><tr><td>BULK</td><td>Bulk processing keyword</td></tr><tr><td>COLLECT</td><td>Retrieves multiple rows into collections</td></tr><tr><td>LIMIT</td><td>Limits bulk fetch size</td></tr><tr><td>FOUND</td><td>Cursor attribute</td></tr><tr><td>NOTFOUND</td><td>Cursor attribute</td></tr><tr><td>ISOPEN</td><td>Cursor status attribute</td></tr><tr><td>ROWCOUNT</td><td>Number of rows fetched or affected</td></tr><tr><td>CURRENT OF</td><td>Refers to the current cursor row</td></tr><tr><td>FOR UPDATE</td><td>Locks selected rows</td></tr></table></div>
+<h2 id="80-exception-keywords">80. Exception Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>RAISE</td><td>Raises an exception</td></tr><tr><td>OTHERS</td><td>Handles remaining exceptions</td></tr><tr><td>EXCEPTION_INIT</td><td>Associates exception with Oracle error</td></tr><tr><td>RAISE_APPLICATION_ERROR</td><td>Raises an application-specific error</td></tr></table></div>
+<h2 id="81-transaction-keywords">81. Transaction Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>COMMIT</td><td>Saves transaction changes</td></tr><tr><td>ROLLBACK</td><td>Reverses uncommitted changes</td></tr><tr><td>SAVEPOINT</td><td>Creates a rollback point</td></tr><tr><td>TRANSACTION</td><td>Defines transaction behavior</td></tr><tr><td>READ ONLY</td><td>Restricts transaction to reads</td></tr><tr><td>READ WRITE</td><td>Allows read/write operations</td></tr></table></div>
+<h2 id="82-common-sql-keywords-used-in-pl-sql">82. Common SQL Keywords Used in PL/SQL</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>SELECT</td><td>Retrieves data</td></tr><tr><td>INTO</td><td>Stores query results</td></tr><tr><td>FROM</td><td>Identifies source table</td></tr><tr><td>WHERE</td><td>Filters records</td></tr><tr><td>INSERT</td><td>Adds records</td></tr><tr><td>UPDATE</td><td>Modifies records</td></tr><tr><td>DELETE</td><td>Removes records</td></tr><tr><td>MERGE</td><td>Combines insert/update logic</td></tr><tr><td>VALUES</td><td>Supplies values</td></tr><tr><td>SET</td><td>Defines update values</td></tr><tr><td>GROUP BY</td><td>Groups records</td></tr><tr><td>HAVING</td><td>Filters groups</td></tr><tr><td>ORDER BY</td><td>Sorts records</td></tr><tr><td>DISTINCT</td><td>Removes duplicate result rows</td></tr><tr><td>UNION</td><td>Combines distinct results</td></tr><tr><td>UNION ALL</td><td>Combines all results</td></tr><tr><td>JOIN</td><td>Combines related tables</td></tr><tr><td>EXISTS</td><td>Tests whether rows exist</td></tr><tr><td>BETWEEN</td><td>Checks a range</td></tr><tr><td>LIKE</td><td>Performs pattern matching</td></tr><tr><td>NULL</td><td>Represents missing/unknown value</td></tr><tr><td>NVL</td><td>Replaces NULL with another value</td></tr><tr><td>CASE</td><td>Conditional expression</td></tr></table></div>
+<h2 id="83-common-pl-sql-built-in-functions">83. Common PL/SQL Built-in Functions</h2>
+<div class="table-wrap"><table><tr><th>Function</th><th>Meaning</th><th>Example</th></tr><tr><td>NVL</td><td>Replaces NULL</td><td>NVL(salary,0)</td></tr><tr><td>NVL2</td><td>Checks NULL and non-NULL</td><td>NVL2(salary,&#x27;YES&#x27;,&#x27;NO&#x27;)</td></tr><tr><td>COALESCE</td><td>Returns first non-NULL value</td><td>COALESCE(a,b,c)</td></tr><tr><td>NULLIF</td><td>Returns NULL when values match</td><td>NULLIF(a,b)</td></tr><tr><td>DECODE</td><td>Conditional comparison</td><td>DECODE(status,&#x27;A&#x27;,&#x27;Active&#x27;)</td></tr><tr><td>TO_CHAR</td><td>Converts to character</td><td>TO_CHAR(SYSDATE,&#x27;DD-MM-YYYY&#x27;)</td></tr><tr><td>TO_DATE</td><td>Converts to DATE</td><td>TO_DATE(&#x27;26-12-2026&#x27;,&#x27;DD-MM-YYYY&#x27;)</td></tr><tr><td>TO_NUMBER</td><td>Converts to NUMBER</td><td>TO_NUMBER(&#x27;100&#x27;)</td></tr><tr><td>SUBSTR</td><td>Extracts string portion</td><td>SUBSTR(name,1,3)</td></tr><tr><td>INSTR</td><td>Finds substring position</td><td>INSTR(name,&#x27;A&#x27;)</td></tr><tr><td>LENGTH</td><td>Returns string length</td><td>LENGTH(name)</td></tr><tr><td>TRIM</td><td>Removes surrounding characters</td><td>TRIM(name)</td></tr><tr><td>REPLACE</td><td>Replaces string</td><td>REPLACE(name,&#x27;A&#x27;,&#x27;B&#x27;)</td></tr><tr><td>UPPER</td><td>Converts to uppercase</td><td>UPPER(name)</td></tr><tr><td>LOWER</td><td>Converts to lowercase</td><td>LOWER(name)</td></tr><tr><td>INITCAP</td><td>Capitalizes words</td><td>INITCAP(name)</td></tr><tr><td>ROUND</td><td>Rounds a number/date</td><td>ROUND(123.456,2)</td></tr><tr><td>TRUNC</td><td>Truncates a number/date</td><td>TRUNC(SYSDATE)</td></tr><tr><td>MOD</td><td>Returns remainder</td><td>MOD(10,3)</td></tr><tr><td>ABS</td><td>Absolute value</td><td>ABS(-10)</td></tr><tr><td>CEIL</td><td>Rounds upward</td><td>CEIL(10.2)</td></tr><tr><td>FLOOR</td><td>Rounds downward</td><td>FLOOR(10.8)</td></tr><tr><td>POWER</td><td>Raises a number to a power</td><td>POWER(2,3)</td></tr><tr><td>SQRT</td><td>Square root</td><td>SQRT(25)</td></tr><tr><td>SYSDATE</td><td>Database server date/time</td><td>SYSDATE</td></tr><tr><td>SYSTIMESTAMP</td><td>Timestamp with time zone</td><td>SYSTIMESTAMP</td></tr><tr><td>ADD_MONTHS</td><td>Adds months</td><td>ADD_MONTHS(SYSDATE,2)</td></tr><tr><td>MONTHS_BETWEEN</td><td>Difference in months</td><td>MONTHS_BETWEEN(d1,d2)</td></tr><tr><td>LAST_DAY</td><td>Last day of month</td><td>LAST_DAY(SYSDATE)</td></tr><tr><td>NEXT_DAY</td><td>Next weekday</td><td>NEXT_DAY(SYSDATE,&#x27;MONDAY&#x27;)</td></tr><tr><td>EXTRACT</td><td>Extracts date/time component</td><td>EXTRACT(YEAR FROM SYSDATE)</td></tr><tr><td>GREATEST</td><td>Greatest value</td><td>GREATEST(a,b,c)</td></tr><tr><td>LEAST</td><td>Smallest value</td><td>LEAST(a,b,c)</td></tr><tr><td>USER</td><td>Current database user</td><td>USER</td></tr><tr><td>UID</td><td>Current database user ID</td><td>UID</td></tr><tr><td>USERENV</td><td>Session environment information</td><td>SYS_CONTEXT(&#x27;USERENV&#x27;,&#x27;SESSION_USER&#x27;)</td></tr></table></div>
+<h2 id="84-important-pl-sql-attributes">84. Important PL/SQL Attributes</h2>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Meaning</th></tr><tr><td>%TYPE</td><td>References a datatype</td></tr><tr><td>%ROWTYPE</td><td>References a row structure</td></tr><tr><td>%FOUND</td><td>Checks whether a row was found</td></tr><tr><td>%NOTFOUND</td><td>Checks whether no row was found</td></tr><tr><td>%ROWCOUNT</td><td>Number of rows processed</td></tr><tr><td>%ISOPEN</td><td>Checks cursor status</td></tr><tr><td>%BULK_ROWCOUNT</td><td>Rows affected by each FORALL iteration</td></tr><tr><td>%BULK_EXCEPTIONS</td><td>Exceptions from bulk DML</td></tr></table></div>
+<h1 id="part-17-important-practical-programming-patterns">PART 17 – IMPORTANT PRACTICAL PROGRAMMING PATTERNS</h1>
+<h2 id="85-validate-before-insert">85. Validate Before INSERT</h2>
+<pre><code>CREATE OR REPLACE PROCEDURE create_employee (
+    p_employee_id IN NUMBER,
+    p_name IN VARCHAR2,
+    p_salary IN NUMBER
+)
+IS
+BEGIN
+    IF p_employee_id IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20001, &#x27;Employee ID required&#x27;);
+    END IF;
+    IF p_name IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20002, &#x27;Employee name required&#x27;);
+    END IF;
+    IF p_salary &lt; 0 THEN
+        RAISE_APPLICATION_ERROR(-20003, &#x27;Invalid salary&#x27;);
+    END IF;
+    INSERT INTO employees (employee_id, employee_name, salary)
+    VALUES (p_employee_id, p_name, p_salary);
+END;
+/</code></pre>
+<h2 id="86-check-whether-a-record-exists">86. Check Whether a Record Exists</h2>
+<pre><code>CREATE OR REPLACE FUNCTION employee_exists (
+    p_employee_id IN NUMBER
+)
+RETURN VARCHAR2
+IS
+    v_count NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_count
+    FROM employees
+    WHERE employee_id = p_employee_id;
+    IF v_count &gt; 0 THEN
+        RETURN &#x27;YES&#x27;;
+    ELSE
+        RETURN &#x27;NO&#x27;;
+    END IF;
+END;
+/</code></pre>
+<h2 id="87-process-records-with-a-cursor-and-exception-handling">87. Process Records with a Cursor and Exception Handling</h2>
+<pre><code>DECLARE
+    CURSOR c_employee IS
+        SELECT employee_id, salary FROM employees;
+BEGIN
+    FOR rec IN c_employee LOOP
+        BEGIN
+            UPDATE employees
+            SET salary = rec.salary + 1000
+            WHERE employee_id = rec.employee_id;
+        EXCEPTION
+            WHEN OTHERS THEN
+                DBMS_OUTPUT.PUT_LINE(
+                    &#x27;Failed for employee: &#x27; ||
+                    rec.employee_id || &#x27; - &#x27; || SQLERRM
+                );
+        END;
+    END LOOP;
+    COMMIT;
+END;
+/</code></pre>
+<p>This illustrates nested exception handling. In production, decide whether partial processing is acceptable and how failed records should be logged or retried.</p>
+<h2 id="88-complete-package-based-application-example">88. Complete Package-Based Application Example</h2>
+<p>This example combines procedures, functions, variables, validation and exception handling.</p>
+<h3 id="package-specification">Package specification</h3>
+<pre><code>CREATE OR REPLACE PACKAGE employee_management_pkg
+IS
+    PROCEDURE insert_employee (
+        p_employee_id IN NUMBER,
+        p_name IN VARCHAR2,
+        p_salary IN NUMBER
+    );
+    FUNCTION get_employee_salary (
+        p_employee_id IN NUMBER
+    ) RETURN NUMBER;
+    PROCEDURE update_salary (
+        p_employee_id IN NUMBER,
+        p_salary IN NUMBER
+    );
+END employee_management_pkg;
+/</code></pre>
+<h3 id="package-body">Package body</h3>
+<pre><code>CREATE OR REPLACE PACKAGE BODY employee_management_pkg
+IS
+    PROCEDURE insert_employee (
+        p_employee_id IN NUMBER,
+        p_name IN VARCHAR2,
+        p_salary IN NUMBER
+    )
+    IS
+    BEGIN
+        IF p_salary &lt; 0 THEN
+            RAISE_APPLICATION_ERROR(-20001, &#x27;Invalid Salary&#x27;);
+        END IF;
+        INSERT INTO employees (employee_id, employee_name, salary)
+        VALUES (p_employee_id, p_name, p_salary);
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+            RAISE_APPLICATION_ERROR(-20002, &#x27;Employee already exists&#x27;);
+    END insert_employee;
+
+    FUNCTION get_employee_salary (p_employee_id IN NUMBER)
+    RETURN NUMBER
+    IS
+        v_salary NUMBER;
+    BEGIN
+        SELECT salary INTO v_salary
+        FROM employees
+        WHERE employee_id = p_employee_id;
+        RETURN v_salary;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END get_employee_salary;
+
+    PROCEDURE update_salary (
+        p_employee_id IN NUMBER,
+        p_salary IN NUMBER
+    )
+    IS
+    BEGIN
+        UPDATE employees
+        SET salary = p_salary
+        WHERE employee_id = p_employee_id;
+        IF SQL%ROWCOUNT = 0 THEN
+            RAISE_APPLICATION_ERROR(-20003, &#x27;Employee not found&#x27;);
+        END IF;
+    END update_salary;
+END employee_management_pkg;
+/</code></pre>
+<h3 id="execute">Execute</h3>
+<pre><code>BEGIN
+    employee_management_pkg.insert_employee(101, &#x27;Kalpesh&#x27;, 35000);
+    employee_management_pkg.update_salary(101, 40000);
+    DBMS_OUTPUT.PUT_LINE(
+        employee_management_pkg.get_employee_salary(101)
+    );
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE(SQLERRM);
+        RAISE;
+END;
+/</code></pre>
+<p>This demonstrates how individual PL/SQL concepts work together in a real application.</p>
+<h1 id="part-18-pl-sql-developer-learning-checklist">PART 18 – PL/SQL DEVELOPER LEARNING CHECKLIST</h1>
+<p>Use the following checklist to track your progress as you learn the concepts.</p>
+<h2 id="fundamentals">Fundamentals</h2>
+<ul><li>☐ PL/SQL architecture</li></ul>
+<ul><li>☐ Anonymous and nested blocks</li></ul>
+<ul><li>☐ Variables and constants</li></ul>
+<ul><li>☐ Scalar data types</li></ul>
+<ul><li>☐ %TYPE and %ROWTYPE</li></ul>
+<ul><li>☐ Operators and expressions</li></ul>
+<h2 id="control-flow">Control flow</h2>
+<ul><li>☐ IF, ELSIF and ELSE</li></ul>
+<ul><li>☐ CASE statements and expressions</li></ul>
+<ul><li>☐ Simple LOOP</li></ul>
+<ul><li>☐ WHILE LOOP</li></ul>
+<ul><li>☐ FOR LOOP and REVERSE</li></ul>
+<ul><li>☐ EXIT and CONTINUE</li></ul>
+<ul><li>☐ GOTO and NULL</li></ul>
+<h2 id="sql-integration">SQL integration</h2>
+<ul><li>☐ SELECT INTO</li></ul>
+<ul><li>☐ INSERT, UPDATE and DELETE</li></ul>
+<ul><li>☐ MERGE</li></ul>
+<ul><li>☐ COMMIT and ROLLBACK</li></ul>
+<ul><li>☐ SAVEPOINT</li></ul>
+<ul><li>☐ SQL functions and expressions</li></ul>
+<h2 id="cursors">Cursors</h2>
+<ul><li>☐ Implicit cursors</li></ul>
+<ul><li>☐ Explicit cursors</li></ul>
+<ul><li>☐ Cursor attributes</li></ul>
+<ul><li>☐ Cursor FOR LOOP</li></ul>
+<ul><li>☐ Parameterized cursors</li></ul>
+<ul><li>☐ FOR UPDATE and CURRENT OF</li></ul>
+<ul><li>☐ REF CURSOR and SYS_REFCURSOR</li></ul>
+<h2 id="program-units">Program units</h2>
+<ul><li>☐ Procedures</li></ul>
+<ul><li>☐ Functions</li></ul>
+<ul><li>☐ IN, OUT and IN OUT</li></ul>
+<ul><li>☐ Default parameters</li></ul>
+<ul><li>☐ Packages</li></ul>
+<ul><li>☐ Public and private members</li></ul>
+<ul><li>☐ Package initialization</li></ul>
+<h2 id="error-handling">Error handling</h2>
+<ul><li>☐ Predefined exceptions</li></ul>
+<ul><li>☐ User-defined exceptions</li></ul>
+<ul><li>☐ RAISE</li></ul>
+<ul><li>☐ RAISE_APPLICATION_ERROR</li></ul>
+<ul><li>☐ PRAGMA EXCEPTION_INIT</li></ul>
+<ul><li>☐ SQLCODE and SQLERRM</li></ul>
+<ul><li>☐ Exception propagation</li></ul>
+<h2 id="records-and-collections">Records and collections</h2>
+<ul><li>☐ User-defined RECORD</li></ul>
+<ul><li>☐ Associative arrays</li></ul>
+<ul><li>☐ Nested tables</li></ul>
+<ul><li>☐ VARRAY</li></ul>
+<ul><li>☐ Collection methods</li></ul>
+<ul><li>☐ Collections of records</li></ul>
+<h2 id="advanced-programming">Advanced programming</h2>
+<ul><li>☐ Dynamic SQL</li></ul>
+<ul><li>☐ EXECUTE IMMEDIATE</li></ul>
+<ul><li>☐ DBMS_SQL</li></ul>
+<ul><li>☐ BULK COLLECT</li></ul>
+<ul><li>☐ FORALL</li></ul>
+<ul><li>☐ SAVE EXCEPTIONS</li></ul>
+<ul><li>☐ Autonomous transactions</li></ul>
+<ul><li>☐ Conditional compilation</li></ul>
+<ul><li>☐ Pipelined functions</li></ul>
+<h2 id="database-development">Database development</h2>
+<ul><li>☐ Triggers</li></ul>
+<ul><li>☐ Compound triggers</li></ul>
+<ul><li>☐ Sequences</li></ul>
+<ul><li>☐ Views and materialized views</li></ul>
+<ul><li>☐ Synonyms</li></ul>
+<ul><li>☐ Database links</li></ul>
+<ul><li>☐ Object types</li></ul>
+<ul><li>☐ DBMS_SCHEDULER</li></ul>
+<h2 id="enterprise-development">Enterprise development</h2>
+<ul><li>☐ JSON and XML</li></ul>
+<ul><li>☐ UTL_FILE</li></ul>
+<ul><li>☐ REST integration</li></ul>
+<ul><li>☐ Security and SQL injection</li></ul>
+<ul><li>☐ Error logging</li></ul>
+<ul><li>☐ Performance tuning</li></ul>
+<ul><li>☐ Execution plans</li></ul>
+<ul><li>☐ IFS framework APIs</li></ul>
+<h1 id="part-19-recommended-learning-order">PART 19 – RECOMMENDED LEARNING ORDER</h1>
+<div class="table-wrap"><table><tr><th>Stage</th><th>Focus</th><th>Practice</th></tr><tr><td>1</td><td>Fundamentals</td><td>30 anonymous blocks</td></tr><tr><td>2</td><td>Conditions and loops</td><td>20 programming exercises</td></tr><tr><td>3</td><td>SQL integration</td><td>CRUD operations</td></tr><tr><td>4</td><td>Cursors</td><td>10 cursor-based programs</td></tr><tr><td>5</td><td>Procedures and functions</td><td>Employee management module</td></tr><tr><td>6</td><td>Packages</td><td>Complete modular application</td></tr><tr><td>7</td><td>Exception handling</td><td>Error handling and logging</td></tr><tr><td>8</td><td>Collections</td><td>Arrays and records</td></tr><tr><td>9</td><td>Advanced concepts</td><td>Dynamic SQL and bulk processing</td></tr><tr><td>10</td><td>Performance</td><td>Optimize large SQL queries</td></tr><tr><td>11</td><td>Enterprise development</td><td>REST, JSON and integration</td></tr><tr><td>12</td><td>IFS application</td><td>Develop a complete custom business module</td></tr></table></div>
+<h2 id="recommended-practical-projects">Recommended practical projects</h2>
+<ol><li>Employee Management System – CRUD, procedures and functions.</li></ol>
+<ol><li>Salary Processing System – packages, cursors and transactions.</li></ol>
+<ol><li>Employee Attendance System – date calculations, analytic functions and exception handling.</li></ol>
+<ol><li>Inventory Management System – stock updates, triggers and transactions.</li></ol>
+<ol><li>Supplier Invoice Integration – REST, JSON, error logging and database insertion.</li></ol>
+<ol><li>Bulk Payroll Processing – collections, BULK COLLECT and FORALL.</li></ol>
+<ol><li>Audit Management System – triggers and historical records.</li></ol>
+<h1 id="part-20-official-oracle-documentation">PART 20 – OFFICIAL ORACLE DOCUMENTATION</h1>
+<p>Use Oracle&#x27;s official documentation as the primary reference for deeper technical understanding and release-specific syntax.</p>
+<p>Oracle Database PL/SQL Language Reference: https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/</p>
+<p>Other useful official references:</p>
+<ul><li>PL/SQL Language Elements: https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/plsql-language-elements.html</li></ul>
+<ul><li>PL/SQL Collections and Records: https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/plsql-collections-and-records.html</li></ul>
+<ul><li>Bulk SQL and Bulk Binding: https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/bulk-sql-and-bulk-binding.html</li></ul>
+<ul><li>Oracle Database documentation: https://docs.oracle.com/en/database/</li></ul>
+<p>Completeness note: Oracle PL/SQL has a large and version-dependent language reference. This guide covers major language constructs, programming techniques, commonly used built-ins, database objects and enterprise development concepts. It is not a literal reproduction of every Oracle keyword, package API, compiler directive or release-specific feature. The official reference is the definitive source for exhaustive syntax.</p>
+<p>Compatibility note: Check compatibility before using newer Oracle features in an IFS Cloud 24R1 environment.</p>
+<p>Recommended focus: Master SQL, cursors, procedures, functions, packages, exceptions, collections, dynamic SQL and bulk processing first. These are particularly important for day-to-day IFS technical development.</p>
+
+<section id="expanded-reference">
+<h1 id="expanded-reference-title">EXPANDED REFERENCE – DETAILED EXPLANATIONS & BUILT-IN FUNCTIONS</h1>
+<p>This extension adds line-by-line explanations, practical syntax, common mistakes and a reference to frequently used Oracle SQL functions and PL/SQL packages. Examples use illustrative tables such as EMPLOYEES and DEPARTMENTS; replace them with objects available in your schema.</p>
+
+<h2 id="deeper-concepts">1. Deeper explanations and code walkthroughs</h2>
+<h3>1.1 How a PL/SQL block executes</h3>
+<pre><code>DECLARE
+   v_salary NUMBER := 50000;
+   v_bonus  NUMBER;
+BEGIN
+   v_bonus := v_salary * 0.10;
+   DBMS_OUTPUT.PUT_LINE('Bonus = ' || TO_CHAR(v_bonus));
+EXCEPTION
+   WHEN OTHERS THEN
+      DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+      RAISE;
+END;
+/</code></pre>
+<ul>
+<li><b>DECLARE</b> is optional and contains local declarations. The variables exist only for the block's lifetime.</li>
+<li><b>:=</b> is the PL/SQL assignment operator. It is not the SQL equality operator.</li>
+<li><b>BEGIN</b> starts executable statements. The bonus expression multiplies the salary by ten percent.</li>
+<li><b>DBMS_OUTPUT.PUT_LINE</b> writes diagnostic text to the output buffer; enable server output in your SQL client to see it.</li>
+<li><b>EXCEPTION</b> handles errors raised in the executable section. <b>SQLERRM</b> returns the current error message.</li>
+<li><b>RAISE</b> rethrows the exception so the caller does not mistake a failed operation for success.</li>
+<li>The final slash is a client command that submits the completed block in tools such as SQL*Plus and SQLcl; it is not part of PL/SQL syntax itself.</li>
+</ul>
+
+<h3>1.2 SELECT INTO: exactly one row</h3>
+<pre><code>DECLARE
+   v_name employees.last_name%TYPE;
+BEGIN
+   SELECT last_name
+     INTO v_name
+     FROM employees
+    WHERE employee_id = 100;
+
+   DBMS_OUTPUT.PUT_LINE('Employee: ' || v_name);
+EXCEPTION
+   WHEN NO_DATA_FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('No employee exists for this ID.');
+   WHEN TOO_MANY_ROWS THEN
+      DBMS_OUTPUT.PUT_LINE('The condition returned more than one employee.');
+END;
+/</code></pre>
+<p><b>Walkthrough:</b> the declaration anchors the variable's datatype to the table column. SELECT INTO fetches one row into the variable. Zero rows raises NO_DATA_FOUND; multiple rows raises TOO_MANY_ROWS. If many rows are expected, use a cursor, cursor FOR loop, or BULK COLLECT instead.</p>
+
+<h3>1.3 Cursor FOR loop: process a result set safely</h3>
+<pre><code>BEGIN
+   FOR rec IN (
+      SELECT employee_id, last_name, salary
+        FROM employees
+       WHERE department_id = 50
+       ORDER BY employee_id
+   ) LOOP
+      DBMS_OUTPUT.PUT_LINE(
+         rec.employee_id || ' - ' || rec.last_name ||
+         ' - ' || TO_CHAR(rec.salary)
+      );
+   END LOOP;
+END;
+/</code></pre>
+<p>The query is opened, fetched and closed automatically by the cursor FOR loop. <code>rec</code> is an implicitly declared record whose fields correspond to the selected columns. This is usually simpler and less error-prone than manually calling OPEN, FETCH and CLOSE. Avoid issuing one SQL statement per row inside a large loop when a single set-based SQL statement can do the work.</p>
+
+<h3>1.4 Procedure versus function</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE give_raise (
+   p_employee_id IN employees.employee_id%TYPE,
+   p_percent     IN NUMBER
+) IS
+BEGIN
+   UPDATE employees
+      SET salary = salary * (1 + p_percent / 100)
+    WHERE employee_id = p_employee_id;
+
+   IF SQL%ROWCOUNT = 0 THEN
+      RAISE_APPLICATION_ERROR(-20001, 'Employee not found');
+   END IF;
+END;
+/
+
+CREATE OR REPLACE FUNCTION annual_salary (
+   p_monthly_salary IN NUMBER
+) RETURN NUMBER IS
+BEGIN
+   RETURN NVL(p_monthly_salary, 0) * 12;
+END;
+/</code></pre>
+<p><b>Procedure:</b> performs an action, here an UPDATE. It can return values through OUT or IN OUT parameters. The caller controls transaction commit or rollback unless the procedure intentionally and appropriately owns a transaction boundary.</p>
+<p><b>Function:</b> computes and returns a value using RETURN. A function may be called from PL/SQL and, subject to SQL-callability restrictions, from SQL. Avoid transaction control and side effects in functions intended for SQL use.</p>
+
+<h3>1.5 Parameter modes</h3>
+<table><thead><tr><th>Mode</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
+<tr><td>IN</td><td>Pass a value into the subprogram; default mode.</td><td><code>p_id IN NUMBER</code></td></tr>
+<tr><td>OUT</td><td>Return a value to the caller; initialize it before reading.</td><td><code>p_name OUT VARCHAR2</code></td></tr>
+<tr><td>IN OUT</td><td>Pass a value in and return its modified value.</td><td><code>p_total IN OUT NUMBER</code></td></tr>
+</tbody></table>
+
+<h3>1.6 Package specification and body</h3>
+<pre><code>CREATE OR REPLACE PACKAGE employee_util IS
+   FUNCTION get_annual_salary(p_monthly_salary NUMBER)
+      RETURN NUMBER;
+   PROCEDURE print_employee(p_employee_id NUMBER);
+END employee_util;
+/
+
+CREATE OR REPLACE PACKAGE BODY employee_util IS
+   FUNCTION get_annual_salary(p_monthly_salary NUMBER)
+      RETURN NUMBER IS
+   BEGIN
+      RETURN NVL(p_monthly_salary, 0) * 12;
+   END;
+
+   PROCEDURE print_employee(p_employee_id NUMBER) IS
+      v_name employees.last_name%TYPE;
+   BEGIN
+      SELECT last_name INTO v_name
+        FROM employees
+       WHERE employee_id = p_employee_id;
+      DBMS_OUTPUT.PUT_LINE(v_name);
+   EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+         DBMS_OUTPUT.PUT_LINE('Employee not found');
+   END;
+END employee_util;
+/</code></pre>
+<p>The specification is the public contract: callers can use declarations exposed there. The body contains implementation and may contain private declarations not visible to callers. Group related logic in packages to improve organization, reuse and privilege management.</p>
+
+<h3>1.7 BULK COLLECT and FORALL</h3>
+<pre><code>DECLARE
+   TYPE id_tab_t IS TABLE OF employees.employee_id%TYPE;
+   l_ids id_tab_t;
+BEGIN
+   SELECT employee_id
+     BULK COLLECT INTO l_ids
+     FROM employees
+    WHERE department_id = 50;
+
+   FORALL i IN 1 .. l_ids.COUNT
+      UPDATE employees
+         SET salary = salary * 1.05
+       WHERE employee_id = l_ids(i);
+
+   DBMS_OUTPUT.PUT_LINE('Rows updated: ' || SQL%ROWCOUNT);
+END;
+/</code></pre>
+<p><b>BULK COLLECT</b> fetches many rows into a collection in one operation. <b>FORALL</b> sends a batch of DML operations to SQL with fewer PL/SQL-to-SQL context switches. For very large results, use <code>FETCH ... BULK COLLECT ... LIMIT</code> to bound memory. FORALL is not a normal procedural loop: its body is a single DML statement and the index is used to reference collection elements.</p>
+
+<h3>1.8 Dynamic SQL with bind variables</h3>
+<pre><code>DECLARE
+   l_sql VARCHAR2(1000);
+   l_count NUMBER;
+BEGIN
+   l_sql := 'SELECT COUNT(*) FROM employees WHERE department_id = :dept';
+   EXECUTE IMMEDIATE l_sql INTO l_count USING 50;
+   DBMS_OUTPUT.PUT_LINE('Employees = ' || l_count);
+END;
+/</code></pre>
+<p>Dynamic SQL is useful when object names or statement structure must be chosen at runtime. Bind variables pass data values separately, improve cursor sharing and help prevent SQL injection. Bind variables cannot substitute table or column identifiers; validate dynamic identifiers with a strict allow-list or DBMS_ASSERT.</p>
+
+<h3>1.9 Exception strategy</h3>
+<pre><code>DECLARE
+   e_invalid_salary EXCEPTION;
+   l_salary NUMBER := -100;
+BEGIN
+   IF l_salary &lt; 0 THEN
+      RAISE e_invalid_salary;
+   END IF;
+EXCEPTION
+   WHEN e_invalid_salary THEN
+      RAISE_APPLICATION_ERROR(-20010, 'Salary cannot be negative');
+   WHEN OTHERS THEN
+      -- Log SQLCODE and SQLERRM in a controlled logging routine.
+      RAISE;
+END;
+/</code></pre>
+<p>Use named predefined exceptions where possible. Declare your own exception for a business rule. Use RAISE_APPLICATION_ERROR with an application error number from -20000 through -20999. A final WHEN OTHERS handler should normally log useful context and re-raise; silently swallowing unexpected errors hides defects.</p>
+
+<h2 id="builtin-sql-functions">2. Oracle built-in SQL functions</h2>
+<p>SQL functions operate on values in SQL statements. They are grouped below by the kind of data they handle. Most examples can be run using DUAL, Oracle's one-row dummy table. Function availability and exact behavior should be checked against the Oracle Database version in use.</p>
+
+<h3>2.1 Character functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td>UPPER</td><td><code>UPPER(char)</code></td><td>Converts letters to uppercase.</td><td><code>SELECT UPPER('Oracle plsql') FROM dual;</code> → ORACLE PLSQL</td></tr>
+<tr><td>LOWER</td><td><code>LOWER(char)</code></td><td>Converts letters to lowercase.</td><td><code>SELECT LOWER('HELLO') FROM dual;</code> → hello</td></tr>
+<tr><td>INITCAP</td><td><code>INITCAP(char)</code></td><td>Capitalizes the first letter of each word.</td><td><code>SELECT INITCAP('kalpesh talesha') FROM dual;</code></td></tr>
+<tr><td>LENGTH</td><td><code>LENGTH(char)</code></td><td>Returns character length.</td><td><code>SELECT LENGTH('Oracle') FROM dual;</code> → 6</td></tr>
+<tr><td>SUBSTR</td><td><code>SUBSTR(char, start [, length])</code></td><td>Extracts part of a string; negative start counts from the end.</td><td><code>SELECT SUBSTR('DATABASE', 1, 4) FROM dual;</code> → DATA</td></tr>
+<tr><td>INSTR</td><td><code>INSTR(string, search [, start [, occurrence]])</code></td><td>Returns the position of a substring, or 0 if absent.</td><td><code>SELECT INSTR('A-B-C','-',1,2) FROM dual;</code> → 4</td></tr>
+<tr><td>TRIM</td><td><code>TRIM([LEADING|TRAILING|BOTH] [char] FROM source)</code></td><td>Removes specified leading/trailing characters; default is spaces.</td><td><code>SELECT TRIM('  SQL  ') FROM dual;</code></td></tr>
+<tr><td>LTRIM / RTRIM</td><td><code>LTRIM(char [, set])</code></td><td>Remove characters from left or right while they belong to set.</td><td><code>SELECT LTRIM('00045','0') FROM dual;</code> → 45</td></tr>
+<tr><td>REPLACE</td><td><code>REPLACE(char, search [, replacement])</code></td><td>Replaces every matching substring; omitted replacement removes it.</td><td><code>SELECT REPLACE('A-B-C','-','/') FROM dual;</code></td></tr>
+<tr><td>TRANSLATE</td><td><code>TRANSLATE(expr, from, to)</code></td><td>Maps individual characters positionally.</td><td><code>SELECT TRANSLATE('123-45','-','/') FROM dual;</code></td></tr>
+<tr><td>LPAD / RPAD</td><td><code>LPAD(expr, length [, pad])</code></td><td>Pads to a requested display length.</td><td><code>SELECT LPAD('42',5,'0') FROM dual;</code> → 00042</td></tr>
+<tr><td>CONCAT</td><td><code>CONCAT(char1, char2)</code></td><td>Concatenates two strings; <code>||</code> can join multiple values.</td><td><code>SELECT CONCAT('PL','SQL') FROM dual;</code></td></tr>
+<tr><td>ASCII / CHR</td><td><code>ASCII(char)</code> / <code>CHR(number)</code></td><td>Convert first character to database character-set code and back.</td><td><code>SELECT ASCII('A'), CHR(65) FROM dual;</code></td></tr>
+<tr><td>REGEXP_LIKE</td><td><code>REGEXP_LIKE(source, pattern [, match_param])</code></td><td>Condition that tests a regular expression.</td><td><code>WHERE REGEXP_LIKE(email, '^[^@]+@[^@]+$')</code></td></tr>
+<tr><td>REGEXP_SUBSTR</td><td><code>REGEXP_SUBSTR(source, pattern [, position [, occurrence]])</code></td><td>Extracts text matching a regular expression.</td><td><code>SELECT REGEXP_SUBSTR('INV-2026-15','[0-9]+',1,2) FROM dual;</code> → 2026</td></tr>
+<tr><td>REGEXP_REPLACE</td><td><code>REGEXP_REPLACE(source, pattern, replacement)</code></td><td>Replaces regex matches.</td><td><code>SELECT REGEXP_REPLACE('A  B',' +',' ') FROM dual;</code></td></tr>
+</tbody></table>
+<p><b>Example – case-insensitive search:</b></p>
+<pre><code>SELECT employee_id, last_name
+  FROM employees
+ WHERE UPPER(last_name) = UPPER('king');</code></pre>
+<p>Applying a function to a filtered column can prevent use of a normal index unless a matching function-based index exists. For large tables, consider storing normalized search values or creating an appropriate function-based index after reviewing execution plans.</p>
+
+<h3>2.2 Numeric functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>ROUND</td><td><code>ROUND(n [, places])</code></td><td>Rounds to the requested decimal position.</td><td><code>ROUND(123.456,2)</code> → 123.46</td></tr>
+<tr><td>TRUNC</td><td><code>TRUNC(n [, places])</code></td><td>Removes digits beyond a position without rounding.</td><td><code>TRUNC(123.456,2)</code> → 123.45</td></tr>
+<tr><td>CEIL</td><td><code>CEIL(n)</code></td><td>Smallest integer greater than or equal to n.</td><td><code>CEIL(4.2)</code> → 5</td></tr>
+<tr><td>FLOOR</td><td><code>FLOOR(n)</code></td><td>Largest integer less than or equal to n.</td><td><code>FLOOR(4.9)</code> → 4</td></tr>
+<tr><td>MOD</td><td><code>MOD(n2,n1)</code></td><td>Remainder using Oracle's MOD definition.</td><td><code>MOD(17,5)</code> → 2</td></tr>
+<tr><td>ABS</td><td><code>ABS(n)</code></td><td>Absolute value.</td><td><code>ABS(-25)</code> → 25</td></tr>
+<tr><td>POWER</td><td><code>POWER(n2,n1)</code></td><td>Raises n2 to a power.</td><td><code>POWER(2,3)</code> → 8</td></tr>
+<tr><td>SQRT</td><td><code>SQRT(n)</code></td><td>Square root of a nonnegative number.</td><td><code>SQRT(81)</code> → 9</td></tr>
+<tr><td>SIGN</td><td><code>SIGN(n)</code></td><td>Returns -1, 0 or 1.</td><td><code>SIGN(-8)</code> → -1</td></tr>
+<tr><td>REMAINDER</td><td><code>REMAINDER(n2,n1)</code></td><td>Returns a rounded remainder; differs from MOD.</td><td><code>REMAINDER(17,5)</code> → 2</td></tr>
+<tr><td>WIDTH_BUCKET</td><td><code>WIDTH_BUCKET(expr, low, high, buckets)</code></td><td>Assigns a numeric value to a bucket.</td><td><code>WIDTH_BUCKET(75,0,100,10)</code> → 8</td></tr>
+</tbody></table>
+
+<h3>2.3 Date and time functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>SYSDATE</td><td><code>SYSDATE</code></td><td>Database server operating-system date/time as DATE.</td><td><code>SELECT SYSDATE FROM dual;</code></td></tr>
+<tr><td>SYSTIMESTAMP</td><td><code>SYSTIMESTAMP</code></td><td>Timestamp with time zone and fractional seconds from database host.</td><td><code>SELECT SYSTIMESTAMP FROM dual;</code></td></tr>
+<tr><td>CURRENT_DATE</td><td><code>CURRENT_DATE</code></td><td>Current date/time in the session time zone.</td><td><code>SELECT CURRENT_DATE FROM dual;</code></td></tr>
+<tr><td>CURRENT_TIMESTAMP</td><td><code>CURRENT_TIMESTAMP</code></td><td>Current timestamp in session time zone.</td><td><code>SELECT CURRENT_TIMESTAMP FROM dual;</code></td></tr>
+<tr><td>ADD_MONTHS</td><td><code>ADD_MONTHS(date, integer)</code></td><td>Adds or subtracts calendar months.</td><td><code>ADD_MONTHS(DATE '2026-01-31',1)</code></td></tr>
+<tr><td>MONTHS_BETWEEN</td><td><code>MONTHS_BETWEEN(date1,date2)</code></td><td>Number of months between dates; may be fractional.</td><td><code>MONTHS_BETWEEN(DATE '2026-03-01',DATE '2026-01-01')</code></td></tr>
+<tr><td>LAST_DAY</td><td><code>LAST_DAY(date)</code></td><td>Last day of the month containing date.</td><td><code>LAST_DAY(DATE '2026-02-10')</code></td></tr>
+<tr><td>TRUNC(date)</td><td><code>TRUNC(date [, fmt])</code></td><td>Removes time or truncates to a calendar unit.</td><td><code>TRUNC(SYSDATE,'MM')</code> → first day of month</td></tr>
+<tr><td>ROUND(date)</td><td><code>ROUND(date [, fmt])</code></td><td>Rounds a date to a calendar unit.</td><td><code>ROUND(SYSDATE,'MM')</code></td></tr>
+<tr><td>NEXT_DAY</td><td><code>NEXT_DAY(date, char)</code></td><td>Next named weekday after date, using session language.</td><td><code>NEXT_DAY(SYSDATE,'MONDAY')</code></td></tr>
+<tr><td>EXTRACT</td><td><code>EXTRACT(field FROM datetime)</code></td><td>Gets year, month, day, hour, etc. supported by datatype.</td><td><code>EXTRACT(YEAR FROM SYSDATE)</code></td></tr>
+<tr><td>TO_DATE</td><td><code>TO_DATE(char, format)</code></td><td>Converts character data to DATE.</td><td><code>TO_DATE('26-12-2026','DD-MM-YYYY')</code></td></tr>
+<tr><td>TO_CHAR</td><td><code>TO_CHAR(datetime, format)</code></td><td>Formats a date/timestamp as text.</td><td><code>TO_CHAR(SYSDATE,'DD-MON-YYYY')</code></td></tr>
+<tr><td>TO_TIMESTAMP</td><td><code>TO_TIMESTAMP(char, format)</code></td><td>Converts text to TIMESTAMP.</td><td><code>TO_TIMESTAMP('26-12-2026 10:30:00','DD-MM-YYYY HH24:MI:SS')</code></td></tr>
+<tr><td>NUMTODSINTERVAL</td><td><code>NUMTODSINTERVAL(number, unit)</code></td><td>Converts a number to a day-to-second interval.</td><td><code>NUMTODSINTERVAL(90,'MINUTE')</code></td></tr>
+</tbody></table>
+<p><b>Important date-range pattern:</b> avoid applying TRUNC to a table column in a large filter when a range can be used. For a month input:</p>
+<pre><code>-- :p_month is text in MM-YYYY format
+WHERE transaction_date >= TO_DATE(:p_month, 'MM-YYYY')
+  AND transaction_date <  ADD_MONTHS(TO_DATE(:p_month, 'MM-YYYY'), 1)</code></pre>
+<p>This includes every time on the last day of the month and is often more index-friendly than comparing TRUNC(transaction_date) to a value.</p>
+
+<h3>2.4 Conversion functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
+<tr><td>TO_CHAR</td><td><code>TO_CHAR(value [, format [, nlsparam]])</code></td><td>Converts number/date to text.</td><td><code>TO_CHAR(12345.6,'99,999.99')</code></td></tr>
+<tr><td>TO_NUMBER</td><td><code>TO_NUMBER(char [, format [, nlsparam]])</code></td><td>Converts text to NUMBER.</td><td><code>TO_NUMBER('1,250.50','9,999.99')</code></td></tr>
+<tr><td>TO_DATE</td><td><code>TO_DATE(char [, format [, nlsparam]])</code></td><td>Converts text to DATE.</td><td><code>TO_DATE('2026-12-26','YYYY-MM-DD')</code></td></tr>
+<tr><td>CAST</td><td><code>CAST(expr AS datatype)</code></td><td>Converts an expression to a specified datatype.</td><td><code>CAST('123' AS NUMBER)</code></td></tr>
+<tr><td>VALIDATE_CONVERSION</td><td><code>VALIDATE_CONVERSION(expr AS datatype)</code></td><td>Tests whether conversion can succeed (version-dependent).</td><td><code>VALIDATE_CONVERSION('12' AS NUMBER)</code></td></tr>
+<tr><td>TO_TIMESTAMP_TZ</td><td><code>TO_TIMESTAMP_TZ(char, format)</code></td><td>Converts text to timestamp with time zone.</td><td><code>TO_TIMESTAMP_TZ('2026-12-26 10:00:00 +05:30','YYYY-MM-DD HH24:MI:SS TZH:TZM')</code></td></tr>
+</tbody></table>
+<p>Use explicit format masks for date and number conversion. Implicit conversion depends on NLS settings and can produce incorrect results or prevent index use. Do not pass an already-DATE value through TO_DATE; convert character input to DATE once at the boundary.</p>
+
+<h3>2.5 NULL and conditional functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>NVL</td><td><code>NVL(expr1, expr2)</code></td><td>Returns expr2 when expr1 is NULL.</td><td><code>NVL(commission_pct,0)</code></td></tr>
+<tr><td>NVL2</td><td><code>NVL2(expr1, value_if_not_null, value_if_null)</code></td><td>Chooses result based on whether expr1 is NULL.</td><td><code>NVL2(phone_no,'Available','Missing')</code></td></tr>
+<tr><td>COALESCE</td><td><code>COALESCE(expr1, expr2, ...)</code></td><td>Returns first non-NULL expression.</td><td><code>COALESCE(mobile, office_phone, 'N/A')</code></td></tr>
+<tr><td>NULLIF</td><td><code>NULLIF(expr1,expr2)</code></td><td>Returns NULL if expressions are equal; otherwise expr1.</td><td><code>amount / NULLIF(quantity,0)</code></td></tr>
+<tr><td>DECODE</td><td><code>DECODE(expr, search, result [, search, result]... [, default])</code></td><td>Oracle's equality-based conditional expression.</td><td><code>DECODE(status,'A','Active','I','Inactive','Other')</code></td></tr>
+<tr><td>CASE</td><td><code>CASE WHEN condition THEN result ... ELSE result END</code></td><td>Readable conditional expression; supports conditions and values.</td><td><code>CASE WHEN salary &gt; 5000 THEN 'High' ELSE 'Normal' END</code></td></tr>
+<tr><td>GREATEST</td><td><code>GREATEST(expr1,expr2,...)</code></td><td>Returns greatest expression under datatype/collation rules.</td><td><code>GREATEST(10,25,7)</code> → 25</td></tr>
+<tr><td>LEAST</td><td><code>LEAST(expr1,expr2,...)</code></td><td>Returns least expression.</td><td><code>LEAST(10,25,7)</code> → 7</td></tr>
+</tbody></table>
+<p><b>NULL is not zero and is not an empty string in the general SQL model.</b> Comparisons such as <code>column = NULL</code> are not true; use <code>IS NULL</code>. Arithmetic involving NULL normally returns NULL. Use NVL/COALESCE only when the business meaning of a missing value is understood.</p>
+
+<h3>2.6 Aggregate functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
+<tr><td>COUNT(*)</td><td><code>COUNT(*)</code></td><td>Counts rows, including rows with NULL columns.</td><td><code>SELECT COUNT(*) FROM employees;</code></td></tr>
+<tr><td>COUNT(expr)</td><td><code>COUNT(expr)</code></td><td>Counts non-NULL expression values.</td><td><code>COUNT(commission_pct)</code></td></tr>
+<tr><td>COUNT(DISTINCT)</td><td><code>COUNT(DISTINCT expr)</code></td><td>Counts unique non-NULL values.</td><td><code>COUNT(DISTINCT department_id)</code></td></tr>
+<tr><td>SUM</td><td><code>SUM([DISTINCT] expr)</code></td><td>Adds non-NULL numeric values.</td><td><code>SUM(salary)</code></td></tr>
+<tr><td>AVG</td><td><code>AVG(expr)</code></td><td>Average of non-NULL numeric values.</td><td><code>AVG(salary)</code></td></tr>
+<tr><td>MIN / MAX</td><td><code>MIN(expr)</code> / <code>MAX(expr)</code></td><td>Smallest/largest value.</td><td><code>MAX(hire_date)</code></td></tr>
+<tr><td>LISTAGG</td><td><code>LISTAGG(expr, delimiter) WITHIN GROUP (ORDER BY ...)</code></td><td>Concatenates values within each group.</td><td><code>LISTAGG(last_name, ', ') WITHIN GROUP (ORDER BY last_name)</code></td></tr>
+<tr><td>MEDIAN</td><td><code>MEDIAN(expr)</code></td><td>Median value.</td><td><code>SELECT MEDIAN(salary) FROM employees;</code></td></tr>
+<tr><td>STDDEV / VARIANCE</td><td><code>STDDEV(expr)</code> / <code>VARIANCE(expr)</code></td><td>Statistical dispersion measures.</td><td><code>SELECT STDDEV(salary) FROM employees;</code></td></tr>
+</tbody></table>
+<pre><code>SELECT department_id,
+       COUNT(*)       AS employee_count,
+       SUM(salary)    AS total_salary,
+       ROUND(AVG(salary), 2) AS average_salary,
+       MIN(salary)    AS minimum_salary,
+       MAX(salary)    AS maximum_salary
+  FROM employees
+ GROUP BY department_id
+HAVING COUNT(*) &gt;= 2
+ ORDER BY department_id;</code></pre>
+<p>GROUP BY creates one result row per group. HAVING filters groups after aggregation; WHERE filters source rows before grouping. This distinction is important for both correctness and performance.</p>
+
+<h3>2.7 Analytic (window) functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax / pattern</th><th>Use</th></tr></thead><tbody>
+<tr><td>ROW_NUMBER</td><td><code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC)</code></td><td>Unique sequence within each partition; ideal for latest-row selection.</td></tr>
+<tr><td>RANK</td><td><code>RANK() OVER (ORDER BY score DESC)</code></td><td>Ranking with gaps after ties.</td></tr>
+<tr><td>DENSE_RANK</td><td><code>DENSE_RANK() OVER (ORDER BY score DESC)</code></td><td>Ranking without gaps after ties.</td></tr>
+<tr><td>LAG</td><td><code>LAG(value, offset, default) OVER (...)</code></td><td>Reads a prior row without a self-join.</td></tr>
+<tr><td>LEAD</td><td><code>LEAD(value, offset, default) OVER (...)</code></td><td>Reads a following row.</td></tr>
+<tr><td>FIRST_VALUE</td><td><code>FIRST_VALUE(value) OVER (...)</code></td><td>Returns first value in the window frame.</td></tr>
+<tr><td>LAST_VALUE</td><td><code>LAST_VALUE(value) OVER (... ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)</code></td><td>Returns final value when frame explicitly includes it.</td></tr>
+<tr><td>SUM/AVG OVER</td><td><code>SUM(amount) OVER (PARTITION BY dept ORDER BY date)</code></td><td>Running totals or group-level metrics while retaining rows.</td></tr>
+<tr><td>NTILE</td><td><code>NTILE(n) OVER (ORDER BY value)</code></td><td>Splits ordered rows into approximate buckets.</td></tr>
+</tbody></table>
+<pre><code>SELECT employee_id, department_id, salary,
+       ROW_NUMBER() OVER (
+          PARTITION BY department_id
+          ORDER BY salary DESC, employee_id
+       ) AS rn
+  FROM employees;</code></pre>
+<p>The analytic function is evaluated after the query's row filtering and grouping stages. To filter on its result, place it in a subquery or common table expression:</p>
+<pre><code>SELECT *
+  FROM (
+       SELECT e.*,
+              ROW_NUMBER() OVER (
+                 PARTITION BY department_id
+                 ORDER BY salary DESC, employee_id
+              ) rn
+         FROM employees e
+       )
+ WHERE rn = 1;</code></pre>
+<p>This returns one highest-paid employee per department. The employee_id tie-breaker makes the result deterministic when salaries are equal.</p>
+
+<h3>2.8 Other useful SQL functions</h3>
+<table><thead><tr><th>Function</th><th>Syntax</th><th>Use / example</th></tr></thead><tbody>
+<tr><td>UID</td><td><code>UID</code></td><td>Numeric identifier of current database user: <code>SELECT UID FROM dual;</code></td></tr>
+<tr><td>USER</td><td><code>USER</code></td><td>Current database username: <code>SELECT USER FROM dual;</code></td></tr>
+<tr><td>SYS_CONTEXT</td><td><code>SYS_CONTEXT(namespace, parameter)</code></td><td>Session/application context, e.g. <code>SYS_CONTEXT('USERENV','SESSION_USER')</code>.</td></tr>
+<tr><td>DETERMINISTIC</td><td>Function declaration clause</td><td>Asserts same inputs produce same output; use only when true.</td></tr>
+<tr><td>STANDARD_HASH</td><td><code>STANDARD_HASH(expr [, method])</code></td><td>Computes a hash, e.g. <code>STANDARD_HASH('abc','SHA256')</code>.</td></tr>
+<tr><td>JSON_VALUE</td><td><code>JSON_VALUE(doc, path)</code></td><td>Extracts a scalar from JSON, e.g. <code>JSON_VALUE(payload,'$.status')</code>.</td></tr>
+<tr><td>JSON_QUERY</td><td><code>JSON_QUERY(doc, path)</code></td><td>Extracts a JSON object or array fragment.</td></tr>
+<tr><td>JSON_EXISTS</td><td><code>JSON_EXISTS(doc, path)</code></td><td>Tests whether a JSON path exists.</td></tr>
+<tr><td>XMLCAST</td><td><code>XMLCAST(XMLQUERY(...) AS datatype)</code></td><td>Converts XML query output to SQL datatype.</td></tr>
+</tbody></table>
+
+<h2 id="builtin-plsql-packages">3. Built-in PL/SQL packages and procedures</h2>
+<p>Oracle supplies packages for common database tasks. Access is controlled by privileges and database configuration. Do not assume every package is granted in every schema or allowed by an IFS environment.</p>
+<table><thead><tr><th>Package</th><th>Common members</th><th>Purpose and sample</th></tr></thead><tbody>
+<tr><td>DBMS_OUTPUT</td><td><code>PUT_LINE</code>, <code>PUT</code>, <code>NEW_LINE</code>, <code>ENABLE</code>, <code>DISABLE</code></td><td>Diagnostic output. <code>DBMS_OUTPUT.PUT_LINE('Started');</code></td></tr>
+<tr><td>DBMS_LOB</td><td><code>GETLENGTH</code>, <code>SUBSTR</code>, <code>APPEND</code>, <code>CREATETEMPORARY</code>, <code>FREETEMPORARY</code></td><td>Work with CLOB/BLOB. <code>DBMS_LOB.GETLENGTH(l_clob)</code></td></tr>
+<tr><td>DBMS_ASSERT</td><td><code>SIMPLE_SQL_NAME</code>, <code>SQL_OBJECT_NAME</code>, <code>ENQUOTE_LITERAL</code></td><td>Validate/quote dynamic SQL identifiers and literals; still use allow-lists and bind variables.</td></tr>
+<tr><td>DBMS_UTILITY</td><td><code>FORMAT_ERROR_STACK</code>, <code>FORMAT_ERROR_BACKTRACE</code>, <code>GET_TIME</code>, <code>COMPILE_SCHEMA</code></td><td>Diagnostics and utility operations.</td></tr>
+<tr><td>DBMS_APPLICATION_INFO</td><td><code>SET_MODULE</code>, <code>SET_ACTION</code>, <code>READ_MODULE</code></td><td>Tag sessions for monitoring and tracing.</td></tr>
+<tr><td>DBMS_SCHEDULER</td><td><code>CREATE_JOB</code>, <code>ENABLE</code>, <code>DISABLE</code>, <code>RUN_JOB</code></td><td>Create and manage scheduled jobs, subject to privileges and policy.</td></tr>
+<tr><td>DBMS_SQL</td><td><code>OPEN_CURSOR</code>, <code>PARSE</code>, <code>BIND_VARIABLE</code>, <code>EXECUTE</code>, <code>FETCH_ROWS</code></td><td>Dynamic SQL when column structure is not known until runtime.</td></tr>
+<tr><td>UTL_FILE</td><td><code>FOPEN</code>, <code>GET_LINE</code>, <code>PUT_LINE</code>, <code>FCLOSE</code></td><td>Read/write server-side files in approved Oracle DIRECTORY objects.</td></tr>
+<tr><td>UTL_HTTP</td><td><code>BEGIN_REQUEST</code>, <code>SET_HEADER</code>, <code>GET_RESPONSE</code>, <code>READ_TEXT</code>, <code>END_RESPONSE</code></td><td>HTTP calls from database; requires network ACLs and secure credential handling.</td></tr>
+<tr><td>DBMS_LOCK</td><td><code>REQUEST</code>, <code>RELEASE</code>, <code>SLEEP</code></td><td>Application locks and controlled waits; use carefully.</td></tr>
+<tr><td>DBMS_STATS</td><td><code>GATHER_TABLE_STATS</code>, <code>GATHER_SCHEMA_STATS</code></td><td>Optimizer statistics management; normally DBA-controlled in production.</td></tr>
+<tr><td>DBMS_METADATA</td><td><code>GET_DDL</code>, <code>GET_DEPENDENT_DDL</code></td><td>Retrieve object DDL, subject to privileges.</td></tr>
+<tr><td>DBMS_CRYPTO</td><td><code>HASH</code>, <code>MAC</code>, <code>ENCRYPT</code>, <code>DECRYPT</code></td><td>Cryptographic operations; prefer approved security architecture.</td></tr>
+<tr><td>UTL_ENCODE</td><td><code>BASE64_ENCODE</code>, <code>BASE64_DECODE</code></td><td>Base64 encoding/decoding, not encryption.</td></tr>
+<tr><td>JSON_OBJECT_T / JSON_ARRAY_T</td><td><code>PARSE</code>, <code>GET_STRING</code>, <code>PUT</code>, <code>APPEND</code>, <code>TO_CLOB</code></td><td>Object-oriented PL/SQL JSON manipulation in supported Oracle versions.</td></tr>
+</tbody></table>
+
+<h3>3.1 DBMS_OUTPUT example</h3>
+<pre><code>BEGIN
+   DBMS_OUTPUT.PUT_LINE('Process started');
+   DBMS_OUTPUT.PUT_LINE('Current user: ' || USER);
+   DBMS_OUTPUT.PUT_LINE('Current date: ' ||
+                        TO_CHAR(SYSDATE, 'DD-MON-YYYY HH24:MI:SS'));
+END;
+/</code></pre>
+<p>This is for development diagnostics, not a durable application log. Output may be buffered and is not automatically emailed or written to an application log.</p>
+
+<h3>3.2 DBMS_UTILITY error diagnostics</h3>
+<pre><code>BEGIN
+   -- Application work goes here.
+   RAISE_APPLICATION_ERROR(-20020, 'Demonstration failure');
+EXCEPTION
+   WHEN OTHERS THEN
+      DBMS_OUTPUT.PUT_LINE('Code: ' || SQLCODE);
+      DBMS_OUTPUT.PUT_LINE('Message: ' || SQLERRM);
+      DBMS_OUTPUT.PUT_LINE(DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);
+      RAISE;
+END;
+/</code></pre>
+<p>FORMAT_ERROR_BACKTRACE helps identify the line where an exception was raised. Capture diagnostics before re-raising. In production, use a controlled logging mechanism that avoids exposing secrets or sensitive payloads.</p>
+
+<h3>3.3 DBMS_APPLICATION_INFO example</h3>
+<pre><code>BEGIN
+   DBMS_APPLICATION_INFO.SET_MODULE(
+      module_name =&gt; 'MONTH_END_REPORT',
+      action_name =&gt; 'CALCULATE_TOTALS'
+   );
+
+   -- Run the report calculation here.
+
+   DBMS_APPLICATION_INFO.SET_MODULE(NULL, NULL);
+END;
+/</code></pre>
+<p>Module and action labels can make sessions easier to identify in monitoring views. Clear or update them when work changes; do not put confidential data in these labels.</p>
+
+<h3>3.4 UTL_FILE outline</h3>
+<pre><code>DECLARE
+   l_file UTL_FILE.FILE_TYPE;
+BEGIN
+   l_file := UTL_FILE.FOPEN('REPORT_DIR', 'sample.txt', 'W');
+   UTL_FILE.PUT_LINE(l_file, 'PL/SQL file output');
+   UTL_FILE.FCLOSE(l_file);
+EXCEPTION
+   WHEN OTHERS THEN
+      IF UTL_FILE.IS_OPEN(l_file) THEN
+         UTL_FILE.FCLOSE(l_file);
+      END IF;
+      RAISE;
+END;
+/</code></pre>
+<p><code>REPORT_DIR</code> must be an Oracle DIRECTORY object and the executing user needs appropriate privileges. The directory path is on the database server, not the user's desktop. IFS Cloud managed environments may restrict direct file-system access; use supported IFS reporting, file, or integration mechanisms instead.</p>
+
+<h2 id="function-patterns">4. Common function patterns with explanations</h2>
+<h3>4.1 Prevent division by zero</h3>
+<pre><code>SELECT total_amount / NULLIF(quantity, 0) AS unit_amount
+  FROM invoice_line_tab;</code></pre>
+<p>NULLIF returns NULL when quantity is zero, so division produces NULL rather than ORA-01476. Decide whether NULL or a separate validation error is the correct business outcome.</p>
+
+<h3>4.2 Convert a value only when valid</h3>
+<pre><code>SELECT CASE
+         WHEN VALIDATE_CONVERSION(raw_amount AS NUMBER) = 1
+         THEN TO_NUMBER(raw_amount)
+         ELSE NULL
+       END AS amount_value
+  FROM staging_data;</code></pre>
+<p>VALIDATE_CONVERSION is version-dependent. For older releases, use a carefully designed validation routine or exception-safe conversion. Do not assume that a regular expression alone guarantees every numeric format is valid under the active NLS settings.</p>
+
+<h3>4.3 Latest row per business key</h3>
+<pre><code>SELECT *
+  FROM (
+       SELECT t.*,
+              ROW_NUMBER() OVER (
+                 PARTITION BY company, employee_id
+                 ORDER BY effective_date DESC, row_id DESC
+              ) rn
+         FROM employee_history t
+       )
+ WHERE rn = 1;</code></pre>
+<p>PARTITION BY defines the group in which numbering restarts. ORDER BY chooses the newest row. Add a unique tie-breaker such as row_id to avoid arbitrary selection when effective_date values tie.</p>
+
+<h3>4.4 Conditional aggregation</h3>
+<pre><code>SELECT part_no,
+       SUM(CASE WHEN direction = '+' THEN quantity ELSE 0 END) AS in_qty,
+       SUM(CASE WHEN direction = '-' THEN quantity ELSE 0 END) AS out_qty
+  FROM inventory_transaction
+ GROUP BY part_no;</code></pre>
+<p>Each CASE expression converts rows into either their quantity or zero, and SUM totals the values per part. Confirm whether outbound quantities are stored as positive magnitudes or signed negatives in your source before deciding whether to add or subtract them.</p>
+
+<h3>4.5 Safe month filtering</h3>
+<pre><code>-- Bind :p_month_start as a DATE representing the first day of the month.
+SELECT *
+  FROM inventory_transaction
+ WHERE transaction_date &gt;= :p_month_start
+   AND transaction_date &lt;  ADD_MONTHS(:p_month_start, 1);</code></pre>
+<p>Half-open ranges include the whole month regardless of time precision and avoid inventing an end-of-day timestamp. Bind the start date as DATE rather than concatenating user input into SQL.</p>
+
+<h2 id="debugging-errors">5. Debugging, compilation and common mistakes</h2>
+<ul>
+<li><b>PLS-00103:</b> often indicates a syntax/token problem near the reported line. Check missing semicolons, END labels, parentheses and reserved words.</li>
+<li><b>ORA-01403 / NO_DATA_FOUND:</b> SELECT INTO returned no row. Decide whether this is expected, then handle it or use a cursor.</li>
+<li><b>ORA-01422 / TOO_MANY_ROWS:</b> SELECT INTO returned multiple rows. Fix the predicate or use a multi-row approach.</li>
+<li><b>ORA-01427:</b> a scalar subquery returned multiple rows. Make the subquery unique or use an appropriate aggregate/IN condition.</li>
+<li><b>ORA-01476:</b> division by zero. Validate the denominator or use NULLIF where NULL is a valid outcome.</li>
+<li><b>ORA-06502:</b> numeric/value/conversion error. Check variable size, datatype, precision, string length and implicit conversions.</li>
+<li><b>ORA-00904:</b> invalid identifier. Check column spelling, alias scope, quoted identifiers and object privileges.</li>
+<li><b>ORA-04068:</b> package state discarded, commonly after recompilation. Reinitialize state and investigate deployment timing.</li>
+<li><b>ORA-01031:</b> insufficient privileges. Verify direct grants and execution context; roles are not enabled in all stored-program privilege checks.</li>
+</ul>
+<pre><code>-- Inspect compilation errors after creating a procedure/package:
+SHOW ERRORS;
+
+-- SQL alternative:
+SELECT line, position, text
+  FROM user_errors
+ WHERE name = UPPER('EMPLOYEE_UTIL')
+ ORDER BY sequence;
+
+-- Inspect object status:
+SELECT object_name, object_type, status
+  FROM user_objects
+ WHERE object_name = UPPER('EMPLOYEE_UTIL');</code></pre>
+<p>Compile and test in a development environment first. Test normal, boundary, missing-data, duplicate-data, permission and rollback scenarios. Do not add COMMIT inside reusable business procedures unless the transaction boundary is explicitly part of the design.</p>
+
+<h2 id="practice-lab">6. Practice lab</h2>
+<ol>
+<li>Write a block that declares two numbers, calculates their sum and prints the result.</li>
+<li>Write a SELECT INTO block that fetches an employee name and handles NO_DATA_FOUND.</li>
+<li>Create a function that accepts a monthly amount and returns annual amount.</li>
+<li>Create a procedure with IN and OUT parameters that returns an employee's full name.</li>
+<li>Use GROUP BY and HAVING to find departments with more than five employees.</li>
+<li>Use ROW_NUMBER to return the newest record for each employee.</li>
+<li>Use LAG to compare each month's value with the previous month.</li>
+<li>Use BULK COLLECT with LIMIT to process a large table in batches.</li>
+<li>Write dynamic SQL with a bind variable and explain why concatenating user input is unsafe.</li>
+<li>Create a package specification and body containing one public procedure and one private helper.</li>
+</ol>
+<p><b>Suggested answer-check:</b> each program should compile; variables should use suitable datatypes; SQL values should be bound; exceptions should be meaningful; results should be deterministic; and transaction ownership should be clear.</p>
+
+<h2>7. Important reference notes</h2>
+<ul>
+<li>This is a practical developer reference, not a literal enumeration of every Oracle keyword, built-in function, package member or release-specific feature. Oracle adds and changes capabilities across releases.</li>
+<li>Check the Oracle Database SQL Language Reference and PL/SQL Language Reference for exact syntax, datatype rules, restrictions and version availability.</li>
+<li>For IFS Cloud, check the installed IFS release's generated API documentation, projection definitions, permitted database APIs, coding standards and deployment rules. Do not assume every Oracle package is permitted in a managed IFS environment.</li>
+<li>Use bind variables, least-privilege grants, set-based SQL, execution plans and realistic test data. Treat examples as learning templates, not production-ready code without review.</li>
+</ul>
+</section>
+
+<footer>Oracle PL/SQL Developer Guide · Examples are educational and should be adapted and tested for your Oracle and IFS release.</footer>
+</main></div>
+<script>
+const input=document.getElementById('search'), content=document.getElementById('content'), no=document.getElementById('no-results');
+const blocks=[...content.querySelectorAll('h1,h2,h3,p,pre,.table-wrap,ul,ol')];
+input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;blocks.forEach(el=>{const match=!q||el.innerText.toLowerCase().includes(q);el.style.display=match?'':'none';if(match)shown++;});no.style.display=shown?'none':'block';});
+</script></body></html>

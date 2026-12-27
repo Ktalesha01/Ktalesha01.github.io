@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expanded IFS Cloud Projection File Guide</title>
+<meta name="description" content="Expanded IFS Cloud projection reference: controls, keywords, syntax, custom source files, generated artifacts, OData, security and customization.">
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#182230;--muted:#667085;--line:#e4e9f0;--blue:#2457c5;--blue2:#eaf0ff;--code:#101827;--codeText:#e6edf7;--green:#13845b;--shadow:0 8px 28px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0c1220;--panel:#141d2d;--text:#edf2fa;--muted:#a5b1c2;--line:#28364a;--blue:#8eafff;--blue2:#1d2b49;--code:#080d16;--codeText:#e6edf7;--green:#57d5a2;--shadow:0 8px 28px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 24px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.brand{font-weight:800;letter-spacing:-.3px;white-space:nowrap}.brand span{color:var(--blue)}.search{flex:1;max-width:620px;position:relative}.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;outline:none}.search:before{content:"⌕";position:absolute;left:13px;top:2px;font-size:24px;color:var(--muted)}button{font:inherit;cursor:pointer}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 11px}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 58px)}
+.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;padding:24px 16px;border-right:1px solid var(--line);background:var(--panel)}
+.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800;margin:0 10px 12px}
+.nav a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:7px 10px;border-radius:7px;margin:2px 0;line-height:1.35}
+.nav a:hover,.nav a.active{background:var(--blue2);color:var(--blue);font-weight:650}
+main{padding:38px clamp(22px,5vw,72px) 90px;max-width:1120px;width:100%}
+.hero{padding:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--panel),var(--blue2));box-shadow:var(--shadow);margin-bottom:30px}
+.eyebrow{color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.4px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-1.4px;margin:10px 0 14px}
+h2{font-size:27px;letter-spacing:-.6px;margin:54px 0 16px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+p{margin:9px 0 14px}.lead{font-size:17px;color:var(--muted);max-width:780px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{font-size:12px;padding:5px 10px;border-radius:30px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.callout{padding:14px 17px;border-left:4px solid var(--blue);background:var(--blue2);border-radius:8px;margin:18px 0}
+.warning{border-left-color:#d18a20;background:color-mix(in srgb,#d18a20 10%,var(--panel))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card strong{display:block;margin-bottom:5px}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--blue2);color:var(--text);font-weight:750}tr:last-child td{border-bottom:0}
+pre{background:var(--code);color:var(--codeText);padding:17px;border-radius:11px;overflow:auto;font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;position:relative;margin:13px 0 20px;white-space:pre}
+.copy{position:absolute;right:9px;top:9px;border:1px solid #46536a;background:#1d293b;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px}
+ul,ol{padding-left:24px}li{margin:5px 0}
+.section{scroll-margin-top:82px}.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.toc-grid a{padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;color:var(--text);text-decoration:none;font-size:13px}.toc-grid a:hover{border-color:var(--blue);color:var(--blue)}
+.checklist label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}.checklist input{accent-color:var(--green);width:17px;height:17px;margin-top:4px}.progress{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin:10px 0 18px}.progress div{height:100%;width:0;background:var(--green);transition:width .2s}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.no-results{padding:18px;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}.nav{display:flex;overflow:auto;gap:5px}.nav a{white-space:nowrap}.side-title{display:none}main{padding:25px 18px 70px}.topbar{padding:10px 14px}.brand{font-size:13px}}
+@media print{.topbar,.sidebar,.copy{display:none!important}.layout{display:block}main{max-width:none;padding:0}.hero{box-shadow:none}body{background:white;color:#111}pre{white-space:pre-wrap;overflow-wrap:anywhere}h2{break-before:page}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">IFS <span>Cloud</span> · Projection Guide</div>
+  <div class="search"><input id="search" type="search" placeholder="Search concepts, keywords, examples…" aria-label="Search guide"></div>
+  <button class="iconbtn" id="theme" title="Toggle dark mode">◐</button>
+  <button class="iconbtn" onclick="window.print()" title="Print or save as PDF">Print</button>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-title">Guide navigation</div>
+  <nav class="nav" id="nav">
+    <a href="#overview">1. Projection overview</a>
+    <a href="#file">2. File and location</a>
+    <a href="#controls">3. Main controls</a>
+    <a href="#organization">4. File organization</a>
+    <a href="#attributes">5. Entity keywords</a>
+    <a href="#relationships">6. Relationships</a>
+    <a href="#actions">7. Actions</a>
+    <a href="#functions">8. Functions</a>
+    <a href="#structures">9. Structures</a>
+    <a href="#virtual">10. Virtual entities</a>
+    <a href="#summary">11. Summary and Singleton</a>
+    <a href="#keywords">12. Keyword reference</a>
+    <a href="#artifacts">13. Generated files</a>
+    <a href="#source-generated">14. Source vs generated</a>
+    <a href="#odata">15. OData and REST</a>
+    <a href="#security">16. Security</a>
+    <a href="#workflow">17. Developer Studio workflow</a>
+    <a href="#example">18. Complete example</a>
+    <a href="#customize">19. Customization</a>
+    <a href="#compare">20. Model comparison</a>
+    <a href="#troubleshoot">21. Troubleshooting</a>
+    <a href="#best-practices">22. Best practices</a>
+    <a href="#references">23. Further study</a>
+    <a href="#checklist">24. Learning checklist</a>
+    <a href="#expanded-coverage">25. Additional projection concepts</a>
+    <a href="#keyword-reference">26. Every keyword explained</a>
+    <a href="#custom-files">27. Custom files and extensions</a>
+    <a href="#generated-lifecycle">28. Code generation lifecycle</a>
+    <a href="#overrides">29. Overridable methods</a>
+    <a href="#security-deep">30. Action security and initialcheck</a>
+    <a href="#customization-matrix">31. What can be customized?</a>
+    <a href="#release-checks">32. Release-specific syntax checklist</a>
+  </nav>
+</aside>
+<main>
+<section class="hero">
+  <div class="eyebrow">Technical learning reference · IFS Cloud</div>
+  <h1>Expanded Projection File Guide</h1>
+  <p class="lead">Understand projection files from fundamentals to advanced development: controls, syntax patterns, implementation files, generated artifacts, OData, customization, security and troubleshooting.</p>
+  <div class="pills"><span class="pill">32 learning sections</span><span class="pill">Syntax examples</span><span class="pill">OData reference</span><span class="pill">IFS Cloud 24R1 focus</span></div>
+</section>
+
+<div class="callout warning"><strong>Version and syntax note:</strong> IFS projection grammar and generated artifacts can vary by IFS release and Developer Studio version. Examples labelled illustrative are learning patterns, not guaranteed copy-paste code. Validate declarations in the Developer Studio model editor and consult documentation matching your installed release.</div>
+
+<section id="contents" class="section">
+<h2>Guide contents</h2>
+<div class="toc-grid">
+<a href="#overview">Projection architecture and purpose</a><a href="#file">Projection file and location</a><a href="#controls">Entityset, Entity, Query, Action, Function…</a><a href="#organization">Organizing a projection</a><a href="#attributes">Override, CRUD, attributes and validation</a><a href="#relationships">Reference and Array relationships</a><a href="#actions">Action development</a><a href="#functions">Function development</a><a href="#structures">Structure development</a><a href="#virtual">Virtual entities</a><a href="#summary">Summary and Singleton</a><a href="#keywords">Keyword quick reference</a><a href="#artifacts">Files associated with a projection</a><a href="#source-generated">Source vs generated artifacts</a><a href="#odata">OData and REST examples</a><a href="#security">Security and access control</a><a href="#workflow">Developer Studio workflow</a><a href="#example">Utility Bill Entry example</a><a href="#customize">Customization approaches</a><a href="#compare">Entity vs Projection vs Client</a><a href="#troubleshoot">Troubleshooting</a><a href="#best-practices">Best practices</a><a href="#references">Further study</a><a href="#checklist">Learning checklist</a><a href="#expanded-coverage">Additional projection concepts</a><a href="#keyword-reference">Every keyword explained</a><a href="#custom-files">Custom files and extensions</a><a href="#generated-lifecycle">Code generation lifecycle</a><a href="#overrides">Overridable methods</a><a href="#security-deep">Action security and initialcheck</a><a href="#customization-matrix">Customization matrix</a><a href="#release-checks">Release-specific syntax checklist</a>
+</div>
+</section>
+
+<section id="overview" class="section">
+<h2>1. Understanding Projection in IFS Cloud</h2>
+<h3>1.1 What is a Projection?</h3>
+<p>A <strong>Projection</strong> in IFS Cloud is a service layer that exposes business functionality and data to client applications and external consumers. It acts as an interface between backend business logic and the frontend.</p>
+<p>For a custom entity such as <code>CUtilityBillEntry</code>, the solution may include an Entity Model defining the data structure, a PL/SQL package containing business logic, a Projection exposing the entity and operations, an Aurena page displaying the data, and an OData service used by the client or an external application.</p>
+<h3>1.2 Where does Projection fit in the architecture?</h3>
+<div class="grid">
+ <div class="card"><strong>1 · Aurena client / external app</strong><span class="muted">User interface and API consumers</span></div>
+ <div class="card"><strong>2 · Projection layer</strong><span class="muted">Entities, Functions, Actions, Queries and Structures</span></div>
+ <div class="card"><strong>3 · Business logic layer</strong><span class="muted">PL/SQL APIs, validations, events and business rules</span></div>
+ <div class="card"><strong>4 · Database layer</strong><span class="muted">Tables, views, indexes and stored data</span></div>
+</div>
+<p><strong>Important:</strong> A projection does not replace an Entity Model or a PL/SQL package. It exposes functionality through a service interface.</p>
+<h3>1.3 Why do we need a Projection?</h3>
+<p>The frontend should not directly access database tables or execute arbitrary PL/SQL. A projection exposes only the required data and operations through a supported service interface.</p>
+<table><thead><tr><th>Requirement</th><th>Projection functionality</th></tr></thead><tbody>
+<tr><td>Display bill records</td><td>Entity / Entityset</td></tr><tr><td>Create a bill</td><td>Entity Create operation</td></tr><tr><td>Update a bill</td><td>Entity Update operation</td></tr><tr><td>Delete a bill</td><td>Entity Delete operation</td></tr><tr><td>Calculate total amount</td><td>Function or entity calculation</td></tr><tr><td>Approve a bill</td><td>Action</td></tr><tr><td>Display dropdown values</td><td>Enumeration</td></tr><tr><td>Display related bill lines</td><td>Association / Array</td></tr><tr><td>Return custom information</td><td>Structure and Function</td></tr>
+</tbody></table>
+</section>
+
+<section id="file" class="section">
+<h2>2. Projection File and Its Location</h2>
+<h3>2.1 Projection file extension</h3>
+<p>The projection definition uses the <code>.projection</code> extension.</p><pre><button class="copy">Copy</button><code>CUtilityBillEntry.projection</code></pre>
+<h3>2.2 Basic projection structure</h3>
+<pre><button class="copy">Copy</button><code>projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+
+description "Utility Bill Entry Projection";
+
+category Configuration;
+
+entityset CUtilityBillEntrySet for CUtilityBillEntry;</code></pre>
+<p>This is an illustrative skeleton. Declarations and supported options must follow the grammar of the target IFS Cloud release.</p>
+<table><thead><tr><th>Keyword</th><th>Meaning</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>projection</code></td><td>Projection declaration</td><td>Defines the projection name</td></tr><tr><td><code>component</code></td><td>Component declaration</td><td>Identifies the owning IFS component</td></tr><tr><td><code>layer</code></td><td>Layer declaration</td><td>Identifies the development layer</td></tr><tr><td><code>description</code></td><td>Description</td><td>Documents the projection</td></tr><tr><td><code>category</code></td><td>Projection category</td><td>Classifies the projection</td></tr><tr><td><code>entityset</code></td><td>Entity set declaration</td><td>Exposes an entity collection</td></tr>
+</tbody></table>
+</section>
+
+<section id="controls" class="section">
+<h2>3. Main Components of a Projection File</h2>
+<p>The main projection concepts include Entityset, Entity, Enumeration, Query, Action, Function, Structure, Virtual, Summary and Singleton. Their exact declaration syntax and available options are release-dependent.</p>
+<h3>3.1 Entityset</h3>
+<p>An Entityset exposes a collection of records belonging to an entity. It is generally an entry point through which a client accesses records.</p>
+<pre><button class="copy">Copy</button><code>entityset EntitySetName for EntityName;
+
+entityset CUtilityBillEntries for CUtilityBillEntry;</code></pre>
+<p>It can provide collection access, individual record access, filtering, sorting, pagination and CRUD operations when those operations are enabled and supported.</p>
+<table><thead><tr><th>Entity</th><th>Entityset</th></tr></thead><tbody><tr><td>Defines an individual business object and its properties</td><td>Exposes a collection of that entity</td></tr><tr><td><code>CUtilityBillEntry</code></td><td><code>CUtilityBillEntries</code></td></tr></tbody></table>
+<h3>3.2 Entity</h3>
+<p>An Entity defines the business object exposed through the projection. It specifies properties, keys, operations and relationships. It is not necessarily a new database table.</p>
+<pre><button class="copy">Copy</button><code>entity CUtilityBillEntry {
+   attribute BillNo Text;
+   attribute BillDate Date;
+   attribute BillMonth Text;
+   attribute CompanyId Text;
+   attribute TotalAmount Number;
+}</code></pre>
+<p>Keys uniquely identify an entity record. A composite key may contain multiple attributes.</p>
+<pre><button class="copy">Copy</button><code>entity CUtilityBillEntry {
+   key CompanyId Text;
+   key BillNo Text;
+   attribute BillDate Date;
+}</code></pre>
+<table><thead><tr><th>Operation</th><th>Purpose</th></tr></thead><tbody><tr><td>Read</td><td>Retrieve a record</td></tr><tr><td>Create</td><td>Create a new record</td></tr><tr><td>Update</td><td>Modify a record</td></tr><tr><td>Delete</td><td>Remove a record</td></tr></tbody></table>
+<h3>3.3 Enumeration</h3>
+<p>An Enumeration defines a predefined set of permitted values. It is useful for dropdowns, status fields, types and classifications.</p>
+<pre><button class="copy">Copy</button><code>enumeration UtilityBillStatus {
+   value Preliminary;
+   value Approved;
+   value Cancelled;
+}</code></pre>
+<p>Enumerations reduce inconsistent free-text values. Projection enumerations and Oracle database enumerations are related concepts but are not interchangeable; map database values correctly.</p>
+<h3>3.4 Query</h3>
+<p>A Query exposes a data source using defined conditions. Queries can be useful for filtered records, lookup data, reporting information and data sourced from multiple places.</p>
+<pre><button class="copy">Copy</button><code>query CUtilityBillEntries {
+   from = "C_UTILITY_BILL_ENTRY";
+   attribute BillNo Text;
+   attribute BillDate Date;
+   attribute BillMonth Text;
+}</code></pre>
+<div class="callout warning">The example illustrates the concept, not a guaranteed complete executable query declaration. Actual query syntax depends on the supported query source and projection grammar. Do not assume arbitrary SQL can be placed in a projection query declaration.</div>
+<h3>3.5 Action</h3>
+<p>An Action executes a server-side operation that can change business data or perform a business process: approving a bill, cancelling an invoice, releasing a purchase order or triggering a supported process.</p>
+<pre><button class="copy">Copy</button><code>action ApproveUtilityBill {
+   parameter BillNo Text;
+}</code></pre>
+<p>An actual action also needs an implementation, commonly in a <code>.plsvc</code> file when implemented using PL/SQL.</p>
+<h3>3.6 Function</h3>
+<p>A Function executes server-side logic and returns a result. Typical uses include calculating a bill amount, retrieving employee information or calculating pending invoice amounts.</p>
+<pre><button class="copy">Copy</button><code>function GetBillAmount Number {
+   parameter BillNo Text;
+}</code></pre>
+<p>Illustrative PL/SQL business logic:</p>
+<pre><button class="copy">Copy</button><code>FUNCTION Get_Bill_Amount (
+   bill_no_ IN VARCHAR2
+) RETURN NUMBER
+IS
+   amount_ NUMBER;
+BEGIN
+   SELECT total_amount
+   INTO amount_
+   FROM c_utility_bill_entry
+   WHERE bill_no = bill_no_;
+
+   RETURN amount_;
+END Get_Bill_Amount;</code></pre>
+<p>The actual implementation signature and mapping must follow the generated projection service skeleton. Not every function requires manually written PL/SQL; simple query-based functions may be generated from the projection definition.</p>
+<h3>3.7 Structure</h3>
+<p>A Structure defines a custom data structure used to return or accept grouped information. It does not necessarily represent a database record.</p>
+<pre><button class="copy">Copy</button><code>structure UtilityBillSummary {
+   attribute BillNo Text;
+   attribute TotalAmount Number;
+   attribute TaxAmount Number;
+   attribute NetAmount Number;
+}
+
+function GetUtilityBillSummary UtilityBillSummary {
+   parameter BillNo Text;
+}</code></pre>
+<table><thead><tr><th>Entity</th><th>Structure</th></tr></thead><tbody><tr><td>Represents a business object</td><td>Represents a data structure</td></tr><tr><td>Can have keys</td><td>Does not require entity keys</td></tr><tr><td>Can be exposed as an entityset</td><td>Generally used as input/output data</td></tr><tr><td>Can support CRUD operations</td><td>Does not automatically provide CRUD</td></tr></tbody></table>
+<h3>3.8 Virtual</h3>
+<p>A Virtual entity/property can expose values not stored as ordinary database columns, such as calculated totals, display names and derived statuses. Declaring a virtual property does not automatically calculate it: provide the supported source or implementation.</p>
+<h3>3.9 Summary</h3>
+<p>A Summary exposes aggregated information about a collection, such as total bill count, total amount, approved bills and pending bills.</p>
+<pre><button class="copy">Copy</button><code>SELECT COUNT(*) AS total_bills,
+       SUM(total_amount) AS total_amount
+FROM c_utility_bill_entry;</code></pre>
+<p>This SQL illustrates an aggregation requirement; the actual Summary declaration must use syntax supported by your release.</p>
+<h3>3.10 Singleton</h3>
+<p>A Singleton exposes one logical resource rather than a collection, such as current company configuration, default currency or application preferences. Do not use a Singleton merely because a table currently has one row; the resource should logically represent one object.</p>
+</section>
+
+<section id="organization" class="section">
+<h2>4. Projection File Organization</h2>
+<p>Organize projection elements into logical sections to make larger projections easier to maintain.</p>
+<pre><button class="copy">Copy</button><code>projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+
+description "Utility Bill Entry Projection";
+
+-- MAIN ENTRY POINTS
+entityset CUtilityBillEntries for CUtilityBillEntry;
+
+-- ENTITY DETAILS
+entity CUtilityBillEntry {
+   ...
+}
+
+-- ENUMERATIONS
+enumeration UtilityBillStatus {
+   ...
+}
+
+-- QUERIES
+query CApprovedUtilityBills {
+   ...
+}
+
+-- ACTIONS
+action ApproveUtilityBill {
+   ...
+}
+
+-- FUNCTIONS
+function GetBillAmount Number {
+   ...
+}
+
+-- STRUCTURES
+structure UtilityBillSummary {
+   ...
+}</code></pre>
+<div class="callout warning">This is an organizational example, not a complete compilable projection. Validate the exact grammar of each declaration in Developer Studio.</div>
+</section>
+
+<section id="attributes" class="section">
+<h2>5. Advanced Entity Keywords and Properties</h2>
+<p>These concepts are particularly important when modifying existing projection entities.</p>
+<h3>5.1 <code>@Override</code></h3>
+<p>Indicates that an existing projection entity definition is being modified.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity IsoUnit {
+   crud = Read;
+   exclude attributes = Description;
+}</code></pre>
+<h3>5.2 <code>using</code></h3>
+<p>Creates a projection entity based on another existing entity.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity ActiveIsoUnit using IsoUnit {
+   where = "used_in_appl = TRUE";
+}</code></pre>
+<h3>5.3 <code>base</code> and <code>extended</code></h3>
+<p><code>base</code> explicitly refers to the base entity definition. <code>extended</code> uses an extended entity definition so applicable changes from overrides can be included. Use the inheritance option appropriate to the requirement and release.</p>
+<pre><button class="copy">Copy</button><code>entity ActiveIsoUnit using base IsoUnit {
+}
+
+entity ActiveIsoUnit using extended IsoUnit {
+}</code></pre>
+<h3>5.4 <code>crud</code></h3>
+<p>Controls which Create, Read, Update and Delete operations are exposed.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   crud = Read;
+}</code></pre>
+<table><thead><tr><th>Operation</th><th>Meaning</th></tr></thead><tbody><tr><td>Read</td><td>Retrieve records</td></tr><tr><td>Create</td><td>Create records</td></tr><tr><td>Update</td><td>Modify records</td></tr><tr><td>Delete</td><td>Delete records</td></tr></tbody></table>
+<p>Example combination (verify accepted grammar in your release):</p><pre><button class="copy">Copy</button><code>crud = Create, Read, Update;</code></pre>
+<h3>5.5 <code>exclude attributes</code></h3>
+<p>Excludes selected attributes from the exposed projection entity. It does not delete database columns.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   exclude attributes = InternalReference, TechnicalStatus;
+}</code></pre>
+<h3>5.6 <code>attribute</code> and data types</h3>
+<pre><button class="copy">Copy</button><code>attribute BillNo Text;
+attribute BillDate Date;
+attribute TotalAmount Number;
+attribute IsApproved Boolean;</code></pre>
+<table><thead><tr><th>Data type</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>Text</td><td>String value</td><td>BillNo</td></tr><tr><td>Number</td><td>Numeric value</td><td>TotalAmount</td></tr><tr><td>Integer</td><td>Integer value</td><td>Quantity</td></tr><tr><td>Boolean</td><td>True/False</td><td>IsApproved</td></tr><tr><td>Date</td><td>Date value</td><td>BillDate</td></tr><tr><td>Time</td><td>Time value</td><td>StartTime</td></tr><tr><td>Timestamp</td><td>Date and time</td><td>CreatedDate</td></tr><tr><td>Enumeration(...)</td><td>Enumerated value</td><td>Status</td></tr><tr><td>Binary</td><td>Binary data</td><td>File content</td></tr>
+</tbody></table>
+<p>Supported types and their Oracle/OData mapping should be checked for the relevant IFS release.</p>
+<h3>5.7 <code>label</code></h3><p>Defines the display label of an attribute.</p>
+<pre><button class="copy">Copy</button><code>attribute BillNo Text {
+   label = "Bill Number";
+}</code></pre>
+<h3>5.8 <code>maxlength</code></h3><p>Defines the maximum permitted text length.</p>
+<pre><button class="copy">Copy</button><code>attribute BillNo Text {
+   maxlength = 20;
+}</code></pre>
+<h3>5.9 <code>regexp</code></h3><p>Defines a regular expression that the field value must match.</p>
+<pre><button class="copy">Copy</button><code>attribute FlightNo Text {
+   regexp = "[A-Z]{2}[0-9]+";
+}</code></pre>
+<p>This pattern accepts two uppercase letters followed by one or more digits, such as <code>AB123</code> or <code>XY9876</code>.</p>
+<h3>5.10 <code>required</code></h3><p>Determines whether an attribute is mandatory. A dynamic condition may be used where supported.</p>
+<pre><button class="copy">Copy</button><code>attribute FlightNo Text {
+   required = [PlannedDate != null];
+}</code></pre>
+<p>Here FlightNo is required when PlannedDate is populated. Configure the rule explicitly when the default behavior does not match the business requirement.</p>
+<h3>5.11 <code>validate</code> and <code>message</code></h3><p>Adds a validation expression and a message for invalid input.</p>
+<pre><button class="copy">Copy</button><code>attribute MinimumValue Number {
+   validate [MinimumValue <= MaximumValue]
+      message "Maximum value should be greater than Minimum value";
+}</code></pre>
+<p>Projection validation does not replace backend PL/SQL business validations.</p>
+<h3>5.12 <code>implementationtype</code></h3><p>Specifies the underlying OData implementation type when custom mapping is needed.</p>
+<pre><button class="copy">Copy</button><code>attribute FlightNo Text {
+   implementationtype = "VARCHAR2(20)";
+}</code></pre>
+</section>
+
+<section id="relationships" class="section">
+<h2>6. Entity Relationships: Reference, Array and Associations</h2>
+<p>Relationships are essential for screens containing parent and child records. For example, one Utility Bill header can have multiple bill lines.</p>
+<h3>6.1 <code>reference</code></h3>
+<p>Defines a relationship from one entity to another, typically a single related record.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   reference Company(CompanyId) to Company(CompanyId);
+}</code></pre>
+<p>The reference name is Company; the first CompanyId is the local attribute; the second CompanyId is the referenced entity key.</p>
+<p>Typical relationships: Bill to Company, Employee to Department, Invoice to Supplier, Purchase Order to Supplier.</p>
+<h3>6.2 <code>array</code></h3>
+<p>Defines a collection of related records.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   array Lines(BillNo)
+      to CUtilityBillLine(BillNo);
+}</code></pre>
+<p>Lines is the collection name. BillNo identifies the parent record. CUtilityBillLine is the child entity, and its BillNo links each line to the parent.</p>
+<table><thead><tr><th>Reference</th><th>Array</th></tr></thead><tbody><tr><td>Single related record</td><td>Collection of related records</td></tr><tr><td>Many-to-one or one-to-one navigation</td><td>One-to-many navigation</td></tr><tr><td>Company of a bill</td><td>Lines of a bill</td></tr></tbody></table>
+<h3>6.3 Parent-child example</h3>
+<pre><button class="copy">Copy</button><code>entityset CUtilityBillEntries
+   for CUtilityBillEntry;
+
+entityset CUtilityBillLines
+   for CUtilityBillLine;
+
+@Override
+entity CUtilityBillEntry {
+   reference Company(CompanyId)
+      to Company(CompanyId);
+
+   array Lines(BillNo)
+      to CUtilityBillLine(BillNo);
+}</code></pre>
+<p>Referenced entities and key attributes must exist in the projection model or its dependencies. Relationship definitions must be consistent with the underlying data model.</p>
+<h3>6.4 Array versus Entityset</h3>
+<p>An entityset exposes a collection as an entry point. An array defines a relationship between entities.</p>
+<pre><button class="copy">Copy</button><code>entityset CUtilityBillLines for CUtilityBillLine;
+
+array Lines(BillNo) to CUtilityBillLine(BillNo);</code></pre>
+</section>
+
+<section id="actions" class="section">
+<h2>7. Action Development in Detail</h2>
+<p>An Action is used when a user needs to trigger a business operation. For example, clicking Approve should approve a utility bill in the backend.</p>
+<ol><li>Define the action in the projection.</li><li>Implement the action in the <code>.plsvc</code> file.</li><li>Expose the action to the client through its projection command.</li></ol>
+<h3>7.1 Action declaration</h3>
+<pre><button class="copy">Copy</button><code>action ApproveUtilityBill Text {
+   parameter BillNo Text;
+}</code></pre>
+<p>This declares an action named ApproveUtilityBill, accepts BillNo and returns a Text result.</p>
+<h3>7.2 Multiple parameters</h3>
+<pre><button class="copy">Copy</button><code>action ApproveUtilityBill Text {
+   parameter CompanyId Text;
+   parameter BillNo Text;
+   parameter Remarks Text;
+}</code></pre>
+<h3>7.3 Structure input</h3>
+<pre><button class="copy">Copy</button><code>structure UtilityBillApprovalInfo {
+   attribute BillNo Text;
+   attribute CompanyId Text;
+   attribute Remarks Text;
+}</code></pre>
+<p>A structure is useful when an operation requires many related inputs. Use the structure parameter syntax supported by the target release.</p>
+<h3>7.4 Action implementation concept</h3>
+<pre><button class="copy">Copy</button><code>PROCEDURE Approve_Utility_Bill (
+   bill_no_ IN VARCHAR2,
+   result_  OUT VARCHAR2
+)
+IS
+BEGIN
+   -- Call the appropriate business API
+   C_Utility_Bill_Entry_API.Approve(bill_no_);
+
+   result_ := 'Utility Bill Approved Successfully';
+END Approve_Utility_Bill;</code></pre>
+<div class="callout warning">This is conceptual PL/SQL, not a drop-in generated method signature. The actual implementation must match the procedure signature generated for the action.</div>
+<h3>7.5 Bound and unbound actions</h3>
+<p>An <strong>Unbound Action</strong> is called independently of a particular entity instance. A <strong>Bound Action</strong> is associated with a specific entity instance, such as approving a particular bill.</p>
+<pre><button class="copy">Copy</button><code>action GenerateUtilityBillReport Text {
+   parameter CompanyId Text;
+}</code></pre>
+<p>Use bound actions when the operation naturally belongs to an individual record; use unbound actions for general operations. Follow the target release's entity action binding syntax.</p>
+</section>
+
+<section id="functions" class="section">
+<h2>8. Function Development in Detail</h2>
+<p>Functions are useful when the client needs information calculated or retrieved by the backend. They are designed not to change database content.</p>
+<h3>8.1 Common return types</h3>
+<pre><button class="copy">Copy</button><code>function GetBillStatus Text {
+   parameter BillNo Text;
+}
+
+function GetBillAmount Number {
+   parameter BillNo Text;
+}
+
+function IsBillApproved Boolean {
+   parameter BillNo Text;
+}</code></pre>
+<h3>8.2 Function returning an Entity collection</h3>
+<pre><button class="copy">Copy</button><code>function GetUtilityBill List<Entity(CUtilityBillEntry)> {
+   parameter CompanyId Text;
+}</code></pre>
+<p>This is useful when returning one or more records, subject to the supported return-type syntax in the target release.</p>
+<h3>8.3 Function with WHERE condition</h3>
+<pre><button class="copy">Copy</button><code>function GetIssueCategories List<Entity(IssueCategory)> {
+   parameter IssueType Enumeration(IssueType);
+   where = "issue_type_db = :IssueType";
+}</code></pre>
+<p>This illustrates retrieving records matching the supplied parameter.</p>
+<h3>8.4 <code>ludependencies</code></h3>
+<p>Specifies logical units on which a function depends. This helps the client understand when dependent data may need refreshing.</p>
+<pre><button class="copy">Copy</button><code>function MyFunction List<Entity(CustomerOrder)> {
+   ludependencies = CustomerOrderLine;
+}</code></pre>
+<h3>8.5 <code>timestamptzref</code></h3>
+<p>Makes an unbound function time-zone aware.</p>
+<pre><button class="copy">Copy</button><code>function GetProcessingTime Timestamp {
+   timestamptzref = "server";
+}</code></pre>
+<p>The server time zone is used for applicable timestamp parameter and return-value conversions.</p>
+<h3>8.6 <code>basedon</code></h3>
+<p>Associates a function returning an entity collection with an existing entityset.</p>
+<pre><button class="copy">Copy</button><code>entityset OrdersSet for DemoOrder;
+
+function GetDemoOrders List<Entity(DemoOrder)> {
+   parameter DateFrom Date;
+   parameter DateTo Date;
+   basedon OrdersSet;
+}</code></pre>
+<p>A function returning a collection is read-only. Using an entityset as its base lets the client obtain entity identity information and use the corresponding entityset for supported CRUD operations. CRUD behavior remains governed by the entityset and entity configuration.</p>
+</section>
+
+<section id="structures" class="section">
+<h2>9. Structure Development in Detail</h2>
+<p>A Structure transfers multiple values together without defining a regular database entity.</p>
+<pre><button class="copy">Copy</button><code>structure UtilityBillSummary {
+   attribute BillNo Text;
+   attribute TotalAmount Number;
+   attribute TaxAmount Number;
+   attribute NetAmount Number;
+   attribute Status Text;
+}</code></pre>
+<h3>9.1 Structure as Function output</h3>
+<pre><button class="copy">Copy</button><code>function GetUtilityBillSummary UtilityBillSummary {
+   parameter BillNo Text;
+}</code></pre>
+<p>The function returns a UtilityBillSummary structure.</p>
+<h3>9.2 Structure as Action input/output</h3>
+<p>A structure can also be used for action input or output. For example, a payment request may group Supplier, Invoice number, Amount, Payment date and Payment remarks.</p>
+<h3>9.3 Structure versus Virtual</h3>
+<table><thead><tr><th>Structure</th><th>Virtual</th></tr></thead><tbody><tr><td>Free-form record type</td><td>Temporary entity</td></tr><tr><td>Suitable for function/action input and output</td><td>Suitable for interactive data entry</td></tr><tr><td>Does not behave like a regular entity</td><td>Behaves like an entity</td></tr><tr><td>Does not require entity identity</td><td>Has automatically handled identity keys</td></tr><tr><td>Useful for grouped values</td><td>Useful for parent-child temporary data</td></tr></tbody></table>
+</section>
+
+<section id="virtual" class="section">
+<h2>10. Virtual Entity Development</h2>
+<p>Virtual entities are useful for assistants and multi-step data-entry processes. A virtual is a projection-defined temporary entity that does not require an ordinary logical unit.</p>
+<h3>10.1 Basic Virtual declaration</h3>
+<pre><button class="copy">Copy</button><code>virtual DraftSheet {
+   keys = SheetId;
+
+   attribute SheetId Text;
+   attribute SheetName Text;
+   attribute Status Text;
+}</code></pre>
+<h3>10.2 Virtual extending an Entity</h3>
+<pre><button class="copy">Copy</button><code>virtual DraftSheet extends CustomerOrder {
+   attribute ExpectedRevenue Number;
+}</code></pre>
+<h3>10.3 Virtual parent-child example</h3>
+<pre><button class="copy">Copy</button><code>virtual Contact {
+   attribute PersonId Text;
+   attribute Name Text;
+
+   array Addresses(PersonId)
+      to Address(PersonId);
+}
+
+virtual Address {
+   attribute PersonId Text;
+   attribute Address Text;
+}</code></pre>
+<p>Contact represents the parent; Address represents the child; a contact can have multiple addresses.</p>
+<h3>10.4 Automatically generated virtual keys</h3>
+<p>IFS automatically handles virtual entity identity through properties including <code>Objkey</code> and <code>ParentObjkey</code>. Objkey identifies the virtual record. ParentObjkey supports relationships between records, such as parent-child collections.</p>
+<p>IFS can also generate supporting database tables for virtual entities. Their names are generated based on the projection and internal numbering, rather than being tables you should manually maintain.</p>
+<h3>10.5 When should you use Virtual?</h3>
+<ul><li>Temporary user input.</li><li>Building an assistant.</li><li>Temporary parent-child information.</li><li>Information entered before committing it to actual business entities.</li><li>Unfinished work through supported virtual entity handling.</li></ul>
+</section>
+
+<section id="summary" class="section">
+<h2>11. Summary and Singleton: Practical Understanding</h2>
+<h3>11.1 Summary</h3>
+<p>A Summary exposes aggregated information.</p>
+<table><thead><tr><th>Requirement</th><th>Aggregate</th></tr></thead><tbody><tr><td>Total invoices</td><td>COUNT</td></tr><tr><td>Total invoice value</td><td>SUM</td></tr><tr><td>Average payment</td><td>AVG</td></tr><tr><td>Maximum amount</td><td>MAX</td></tr><tr><td>Minimum amount</td><td>MIN</td></tr></tbody></table>
+<pre><button class="copy">Copy</button><code>SELECT company_id,
+       COUNT(*) total_bills,
+       SUM(total_amount) total_amount
+FROM c_utility_bill_entry
+GROUP BY company_id;</code></pre>
+<p>The SQL illustrates aggregation; the actual Summary declaration must use the supported syntax for your version.</p>
+<h3>11.2 Singleton</h3>
+<p>A Singleton is useful for a single logical resource, such as current user's settings, default company configuration, application preferences or system-level configuration. Do not use it simply because a table currently has one row. The resource should genuinely represent one logical object.</p>
+</section>
+
+<section id="keywords" class="section">
+<h2>12. Additional Important Projection Keywords</h2>
+<table><thead><tr><th>Keyword</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>projection</code></td><td>Declares the projection</td></tr><tr><td><code>component</code></td><td>Defines the component</td></tr><tr><td><code>layer</code></td><td>Defines the development layer</td></tr><tr><td><code>description</code></td><td>Describes the projection</td></tr><tr><td><code>category</code></td><td>Classifies the projection</td></tr><tr><td><code>entityset</code></td><td>Defines a collection entry point</td></tr><tr><td><code>entity</code></td><td>Defines an entity data source</td></tr><tr><td><code>@Override</code></td><td>Overrides an existing definition</td></tr><tr><td><code>using</code></td><td>Derives an entity from another</td></tr><tr><td><code>base</code></td><td>Refers to a base entity definition</td></tr><tr><td><code>extended</code></td><td>Uses an extended entity definition</td></tr><tr><td><code>crud</code></td><td>Controls CRUD operations</td></tr><tr><td><code>attribute</code></td><td>Declares an entity property</td></tr><tr><td><code>key / keys</code></td><td>Defines record identity</td></tr><tr><td><code>exclude attributes</code></td><td>Excludes properties</td></tr><tr><td><code>reference</code></td><td>Defines a reference relationship</td></tr><tr><td><code>array</code></td><td>Defines a collection relationship</td></tr><tr><td><code>enumeration</code></td><td>Defines predefined values</td></tr><tr><td><code>value</code></td><td>Defines an enumeration member</td></tr><tr><td><code>query</code></td><td>Defines a query data source</td></tr><tr><td><code>where</code></td><td>Restricts records using a condition</td></tr><tr><td><code>action</code></td><td>Defines an operation</td></tr><tr><td><code>function</code></td><td>Defines a read/calculation operation</td></tr><tr><td><code>parameter</code></td><td>Defines input parameters</td></tr><tr><td><code>structure</code></td><td>Defines a free-form record</td></tr><tr><td><code>virtual</code></td><td>Defines a temporary entity</td></tr><tr><td><code>extends</code></td><td>Inherits from another entity</td></tr><tr><td><code>summary</code></td><td>Defines an aggregated data source</td></tr><tr><td><code>singleton</code></td><td>Defines a single logical resource</td></tr><tr><td><code>ludependencies</code></td><td>Declares function dependencies</td></tr><tr><td><code>timestamptzref</code></td><td>Configures time-zone-aware timestamps</td></tr><tr><td><code>basedon</code></td><td>Associates a function with an entityset</td></tr><tr><td><code>label</code></td><td>Defines a display label</td></tr><tr><td><code>maxlength</code></td><td>Sets maximum text length</td></tr><tr><td><code>regexp</code></td><td>Defines a pattern validation</td></tr><tr><td><code>required</code></td><td>Defines mandatory input</td></tr><tr><td><code>validate</code></td><td>Defines a validation expression</td></tr><tr><td><code>message</code></td><td>Defines validation feedback</td></tr><tr><td><code>implementationtype</code></td><td>Defines OData implementation type</td></tr>
+</tbody></table>
+<div class="callout">This is a practical reference list of the major concepts discussed here, not a claim that it exhausts every grammar token or annotation in every IFS Cloud release.</div>
+</section>
+
+<section id="artifacts" class="section">
+<h2>13. Files Associated with a Projection</h2>
+<p>Projection development involves source model files, implementation files and generated deployment artifacts.</p>
+<table><thead><tr><th>File / artifact</th><th>Purpose</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>.projection</code></td><td>Main projection model definition</td><td>Source file</td></tr><tr><td><code>.plsvc</code></td><td>PL/SQL implementation of projection logic</td><td>Source file</td></tr><tr><td><code>FunctionsImpl.java</code> / <code>ActionsImpl.java</code></td><td>Java implementation classes, where applicable</td><td>Implementation source</td></tr><tr><td><code>.svc</code></td><td>Generated projection service artifact</td><td>Generated file</td></tr><tr><td><code>_SVC</code> package</td><td>Generated database service package</td><td>Generated artifact</td></tr><tr><td><code>ifs-odata-provider-*.war</code></td><td>Middleware deployment package</td><td>Generated deployment artifact</td></tr><tr><td><code>_ant_generate_db.log</code></td><td>Build diagnostics</td><td>Log file</td></tr>
+</tbody></table>
+<div class="callout warning"><strong>Important generated-file clarification:</strong> The documented projection code-generation output is <code>&lt;ProjectionName&gt;.svc</code> and the database service package <code>&lt;PROJECTION_NAME&gt;_SVC</code>. The projection source inputs can include <code>.projection</code>, <code>&lt;ProjectionName&gt;FunctionsImpl.java</code>, and <code>&lt;ProjectionName&gt;ActionsImpl.java</code>. A <code>.cpi</code> file and <code>_CPI</code> package belong to a Client model, not to the Projection model. The OData Provider WAR is a middleware deployment package that can contain compiled Java implementations; it is not an editable projection source file. See the official <a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/100_how_to_develop_aurena_pages/010_getting_started/" target="_blank" rel="noopener">IFS 24R1 Getting Started documentation</a>.</div>
+<h3>13.1 <code>.projection</code></h3>
+<p>The primary source file. It contains projection metadata, entitysets, entities, enumerations, queries, actions, functions, structures, virtuals, summaries and singletons.</p>
+<pre><button class="copy">Copy</button><code>projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+
+entityset CUtilityBillEntries
+   for CUtilityBillEntry;</code></pre>
+<h3>13.2 <code>.plsvc</code></h3>
+<p>Contains PL/SQL implementations for projection actions, functions and overridden methods.</p>
+<pre><button class="copy">Copy</button><code>CUtilityBillEntry.plsvc</code></pre>
+<p>Not every projection function requires a manually written .plsvc implementation. Simple query-based functions can be generated from the projection definition.</p>
+<h3>13.3 <code>FunctionsImpl.java</code></h3>
+<p>Used when Java implementations of projection functions are needed, such as custom server-side Java functionality or integration with Java-based services. It is not necessary for every projection.</p>
+<h3>13.4 <code>ActionsImpl.java</code></h3>
+<p>Provides Java implementations of projection actions where required. It is optional and depends on the implementation design.</p>
+<h3>13.5 <code>.svc</code></h3>
+<p>A generated service artifact, for example <code>CUtilityBillEntry.svc</code>. It represents the generated projection service and is used for deployment. An associated database package may follow a naming convention such as <code>CUTILITYBILLENTRY_SVC</code>, derived according to IFS naming rules. Do not treat .svc as the primary source file.</p>
+<h3>13.6 Generated database service package</h3>
+<p>A projection service package supports service implementation and database-side execution. It is not equivalent to your business API package. For example, <code>C_UTILITY_BILL_ENTRY_API</code> is a business API package, while <code>CUTILITYBILLENTRY_SVC</code> is associated with the projection service.</p>
+<h3>13.7 OData Provider WAR</h3>
+<p>When Java implementations are involved, compiled implementations may be packaged into IFS OData Provider WAR artifacts and deployed to IFS middleware. These contain the provider framework and relevant application Java implementations.</p>
+<h3>13.8 <code>_ant_generate_db.log</code></h3>
+<p>A useful build log for database code generation, including projection and client generation. Inspect it when generation or deployment fails.</p>
+<ul><li>Invalid projection syntax.</li><li>Missing entity model.</li><li>Incorrect attribute definitions.</li><li>Invalid PL/SQL implementation.</li><li>Missing dependencies.</li><li>Code-generation errors.</li></ul>
+</section>
+
+<section id="source-generated" class="section">
+<h2>14. Source Files vs Generated Files</h2>
+<table><thead><tr><th>File / Artifact</th><th>Purpose</th><th>Should you edit it directly?</th></tr></thead><tbody>
+<tr><td><code>.projection</code></td><td>Projection definition</td><td>Yes</td></tr><tr><td><code>.plsvc</code></td><td>Custom PL/SQL implementation</td><td>Yes</td></tr><tr><td><code>FunctionsImpl.java</code></td><td>Java function implementation</td><td>When required</td></tr><tr><td><code>ActionsImpl.java</code></td><td>Java action implementation</td><td>When required</td></tr><tr><td><code>.svc</code></td><td>Generated service</td><td>No; maintain source models</td></tr><tr><td><code>_SVC</code> package</td><td>Generated database service</td><td>No; maintain source models</td></tr><tr><td>OData Provider WAR</td><td>Middleware deployment package</td><td>No; generated by build</td></tr><tr><td><code>_ant_generate_db.log</code></td><td>Build diagnostics</td><td>No; read for troubleshooting</td></tr>
+</tbody></table>
+<p>Source files are development inputs; generated artifacts are produced by the IFS build and deployment process.</p>
+</section>
+
+<section id="odata" class="section">
+<h2>15. How Projection Works with OData and REST APIs</h2>
+<p>IFS Cloud projections are a primary mechanism for developing OData services. A deployed projection is exposed through the IFS OData Provider.</p>
+<h3>15.1 What is OData?</h3>
+<p>OData (Open Data Protocol) provides a standard way to retrieve and manipulate data through HTTP requests.</p>
+<table><thead><tr><th>Method</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>GET</td><td>Retrieve records</td><td>Get utility bills</td></tr><tr><td>POST</td><td>Create a record or execute an operation</td><td>Create bill</td></tr><tr><td>PATCH</td><td>Update a record</td><td>Update bill remarks</td></tr><tr><td>DELETE</td><td>Delete a record</td><td>Delete bill</td></tr></tbody></table>
+<h3>15.2 Projection URL structure</h3>
+<pre><button class="copy">Copy</button><code>https://&lt;server&gt;/&lt;endpoint&gt;/ifsapplications/projection/v1/&lt;ProjectionName&gt;.svc/&lt;EntitySetName&gt;</code></pre>
+<p>Example:</p>
+<pre><button class="copy">Copy</button><code>https://ifs.example.com/main/ifsapplications/projection/v1/CUtilityBillEntry.svc/CUtilityBillEntries</code></pre>
+<p>The actual endpoint may be main, int, b2b or another configured endpoint, depending on the projection exposure.</p>
+<h3>15.3 Retrieve all records</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries</code></pre>
+<h3>15.4 Retrieve a particular record</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries('BILL001')</code></pre>
+<p>This assumes BillNo is the single key. For composite keys, include all key attributes in the OData key expression.</p>
+<h3>15.5 Select columns</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries?$select=BillNo,BillDate,TotalAmount</code></pre>
+<p><code>$select</code> specifies which properties should be returned.</p>
+<h3>15.6 Filter records</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries?$filter=Status eq 'Approved'</code></pre>
+<table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>eq</td><td>Equal</td><td>Status eq 'Approved'</td></tr><tr><td>ne</td><td>Not equal</td><td>Status ne 'Cancelled'</td></tr><tr><td>gt</td><td>Greater than</td><td>Amount gt 1000</td></tr><tr><td>ge</td><td>Greater than or equal</td><td>Amount ge 1000</td></tr><tr><td>lt</td><td>Less than</td><td>Amount lt 1000</td></tr><tr><td>le</td><td>Less than or equal</td><td>Amount le 1000</td></tr><tr><td>and</td><td>Both conditions</td><td>A eq 1 and B eq 2</td></tr><tr><td>or</td><td>Either condition</td><td>A eq 1 or B eq 2</td></tr><tr><td>not</td><td>Negation</td><td>not (A eq 1)</td></tr></tbody></table>
+<h3>15.7 Sort records</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries?$orderby=BillDate desc</code></pre>
+<p><code>asc</code> = ascending; <code>desc</code> = descending.</p>
+<h3>15.8 Pagination</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries?$top=50&amp;$skip=0</code></pre>
+<p><code>$top</code> specifies the maximum records requested; <code>$skip</code> specifies how many records to skip.</p>
+<h3>15.9 Expand related records</h3><pre><button class="copy">Copy</button><code>GET CUtilityBillEntries?$expand=Lines</code></pre>
+<p>This requests related child records through the defined relationship.</p>
+<h3>15.10 Combine OData parameters</h3>
+<pre><button class="copy">Copy</button><code>GET CUtilityBillEntries?$select=BillNo,BillDate,TotalAmount&amp;$filter=Status eq 'Approved'&amp;$orderby=BillDate desc&amp;$top=50</code></pre>
+<p><code>$expand</code> and navigation properties depend on relationship definitions and the service's supported OData behavior.</p>
+</section>
+
+<section id="security" class="section">
+<h2>16. Projection Security and Access Control</h2>
+<p>A projection exposing data does not automatically mean every user can access it. Consider projection exposure, authentication, permission sets, entity and operation access, and backend business authorization.</p>
+<h3>16.1 Projection exposure</h3>
+<p>IFS projections can be exposed through different endpoints, such as Main, Integration and B2B. Endpoint and exposure configuration determine how a consumer accesses the service.</p>
+<h3>16.2 Permission sets</h3>
+<table><thead><tr><th>Functionality</th><th>Required access</th></tr></thead><tbody><tr><td>View bills</td><td>Read access</td></tr><tr><td>Create bills</td><td>Create access</td></tr><tr><td>Update bills</td><td>Update access</td></tr><tr><td>Delete bills</td><td>Delete access</td></tr><tr><td>Approve bills</td><td>Permission for approval action</td></tr></tbody></table>
+<p>The exact permission configuration depends on the projection and IFS security model.</p>
+<h3>16.3 Backend authorization</h3>
+<p>Even if a projection exposes an action, the underlying business API must enforce applicable business authorization. A user should not be able to approve a supplier invoice merely because they can invoke the projection action.</p>
+<div class="callout"><strong>Best practice:</strong> Never rely exclusively on client-side visibility or projection UI settings to enforce business security.</div>
+</section>
+
+<section id="workflow" class="section">
+<h2>17. How to Create a Projection in IFS Developer Studio</h2>
+<h3>Step 1: Open Developer Studio</h3><p>Open your IFS Developer Studio workspace and locate the required component, for example <code>CUTILITY</code>.</p>
+<h3>Step 2: Create the Projection Model</h3>
+<ol><li>Navigate to the component.</li><li>Locate the appropriate Client/model folder.</li><li>Right-click the folder.</li><li>Select New → Projection Model.</li><li>Enter the projection name.</li><li>Finish creation.</li></ol>
+<p>The exact wizard location may differ by Developer Studio version.</p>
+<h3>Step 3: Add the entityset</h3><pre><button class="copy">Copy</button><code>entityset CUtilityBillEntries
+   for CUtilityBillEntry;</code></pre>
+<h3>Step 4: Add or override the entity</h3><pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   crud = Read;
+}</code></pre>
+<h3>Step 5: Add required functionality</h3><ul><li>References and child arrays.</li><li>Enumerations.</li><li>Functions and Actions.</li><li>Structures.</li></ul><p>Only expose what the business requirement needs.</p>
+<h3>Step 6: Add implementation</h3><p>If a custom action or function needs PL/SQL, create the corresponding <code>.plsvc</code> implementation.</p>
+<h3>Step 7: Validate and generate</h3><p>Use Developer Studio model validation and code-generation capabilities available in your workspace. Check generated logs if the model fails.</p>
+<h3>Step 8: Deploy</h3><p>Deploy through the IFS-supported build and deployment process for your environment.</p>
+<h3>Step 9: Verify the service</h3><ul><li>IFS Cloud client.</li><li>Browser developer tools.</li><li>An authorized REST client.</li><li>OData requests.</li></ul>
+</section>
+
+<section id="example" class="section">
+<h2>18. Complete Practical Example: Utility Bill Entry Projection</h2>
+<p><strong>Requirement:</strong> Develop a projection for Utility Bill Entry with bill header information, multiple bill lines, company reference, bill status, Approve action, bill amount function and bill summary structure.</p>
+<h3>18.1 Expected business model</h3>
+<div class="grid">
+ <div class="card"><strong>CUtilityBillEntry · Parent</strong><span class="muted">BillNo, CompanyId, BillDate, BillMonth, Status</span></div>
+ <div class="card"><strong>CUtilityBillLine · Child</strong><span class="muted">LineNo, BillNo, UtilityType, Quantity, UnitPrice, Amount</span></div>
+</div>
+<h3>18.2 Projection source example</h3>
+<div class="callout warning">Combined teaching example showing intended model design. Some declarations are illustrative and must be adjusted to actual entity definitions and target-release grammar.</div>
+<pre><button class="copy">Copy</button><code>projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+
+description "Utility Bill Entry Projection";
+
+-- MAIN ENTRY POINTS
+entityset CUtilityBillEntries
+   for CUtilityBillEntry;
+
+entityset CUtilityBillLines
+   for CUtilityBillLine;
+
+-- ENTITY DETAILS
+@Override
+entity CUtilityBillEntry {
+   crud = Create, Read, Update, Delete;
+
+   reference Company(CompanyId)
+      to Company(CompanyId);
+
+   array Lines(BillNo)
+      to CUtilityBillLine(BillNo);
+}
+
+@Override
+entity CUtilityBillLine {
+   crud = Create, Read, Update, Delete;
+}
+
+-- ENUMERATION
+enumeration UtilityBillStatus {
+   value Preliminary;
+   value Approved;
+   value Cancelled;
+}
+
+-- STRUCTURE
+structure UtilityBillSummary {
+   attribute BillNo Text;
+   attribute TotalAmount Number;
+   attribute TotalLines Integer;
+}
+
+-- FUNCTION
+function GetBillAmount Number {
+   parameter BillNo Text;
+}
+
+-- ACTION
+action ApproveUtilityBill Text {
+   parameter BillNo Text;
+}</code></pre>
+<h3>18.3 Example .plsvc implementation</h3>
+<p>Conceptual PL/SQL for calculating the bill amount:</p>
+<pre><button class="copy">Copy</button><code>FUNCTION Get_Bill_Amount (
+   bill_no_ IN VARCHAR2
+) RETURN NUMBER
+IS
+   amount_ NUMBER;
+BEGIN
+   SELECT NVL(SUM(amount), 0)
+   INTO amount_
+   FROM c_utility_bill_line
+   WHERE bill_no = bill_no_;
+
+   RETURN amount_;
+END Get_Bill_Amount;</code></pre>
+<p>Approval operation:</p>
+<pre><button class="copy">Copy</button><code>PROCEDURE Approve_Utility_Bill (
+   bill_no_ IN VARCHAR2,
+   result_ OUT VARCHAR2
+)
+IS
+BEGIN
+   C_UTILITY_BILL_ENTRY_API.Approve(bill_no_);
+
+   result_ := 'Bill Approved Successfully';
+END Approve_Utility_Bill;</code></pre>
+<div class="callout warning">These procedures illustrate business logic only. Generated method signatures, parameter naming, return mapping and exception handling must match the actual .plsvc skeleton and backend API available in the component.</div>
+<h3>18.4 Understanding the example</h3>
+<table><thead><tr><th>Declaration</th><th>Functionality</th></tr></thead><tbody>
+<tr><td><code>entityset CUtilityBillEntries</code></td><td>Exposes bill header collection</td></tr><tr><td><code>entityset CUtilityBillLines</code></td><td>Exposes bill line collection</td></tr><tr><td><code>entity CUtilityBillEntry</code></td><td>Exposes header entity</td></tr><tr><td><code>reference Company</code></td><td>Connects bill to company</td></tr><tr><td><code>array Lines</code></td><td>Connects bill to its lines</td></tr><tr><td><code>enumeration UtilityBillStatus</code></td><td>Defines bill statuses</td></tr><tr><td><code>structure UtilityBillSummary</code></td><td>Defines summary response</td></tr><tr><td><code>function GetBillAmount</code></td><td>Retrieves calculated amount</td></tr><tr><td><code>action ApproveUtilityBill</code></td><td>Triggers bill approval</td></tr>
+</tbody></table>
+</section>
+
+<section id="customize" class="section">
+<h2>19. Customization of Existing Projections</h2>
+<p>Suppose the standard IFS application already has a projection called <code>SupplierInvoiceHandling</code>, and you need to expose an additional attribute or modify behavior.</p>
+<h3>19.1 Override an existing entity</h3>
+<pre><button class="copy">Copy</button><code>@Override
+entity SupplierInvoice {
+   exclude attributes = InternalReference;
+}</code></pre>
+<p>Use this when you need to modify an existing entity's exposed properties.</p>
+<h3>19.2 Add a new entityset</h3>
+<pre><button class="copy">Copy</button><code>entityset CUtilityBillEntries
+   for CUtilityBillEntry;</code></pre>
+<p>This adds another entry point to the service.</p>
+<h3>19.3 Add a custom function</h3>
+<pre><button class="copy">Copy</button><code>function GetSupplierInvoiceReference Text {
+   parameter InvoiceNo Text;
+}</code></pre>
+<p>Implement the logic in the appropriate source implementation.</p>
+<h3>19.4 Add a custom action</h3>
+<pre><button class="copy">Copy</button><code>action SendSupplierInvoiceNotification Text {
+   parameter InvoiceNo Text;
+}</code></pre>
+<p>This can trigger custom notification logic through a supported server implementation.</p>
+<h3>19.5 Add a new enumeration</h3>
+<pre><button class="copy">Copy</button><code>enumeration UtilityBillType {
+   value Electricity;
+   value Water;
+   value Gas;
+}</code></pre>
+<p>Use it for a custom business classification where database mapping and allowed values are consistent.</p>
+<h3>19.6 Extend an existing entity</h3>
+<p>Use the appropriate <code>using</code> or <code>extends</code> mechanism depending on whether you are deriving a regular projection entity or a virtual entity. <code>using</code> is used for projection entities based on other entity definitions; <code>extends</code> is used in supported inheritance scenarios, including virtual entities.</p>
+<h3>19.7 Modify the .plsvc implementation</h3>
+<p>When an existing function or action is present but backend behavior needs to change, modify the appropriate supported implementation source. Do not directly edit generated .svc files or generated database packages.</p>
+<h3>19.8 Safe customization approach</h3>
+<ol><li>Identify the standard projection and entity.</li><li>Understand the existing entity model and operations.</li><li>Determine whether an override is sufficient.</li><li>Create customer-specific functions or actions only when required.</li><li>Keep customization in the supported customer layer.</li><li>Validate dependencies and deployment compatibility.</li></ol>
+<div class="callout warning">An override is not automatically a safe extension. It can affect other consumers of the same entity definition. Check dependencies and regression-test affected pages and integrations.</div>
+</section>
+
+<section id="compare" class="section">
+<h2>20. Projection vs Entity Model vs Client Model</h2>
+<table><thead><tr><th>Feature</th><th>Entity Model</th><th>Projection Model</th><th>Client Model</th></tr></thead><tbody>
+<tr><td>File extension</td><td><code>.entity</code></td><td><code>.projection</code></td><td><code>.client</code></td></tr>
+<tr><td>Main purpose</td><td>Data/business entity</td><td>Service exposure</td><td>User interface</td></tr>
+<tr><td>Defines attributes</td><td>Yes</td><td>Exposes attributes</td><td>Displays attributes</td></tr>
+<tr><td>Defines keys</td><td>Yes</td><td>Exposes entity identity</td><td>Uses entity identity</td></tr>
+<tr><td>Defines database mapping</td><td>Yes</td><td>No direct table design</td><td>No</td></tr>
+<tr><td>Defines REST service</td><td>No</td><td>Yes</td><td>Consumes service</td></tr>
+<tr><td>Defines actions</td><td>Backend business operations</td><td>Exposes actions</td><td>Provides commands</td></tr>
+<tr><td>Defines page layout</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody></table>
+<h3>20.1 How the models work together</h3>
+<pre><button class="copy">Copy</button><code>CUtilityBillEntry.entity
+          |
+          | Defines entity
+          v
+CUtilityBillEntry.projection
+          |
+          | Exposes entity and operations
+          v
+CUtilityBillEntry.client
+          |
+          | Uses projection data
+          v
+IFS Cloud Web Page</code></pre>
+<p>The projection is the connection between the backend model and the client model.</p>
+</section>
+
+<section id="troubleshoot" class="section">
+<h2>21. Troubleshooting Projection Development</h2>
+<table><thead><tr><th>Problem</th><th>Possible cause</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Entity not found</td><td>Missing entity model dependency</td><td>Entity file and component dependencies</td></tr>
+<tr><td>Invalid entityset</td><td>Incorrect entityset declaration</td><td>Entity name and declaration syntax</td></tr>
+<tr><td>Attribute not found</td><td>Incorrect attribute mapping</td><td>Entity model attribute name</td></tr>
+<tr><td>Duplicate declaration</td><td>Same element defined more than once</td><td>Projection definitions and overrides</td></tr>
+<tr><td>Invalid relationship</td><td>Incorrect reference or array keys</td><td>Parent/child key definitions</td></tr>
+<tr><td>Function implementation missing</td><td>Incorrect or absent implementation</td><td>.plsvc and generated method signature</td></tr>
+<tr><td>Action execution fails</td><td>Backend API error</td><td>PL/SQL implementation and business validation</td></tr>
+<tr><td>Projection generation fails</td><td>Syntax or dependency error</td><td>Developer Studio validation and build log</td></tr>
+<tr><td>Projection deploy fails</td><td>Generated artifact or database error</td><td>_ant_generate_db.log and deployment log</td></tr>
+<tr><td>OData returns 403</td><td>Access restriction</td><td>Authentication and permission sets</td></tr>
+<tr><td>OData returns 404</td><td>Incorrect URL or endpoint</td><td>Projection deployment and entityset</td></tr>
+<tr><td>OData returns 500</td><td>Server-side failure</td><td>Application and database logs</td></tr>
+<tr><td>OData returns 504</td><td>Timeout</td><td>Query execution, server load and request size</td></tr>
+</tbody></table>
+<h3>21.1 Common development mistakes</h3>
+<div class="card"><strong>1. Confusing Entity with Entityset</strong><p>An entity declaration does not automatically create a collection entry point. Expose it through the appropriate entityset declaration.</p></div>
+<div class="card"><strong>2. Using an Action for a read-only calculation</strong><p>If you are only retrieving a total amount, a Function is normally appropriate.</p></div>
+<div class="card"><strong>3. Exposing unnecessary CRUD operations</strong><p>A report-only entity should not unnecessarily expose Create, Update and Delete.</p></div>
+<div class="card"><strong>4. Incorrect relationship mapping</strong><p>Make sure the parent key and child foreign key are mapped correctly.</p></div>
+<div class="card"><strong>5. Directly modifying generated files</strong><p>Modify supported source files and regenerate artifacts.</p></div>
+<div class="card"><strong>6. Ignoring PL/SQL business validations</strong><p>Client and projection-level validation must not replace backend validation.</p></div>
+<div class="card"><strong>7. Assuming every function needs .plsvc</strong><p>Simple query-based functions can be generated without manually writing their PL/SQL implementation.</p></div>
+</section>
+
+<section id="best-practices" class="section">
+<h2>22. Projection Development Best Practices</h2>
+<ol>
+<li>Use meaningful projection names.</li><li>Use plural names for entitysets.</li><li>Avoid exposing unnecessary attributes.</li><li>Use <code>crud</code> to control available operations.</li><li>Prefer Functions for information retrieval and Actions for business operations.</li><li>Use Structures for grouped input/output data.</li><li>Use Virtual entities for temporary data-entry scenarios.</li><li>Use References and Arrays for entity relationships.</li><li>Avoid unnecessarily large OData responses.</li><li>Use <code>$select</code> and appropriate filtering to reduce data transfer.</li><li>Implement important business validations in backend APIs.</li><li>Avoid modifying generated files.</li><li>Check generated implementation signatures before writing .plsvc logic.</li><li>Test permissions using users with different permission sets.</li><li>Check projection dependencies before deployment.</li><li>Follow existing IFS naming conventions.</li><li>Keep customizations isolated in the appropriate customer layer.</li>
+</ol>
+</section>
+
+<section id="references" class="section">
+<h2>23. Official IFS Documentation – Further Study</h2>
+<p>Use the official IFS documentation portal and search for the following topics. Match the documentation version to your installed IFS release.</p>
+<div class="grid">
+ <div class="card"><strong>Getting Started – IFS Cloud Web Development</strong><p class="muted">Projection, client, fragment models, code generation and generated files.</p></div>
+ <div class="card"><strong>Entity – IFS Projection Reference</strong><p class="muted">Entity overrides, attributes, CRUD, validation and relationships.</p></div>
+ <div class="card"><strong>Function – IFS Projection Reference</strong><p class="muted">Parameters, return types, dependencies, time zones and query-based functions.</p></div>
+ <div class="card"><strong>Virtual – IFS Projection Reference</strong><p class="muted">Temporary entities, inheritance, keys and relationships.</p></div>
+ <div class="card"><strong>Structure – IFS Projection Reference</strong><p class="muted">Structures for action and function input/output.</p></div>
+ <div class="card"><strong>Projection File Structure</strong><p class="muted">Recommended organization for projection elements.</p></div>
+ <div class="card"><strong>Naming and Syntax Guidelines</strong><p class="muted">Naming conventions for entities, entitysets and attributes.</p></div>
+ <div class="card"><strong>IFS OData Provider</strong><p class="muted">How projections are exposed as OData services.</p></div>
+</div>
+<div class="callout warning">Version note: IFS documentation and examples can differ across 24R1, 24R2, 25R2 and later releases. Your IFS Cloud 24R1 environment may not support every newer feature or syntax. Treat illustrative examples as conceptual patterns, not guaranteed copy-paste source code. Developer Studio model validation and the corresponding 24R1 documentation should be the final authority.</div>
+</section>
+
+<section id="checklist" class="section">
+<h2>24. Projection Learning Checklist</h2>
+<p>Track your progress as you study the guide. Your selections stay in this page while it remains open.</p>
+<div class="progress"><div id="progressbar"></div></div><p class="muted" id="progresslabel">0 of 22 completed</p>
+<div class="checklist" id="checklist-items">
+<label><input type="checkbox"> Understand projection architecture and OData services</label>
+<label><input type="checkbox"> Create a projection in Developer Studio</label>
+<label><input type="checkbox"> Understand entitysets and entities</label>
+<label><input type="checkbox"> Use @Override and entity inheritance</label>
+<label><input type="checkbox"> Configure CRUD operations</label>
+<label><input type="checkbox"> Work with attributes and data types</label>
+<label><input type="checkbox"> Use Enumerations</label>
+<label><input type="checkbox"> Create Queries and filters</label>
+<label><input type="checkbox"> Develop Actions</label>
+<label><input type="checkbox"> Develop Functions</label>
+<label><input type="checkbox"> Use Structures for input/output</label>
+<label><input type="checkbox"> Create Virtual entities</label>
+<label><input type="checkbox"> Work with References and Arrays</label>
+<label><input type="checkbox"> Understand Summaries and Singletons</label>
+<label><input type="checkbox"> Develop .plsvc implementations</label>
+<label><input type="checkbox"> Understand Java implementation files</label>
+<label><input type="checkbox"> Understand generated .svc and _SVC packages</label>
+<label><input type="checkbox"> Understand deployment and generated artifacts</label>
+<label><input type="checkbox"> Configure projection permissions</label>
+<label><input type="checkbox"> Test OData endpoints</label>
+<label><input type="checkbox"> Customize existing projections</label>
+<label><input type="checkbox"> Troubleshoot generation and deployment errors</label>
+</div>
+<p><strong>Recommended next stage:</strong> Study the <code>.projection</code> and <code>.plsvc</code> files together. Understanding how a projection declaration maps to its generated PL/SQL implementation is one of the most important practical skills for an IFS technical developer.</p>
+<p>The next useful practical exercise is to build a complete Utility Bill Entry example including the <code>.entity</code>, <code>.projection</code>, <code>.plsvc</code> and <code>.client</code> files, then follow the development-to-deployment process.</p>
+</section>
+
+<section id="expanded-coverage" class="section">
+<h2>25. Additional Projection Concepts You Should Know</h2>
+<p>The first 24 sections introduced the main projection controls. This section fills in practical concepts that are easy to miss when moving from basic examples to real IFS Cloud development.</p>
+
+<h3>25.1 Projection main entry points</h3>
+<p>The <strong>entityset</strong> is the addressable entry point in the projection URI. The projection body then defines or customizes the data source and operations behind that entry point. An entity can exist in the model without being a top-level entityset; a child entity may instead be reached through a parent array/navigation property.</p>
+<pre><button class="copy">Copy</button><code>projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+
+entityset CUtilityBillEntries for CUtilityBillEntry;</code></pre>
+
+<h3>25.2 Automatic entity generation</h3>
+<p>When an entity model is referenced by a projection, Developer Studio can generate the projection entity declaration automatically. Therefore, you usually add an explicit <code>@Override entity</code> block only when you need to change its exposed attributes, relationships, behavior or properties. Do not duplicate generated entity definitions without a reason.</p>
+
+<h3>25.3 Entity source versus query source</h3>
+<table><thead><tr><th>Entity</th><th>Query</th></tr></thead><tbody>
+<tr><td>Connects to a regular IFS entity model / LU-backed data source.</td><td>Uses a free-form SQL SELECT as a read-only data source.</td></tr>
+<tr><td>Can participate in standard entity CRUD and business logic.</td><td>Read-only; designed for calculated, joined or union-style results.</td></tr>
+<tr><td>Prefer this when an existing LU/entity and references can model the requirement.</td><td>Use when a query genuinely needs SQL composition, joins, UNION or complex selection.</td></tr>
+</tbody></table>
+<p>IFS recommends avoiding a Query merely because a database view exists or because it appears faster. Prefer an Entity plus references when that models the requirement correctly. See the official <a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/entity/" target="_blank" rel="noopener">Entity reference</a> and <a href="https://docs.ifs.com/techdocs/24r2/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/query/" target="_blank" rel="noopener">Query reference</a>.</p>
+
+<h3>25.4 Bound versus unbound operations</h3>
+<p>A bound Action or Function belongs to an entity instance. The entity key is supplied by the OData resource path and is implicitly the first input to the implementation; do not declare it again as an ordinary parameter. An unbound operation is declared at projection level and is called independently of a particular entity row.</p>
+<pre><button class="copy">Copy</button><code>-- Projection-level (unbound) action
+action RebuildUtilityBillTotals {
+   parameter CompanyId Text;
+   parameter BillMonth Text;
+}
+
+-- Entity-level (bound) action: declared inside the entity.
+@Override
+entity CUtilityBillEntry {
+   action Approve {
+      parameter Remarks Text {
+         required = [false];
+      }
+   }
+}</code></pre>
+<p>Use the exact entity-level action syntax supported by the target release. A bound operation naturally works with an entity key; an unbound operation must explicitly define its own security checks when it acts on protected records.</p>
+
+<h3>25.5 Query keys are mandatory identity information</h3>
+<p>A Query needs a stable key definition. If the SQL result can contain multiple rows with the same declared key, the service cannot reliably identify each row. Use all columns needed to make the result unique, including composite key columns.</p>
+<pre><button class="copy">Copy</button><code>query UtilityBillLineAnalysis {
+   from = "c_utility_bill_line";
+   keys = BillNo, LineNo;
+   attribute BillNo Text;
+   attribute LineNo Number;
+   attribute Amount Number;
+}</code></pre>
+
+<h3>25.6 Fetch expressions and SQL expressions</h3>
+<p>An attribute's <code>fetch</code> property specifies the SQL expression used to retrieve that attribute. It can be a column name or a valid expression in the SELECT list. Use qualified column names when joining sources and verify the expression in the generated query context.</p>
+<pre><button class="copy">Copy</button><code>query UtilityBillLineAnalysis {
+   from = "c_utility_bill_line";
+   keys = BillNo, LineNo;
+   attribute BillNo Text;
+   attribute LineNo Number;
+   attribute Quantity Number;
+   attribute UnitPrice Number;
+   attribute LineAmount Number {
+      fetch = "quantity * unit_price";
+   }
+}</code></pre>
+
+<h3>25.7 Reference prefetch versus navigation</h3>
+<p>A <code>reference</code> creates a relationship to another data source. A <code>prefetch</code> inside the reference can copy selected referenced values into the main entity as additional exposed attributes. Alternatively, the client can navigate through the reference (for example <code>CompanyRef.Name</code>) without creating duplicate main-entity attributes. Choose based on the client binding and response-size requirements.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   reference CompanyRef(CompanyId) to Company(CompanyId) {
+      prefetch Name as CompanyName;
+   }
+}</code></pre>
+
+<h3>25.8 Computed attributes</h3>
+<p>Some projection data sources support computed values. A computed value is calculated from other data sources or attributes rather than fetched directly from a stored column. Computed declarations have their own syntax and dependency behavior; do not confuse a computed attribute with a regular attribute whose <code>fetch</code> contains a SQL expression. Confirm support and exact grammar in the installed release before using it.</p>
+
+<h3>25.9 Enumeration subset</h3>
+<p>An enumeration subset is useful when a client should see only a permitted subset of values from a broader enumeration. The exact subset declaration is release-specific; check the target-version projection syntax reference rather than assuming a database enum or hard-coded text list is equivalent.</p>
+
+<h3>25.10 Custom attributes and dynamic attributes</h3>
+<p>IFS supports framework-specific mechanisms for custom fields and, in some versions, dynamic projection attributes. These are not the same as simply adding a new physical database column. A custom field must be connected to the relevant LU/entity and exposed through the supported framework metadata. Dynamic-attribute syntax is version-dependent and should be used only when the application requirement calls for runtime-defined fields.</p>
+
+<h3>25.11 File and stream attributes</h3>
+<p>Projection entity attributes can expose file/stream information through the framework's file handling mechanisms. File metadata and file content are not ordinary text attributes. Follow the IFS file-handling examples for the relevant entity and projection; do not model a large document as a normal <code>Text</code> field.</p>
+
+<h3>25.12 Time-zone-aware attributes</h3>
+<p>Timestamp attributes may use a display time zone or additional time zones so users can interpret an event in the relevant location. The referenced time-zone attributes must contain valid time-zone codes (or null where the framework uses the working time zone). This is distinct from converting a date-only value.</p>
+
+<h3>25.13 Entity default filtering</h3>
+<p>Filtering can be applied at the data-source level using supported <code>where</code> or default-filter properties. This affects which rows are exposed, not merely what the client initially displays. Be careful: a filter that hides records must not be treated as a substitute for authorization.</p>
+
+<h3>25.14 Client refresh dependencies</h3>
+<p><code>ludependencies</code> declares logical units/entities that may be changed by an operation or that a function depends on. This allows the client to refresh affected components when the framework receives relevant change notifications. It does not itself perform a database update or grant permission.</p>
+
+<h3>25.15 Projection and client are separate models</h3>
+<p>The projection describes service data and operations. The client model describes pages, lists, selectors, commands, dialogs and layout. The client can invoke only what is exposed and authorized through its projection dependencies. A fragment can reuse projection and client model pieces, but a fragment is not itself a deployable projection.</p>
+</section>
+
+<section id="keyword-reference" class="section">
+<h2>26. Projection Keyword and Property Reference – Detailed Explanation</h2>
+<p>This is a practical keyword-by-keyword reference. Some entries are top-level declarations, some are entity relationships, and some are properties that appear inside a declaration block. A property is not necessarily a standalone projection control. The examples below use representative syntax; verify each optional property against IFS Cloud 24R1 and the actual model context.</p>
+
+<h3>26.1 Projection header keywords</h3>
+<table><thead><tr><th>Keyword</th><th>Meaning and use</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>projection</code></td><td>Declares the projection model name. The name is used in generated service naming and the OData service URL.</td><td><code>projection CUtilityBillEntry;</code></td></tr>
+<tr><td><code>component</code></td><td>Identifies the IFS component that owns the model and its dependencies.</td><td><code>component CUTILITY;</code></td></tr>
+<tr><td><code>layer</code></td><td>Identifies the development layer. Customer customizations normally use the customer layer supported by the workspace.</td><td><code>layer Cust;</code></td></tr>
+<tr><td><code>description</code></td><td>Human-readable purpose of the projection; helps developers understand its role.</td><td><code>description "Utility Bill Entry API";</code></td></tr>
+<tr><td><code>category</code></td><td>Classifies the projection in metadata. Use a valid category supported by the installed release and project conventions.</td><td><code>category Configuration;</code></td></tr>
+<tr><td><code>include fragment</code></td><td>Includes reusable projection/client model declarations from a fragment file. A fragment must be available in the workspace/build dependencies.</td><td><code>include fragment CUtilityCommon;</code></td></tr>
+</tbody></table>
+<pre><button class="copy">Copy</button><code>projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+description "Utility Bill Entry API";
+-- category value must be valid for the target release
+include fragment CUtilityCommon;</code></pre>
+
+<h3>26.2 Entry-point and data-source keywords</h3>
+<table><thead><tr><th>Keyword</th><th>Meaning and when to use it</th></tr></thead><tbody>
+<tr><td><code>entityset</code></td><td>Declares an addressable collection endpoint based on an entity or supported data source. Use a plural, meaningful name.</td></tr>
+<tr><td><code>entity</code></td><td>Declares or customizes a projection entity backed by a regular entity model. It exposes attributes, relationships and operations.</td></tr>
+<tr><td><code>query</code></td><td>Declares a read-only SQL-backed data source. Use for joined, calculated or UNION-style results when an Entity plus references is not suitable.</td></tr>
+<tr><td><code>summary</code></td><td>Declares an aggregated data source. It groups by declared keys and is suitable for totals and analysis.</td></tr>
+<tr><td><code>singleton</code></td><td>Declares a single logical resource rather than a collection. Use for a genuine single configuration/resource.</td></tr>
+<tr><td><code>virtual</code></td><td>Declares a temporary entity without a regular LU. Useful for assistant workflows and staged input.</td></tr>
+</tbody></table>
+<h4>Entityset example</h4>
+<pre><button class="copy">Copy</button><code>entityset CUtilityBillEntries for CUtilityBillEntry;</code></pre>
+<h4>Entity example</h4>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   crud = Read;
+   exclude attributes = InternalNote;
+}</code></pre>
+<h4>Query example</h4>
+<pre><button class="copy">Copy</button><code>query UtilityBillMonthlyQuery {
+   from = "c_utility_bill_entry";
+   where = "status = 'APPROVED'";
+   keys = CompanyId, BillNo;
+   attribute CompanyId Text;
+   attribute BillNo Text;
+   attribute BillDate Date;
+   attribute TotalAmount Number;
+}</code></pre>
+<h4>Summary example</h4>
+<pre><button class="copy">Copy</button><code>summary UtilityBillCompanySummary {
+   from = "c_utility_bill_entry";
+   keys = CompanyId;
+   attribute CompanyId Text;
+   attribute BillCount Number {
+      fetch = "count(*)";
+   }
+   attribute TotalAmount Number {
+      fetch = "sum(total_amount)";
+   }
+}</code></pre>
+<p>Summary example is illustrative; check aggregate expression and generated SQL rules for the target release.</p>
+
+<h3>26.3 Entity identity and inheritance keywords</h3>
+<table><thead><tr><th>Keyword</th><th>Detailed meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>Marks an entity attribute as part of its identity. Composite entities may have multiple key attributes.</td><td><code>key BillNo Text;</code></td></tr>
+<tr><td><code>keys</code></td><td>Lists key attributes in controls such as Query, Summary or Virtual declarations, depending on the control grammar.</td><td><code>keys = CompanyId, BillNo;</code></td></tr>
+<tr><td><code>@Override</code></td><td>Marks a projection definition as an override of an existing generated or inherited definition. Use only when overriding a known element.</td><td><code>@Override entity CustomerOrder { ... }</code></td></tr>
+<tr><td><code>using</code></td><td>Derives a projection entity from another projection entity/model definition.</td><td><code>entity ActiveUnit using IsoUnit { ... }</code></td></tr>
+<tr><td><code>base</code></td><td>Explicitly uses the base entity-model definition, excluding projection overrides where applicable.</td><td><code>virtual DraftOrder using base CustomerOrder { ... }</code></td></tr>
+<tr><td><code>extended</code></td><td>Uses the extended entity definition so applicable overrides are included.</td><td><code>virtual DraftOrder using extended CustomerOrder { ... }</code></td></tr>
+<tr><td><code>extends</code></td><td>Inheritance syntax used for virtual entity extension in applicable grammar. Do not confuse with <code>using</code> on regular projection entities.</td><td><code>virtual DraftOrder extends CustomerOrder { ... }</code></td></tr>
+<tr><td><code>crud</code></td><td>Controls the available Create, Read, Update and Delete operations for an entity/virtual as supported.</td><td><code>crud = Read, Update;</code></td></tr>
+<tr><td><code>exclude attributes</code></td><td>Removes selected attributes from the projection entity exposure; does not remove database columns.</td><td><code>exclude attributes = InternalNote;</code></td></tr>
+</tbody></table>
+<pre><button class="copy">Copy</button><code>@Override
+entity ActiveUtilityBill using CUtilityBillEntry {
+   where = "status_db != 'CANCELLED'";
+   crud = Read;
+}</code></pre>
+
+<h3>26.4 Attribute declaration and attribute properties</h3>
+<p><code>attribute</code> declares a data item. Properties inside its braces configure how the field is fetched, labelled, validated, displayed or edited.</p>
+<table><thead><tr><th>Keyword/property</th><th>Meaning and use</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>attribute</code></td><td>Declares a property exposed by the data source.</td><td><code>attribute BillDate Date;</code></td></tr>
+<tr><td><code>type</code></td><td>Overrides or specifies the logical type where the framework permits it; use carefully because it changes metadata typing.</td><td><code>type = Number;</code></td></tr>
+<tr><td><code>fetch</code></td><td>SQL SELECT expression or source column used to fetch the attribute.</td><td><code>fetch = "quantity * unit_price";</code></td></tr>
+<tr><td><code>label</code></td><td>Display label shown to the client; omit trailing colon.</td><td><code>label = "Bill Number";</code></td></tr>
+<tr><td><code>default</code></td><td>Default value expression evaluated by the server, such as a constant, PL/SQL enum constant or API function call.</td><td><code>default = "trunc(sysdate)";</code></td></tr>
+<tr><td><code>editable</code></td><td>Boolean expression determining whether a field can be edited. Defaults and behavior depend on the attribute/framework.</td><td><code>editable = [ETag = null];</code></td></tr>
+<tr><td><code>required</code></td><td>Boolean expression determining whether input is mandatory. In the documented entity attribute reference, the default is true.</td><td><code>required = [BillNo != null];</code></td></tr>
+<tr><td><code>validate</code></td><td>Boolean validation expression checked for the attribute value.</td><td><code>validate [Amount >= 0] message "Amount cannot be negative";</code></td></tr>
+<tr><td><code>message</code></td><td>Human-readable validation error message attached to a validate expression.</td><td><code>message "Enter a valid bill amount";</code></td></tr>
+<tr><td><code>maxlength</code></td><td>Maximum allowed text length.</td><td><code>maxlength = 30;</code></td></tr>
+<tr><td><code>regexp</code></td><td>Regular expression pattern the field value must match.</td><td><code>regexp = "[A-Z]{2}[0-9]+";</code></td></tr>
+<tr><td><code>format</code></td><td>Formatting hint. Documented values include decimal, ifscurrency, lowercase, percentage and uppercase.</td><td><code>format = uppercase;</code></td></tr>
+<tr><td><code>implementationtype</code></td><td>Specifies the OData implementation type for the column when a custom mapping is required.</td><td><code>implementationtype = "VARCHAR2(30)";</code></td></tr>
+<tr><td><code>exec</code></td><td>Names the PL/SQL package that serves database actions for the entity.</td><td><code>exec = "Flight_Registry_API";</code></td></tr>
+<tr><td><code>implementation</code></td><td>Changes implementation handling (for example to Java) when the default PL/SQL implementation is insufficient.</td><td><code>implementation = "Java";</code></td></tr>
+<tr><td><code>displaytimezone</code></td><td>Sets the primary time-zone attribute used to display a Timestamp field.</td><td><code>displaytimezone = DestinationTimeZone;</code></td></tr>
+<tr><td><code>additionaltimezones</code></td><td>Lists additional time-zone attributes that can be shown for a Timestamp field.</td><td><code>additionaltimezones = ArrivalTimeZone;</code></td></tr>
+<tr><td><code>fileinfo</code></td><td>File/stream metadata handling; use the IFS file model pattern rather than treating file content as an ordinary text field.</td><td><code>-- use file/stream definition supported by your LU</code></td></tr>
+</tbody></table>
+<h4>Full attribute example</h4>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   attribute BillReference Text {
+      label = "Bill Reference";
+      maxlength = 30;
+      regexp = "[A-Z0-9-]+";
+      required = [true];
+      editable = [ETag = null];
+   }
+
+   attribute BillDate Date {
+      label = "Bill Date";
+      default = "trunc(sysdate)";
+   }
+
+   attribute TotalAmount Number {
+      label = "Total Amount";
+      fetch = "total_amount";
+      format = decimal;
+      validate [TotalAmount >= 0]
+         message "Total amount cannot be negative";
+   }
+}</code></pre>
+<div class="callout warning">Do not copy every property into every attribute. Some properties are only valid for specific data types or contexts. For example, time-zone properties apply to Timestamp fields, while maxlength is for text-like fields.</div>
+
+<h3>26.5 Relationship keywords</h3>
+<table><thead><tr><th>Keyword</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>reference</code></td><td>Defines navigation from this data source to one related data source using matching key attributes.</td><td><code>reference CompanyRef(CompanyId) to Company(CompanyId);</code></td></tr>
+<tr><td><code>array</code></td><td>Defines a collection of related child records.</td><td><code>array Lines(BillNo) to CUtilityBillLine(BillNo);</code></td></tr>
+<tr><td><code>to</code></td><td>Separates the local key mapping from the target data source/key mapping in a reference or array declaration.</td><td><code>reference SupplierRef(SupplierId) to Supplier(SupplierId);</code></td></tr>
+<tr><td><code>prefetch</code></td><td>Copies selected values from a referenced source into the main entity as additional attributes.</td><td><code>prefetch Name as CompanyName;</code></td></tr>
+<tr><td><code>where</code></td><td>Applies a source filter; inside a relationship it can express how related rows are matched beyond key mapping.</td><td><code>where = "status_db = 'ACTIVE'";</code></td></tr>
+</tbody></table>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityBillEntry {
+   reference CompanyRef(CompanyId) to Company(CompanyId) {
+      prefetch Name as CompanyName;
+   }
+
+   array Lines(BillNo) to CUtilityBillLine(BillNo);
+}</code></pre>
+
+<h3>26.6 Action and Function keywords</h3>
+<table><thead><tr><th>Keyword/property</th><th>Meaning and use</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>action</code></td><td>Executes a database operation/business process. Framework commits or rolls back the action transaction automatically according to execution outcome.</td><td><code>action RecalculateTotals { ... }</code></td></tr>
+<tr><td><code>function</code></td><td>Executes server logic and returns output; designed for retrieval/calculation and does not change database content.</td><td><code>function GetBillTotal Number { ... }</code></td></tr>
+<tr><td><code>parameter</code></td><td>Declares an input parameter for an Action or Function. Bound operations receive entity keys implicitly.</td><td><code>parameter CompanyId Text;</code></td></tr>
+<tr><td><code>ludependencies</code></td><td>Lists logical units/entities that the operation can modify or that a function depends on, allowing client refresh behavior.</td><td><code>ludependencies = CUtilityBillEntry;</code></td></tr>
+<tr><td><code>initialcheck</code></td><td>Defines a security/authorization check executed before an unbound action. It is especially important for unbound actions operating on protected data.</td><td><code>initialcheck UserAllowedSite(Contract);</code></td></tr>
+<tr><td><code>implementation</code></td><td>Chooses a non-default implementation technology such as Java when supported and necessary.</td><td><code>implementation = "Java";</code></td></tr>
+<tr><td><code>timestamptzref</code></td><td>Makes applicable unbound Action/Function timestamp values time-zone aware; bound operations inherit entity time-zone behavior.</td><td><code>timestamptzref = "server";</code></td></tr>
+<tr><td><code>basedon</code></td><td>Associates a function returning an entity collection with an entityset, where supported.</td><td><code>basedon CUtilityBillEntries;</code></td></tr>
+</tbody></table>
+<h4>Action example with optional parameter and dependency</h4>
+<pre><button class="copy">Copy</button><code>action RecalculateUtilityBill {
+   ludependencies = CUtilityBillEntry, CUtilityBillLine;
+   parameter CompanyId Text;
+   parameter BillNo Text;
+   parameter RecalculateTax Boolean {
+      required = [false];
+   }
+}</code></pre>
+<h4>Function example with parameter and time zone</h4>
+<pre><button class="copy">Copy</button><code>function GetBillProcessingTimestamp Timestamp {
+   parameter BillNo Text;
+   timestamptzref = "server";
+}</code></pre>
+
+<h3>26.7 Structure, enumeration and virtual keywords</h3>
+<table><thead><tr><th>Keyword</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>structure</code></td><td>Defines a structured input/output record that is not itself a regular LU-backed entity.</td><td><code>structure UtilityBillSummaryStructure { ... }</code></td></tr>
+<tr><td><code>enumeration</code></td><td>Declares a finite list of allowed values exposed as a projection enumeration.</td><td><code>enumeration UtilityBillStatusEnum { ... }</code></td></tr>
+<tr><td><code>value</code></td><td>Declares one member of an enumeration.</td><td><code>value Approved;</code></td></tr>
+<tr><td><code>virtual</code></td><td>Declares a temporary entity data source without a regular LU.</td><td><code>virtual UtilityBillDraftVirtual { ... }</code></td></tr>
+<tr><td><code>extends</code></td><td>Inherits/extends another virtual or supported entity definition according to virtual syntax.</td><td><code>virtual Draft extends CustomerOrder { ... }</code></td></tr>
+<tr><td><code>Objkey</code></td><td>Framework-managed virtual identity property.</td><td>Generated/managed; do not invent a physical column for it.</td></tr>
+<tr><td><code>ParentObjkey</code></td><td>Framework-managed parent identity used for virtual relationships.</td><td>Generated/managed for parent-child virtual data.</td></tr>
+</tbody></table>
+<pre><button class="copy">Copy</button><code>enumeration UtilityBillStatusEnum {
+   value Preliminary;
+   value Approved;
+   value Cancelled;
+}
+
+structure UtilityBillSummaryStructure {
+   attribute BillNo Text;
+   attribute TotalAmount Number;
+}
+
+virtual UtilityBillDraftVirtual {
+   keys = DraftId;
+   attribute DraftId Text;
+   attribute BillNo Text;
+   attribute Remarks Text;
+}</code></pre>
+
+<h3>26.8 Query and Summary keywords</h3>
+<table><thead><tr><th>Keyword</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td>SQL FROM source expression for a Query or Summary.</td><td><code>from = "c_utility_bill_entry";</code></td></tr>
+<tr><td><code>where</code></td><td>SQL filter expression for the source.</td><td><code>where = "status_db = 'APPROVED'";</code></td></tr>
+<tr><td><code>keys</code></td><td>Declares unique row identity columns.</td><td><code>keys = CompanyId, BillNo;</code></td></tr>
+<tr><td><code>fetch</code></td><td>Defines how a query attribute is selected/calculated.</td><td><code>fetch = "sum(total_amount)";</code></td></tr>
+<tr><td><code>attribute</code></td><td>Declares each returned data column and its type.</td><td><code>attribute TotalAmount Number;</code></td></tr>
+</tbody></table>
+<pre><button class="copy">Copy</button><code>query ApprovedUtilityBillQuery {
+   from = "c_utility_bill_entry";
+   where = "status_db = 'APPROVED'";
+   keys = CompanyId, BillNo;
+   attribute CompanyId Text;
+   attribute BillNo Text;
+   attribute TotalAmount Number;
+}</code></pre>
+
+<h3>26.9 Syntax tokens versus model keywords</h3>
+<p>Not every word in a projection file is a special keyword. For example, <code>BillNo</code>, <code>CompanyId</code>, <code>Approved</code>, <code>CUtilityBillEntry</code> and <code>UtilityBillSummaryStructure</code> are developer-defined identifiers. Words such as <code>entity</code>, <code>attribute</code>, <code>parameter</code> and <code>reference</code> are grammar keywords. Strings such as <code>"trunc(sysdate)"</code> are values passed to a property; they are not projection keywords.</p>
+</section>
+
+<section id="custom-files" class="section">
+<h2>27. Custom Files That Can Be Created for a Projection</h2>
+<p>There are multiple source files and extension points around a projection. Some are projection inputs, some are neighboring entity/client models, and some are generated outputs. Keep these categories separate.</p>
+<table><thead><tr><th>File</th><th>Role</th><th>When you create/change it</th></tr></thead><tbody>
+<tr><td><code>&lt;ProjectionName&gt;.projection</code></td><td>Main service contract: entry points, entities, queries, functions, actions, structures and relationships.</td><td>Whenever exposed data or service behavior changes.</td></tr>
+<tr><td><code>&lt;ProjectionName&gt;.plsvc</code></td><td>PL/SQL implementation source for custom functions, actions and overridable methods.</td><td>When generated/default PL/SQL behavior is insufficient or custom server logic is required.</td></tr>
+<tr><td><code>&lt;ProjectionName&gt;FunctionsImpl.java</code></td><td>Java implementation source for projection functions.</td><td>When a function must be implemented in Java and the projection declares Java implementation.</td></tr>
+<tr><td><code>&lt;ProjectionName&gt;ActionsImpl.java</code></td><td>Java implementation source for projection actions.</td><td>When an action must be implemented in Java and the projection declares Java implementation.</td></tr>
+<tr><td><code>&lt;FragmentName&gt;.fragment</code></td><td>Reusable model pieces that can include projection declarations and client declarations.</td><td>When common projection/client definitions should be shared across models.</td></tr>
+<tr><td><code>&lt;EntityName&gt;.entity</code></td><td>Entity model defining the LU-backed entity and its attributes/keys/relations.</td><td>When creating/changing the underlying entity model; this is not generated by the projection.</td></tr>
+<tr><td><code>&lt;EntityName&gt;.plsql</code></td><td>Entity/LU business logic and overridable LU methods.</td><td>When changing core business rules, validations or LU behavior. This is not a projection implementation file.</td></tr>
+<tr><td><code>&lt;ClientName&gt;.client</code></td><td>Web client UI: pages, lists, groups, commands, dialogs and bindings.</td><td>When creating/changing the UI that consumes the projection.</td></tr>
+</tbody></table>
+
+<h3>27.1 What should go into the .projection file?</h3>
+<ul><li>Projection header metadata and model dependencies.</li><li>Entitysets (service entry points).</li><li>Entity exposure and overrides.</li><li>Attributes and attribute properties.</li><li>References, arrays and prefetch declarations.</li><li>Queries and summaries.</li><li>Enumerations and structures.</li><li>Virtual entities and singletons.</li><li>Actions and functions, including their parameters and metadata.</li><li>Fragment includes and supported exposure/security metadata.</li></ul>
+
+<h3>27.2 What should go into the .plsvc file?</h3>
+<ul><li>PL/SQL body for custom projection Actions.</li><li>PL/SQL body for custom projection Functions.</li><li>Projection-specific overridable method implementations.</li><li>Custom initial-check/security helper methods where applicable.</li></ul>
+<p>Generate the projection first and inspect the actual method signatures. Do not guess argument order, datatype, return convention or suffixes. The generated service package is the contract to follow.</p>
+
+<h3>27.3 What should go into Java implementation files?</h3>
+<p>Java implementation files are optional. Use them only when the projection needs Java-side logic that is not appropriately implemented in PL/SQL. The projection control must select Java implementation where the grammar requires it. The Java class/method naming and method signatures must match the generated implementation scaffold for the target release.</p>
+<pre><button class="copy">Copy</button><code>-- Conceptual projection declaration
+action DeleteExternalDocument {
+   implementation = "Java";
+}</code></pre>
+<p>Do not invent Java class names or method signatures. Create the implementation file through the supported Developer Studio workflow and implement the generated contract.</p>
+
+<h3>27.4 What should go into a .fragment file?</h3>
+<p>A fragment is a reusable model file, not a standalone deployable projection. It can contain designated projection fragments and client fragments. Add an <code>include fragment</code> statement in the projection/client model that consumes it. Fragments reduce duplication for shared attributes, references, groups, lists, selectors and other reusable model declarations.</p>
+<pre><button class="copy">Copy</button><code>-- In a projection model
+projection CUtilityBillEntry;
+component CUTILITY;
+layer Cust;
+include fragment CUtilityCommonFragment;</code></pre>
+<p>Fragment files have required designated regions/comment markers. Preserve the generated section markers when editing them.</p>
+
+<h3>27.5 Adjacent files that are not projection-generated</h3>
+<p>For a complete custom feature, you may also need an Entity Model (<code>.entity</code>), its business logic source (<code>.plsql</code>), a Client Model (<code>.client</code>) and reusable Fragment (<code>.fragment</code>). These are part of the wider IFS Cloud Web development solution, but they are not all generated by the projection model.</p>
+</section>
+
+<section id="generated-lifecycle" class="section">
+<h2>28. Projection Code Generation and Deployment Lifecycle</h2>
+<p>Understanding which source produces which artifact prevents accidental edits to generated files.</p>
+<table><thead><tr><th>Model/source input</th><th>Generated/deployed output</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>&lt;ProjectionName&gt;.projection</code> plus optional FunctionsImpl.java / ActionsImpl.java</td><td><code>&lt;ProjectionName&gt;.svc</code> and database package <code>&lt;PROJECTION_NAME&gt;_SVC</code></td><td>Projection service generation.</td></tr>
+<tr><td><code>&lt;ClientName&gt;.client</code></td><td><code>&lt;ClientName&gt;.cpi</code> and database package <code>&lt;CLIENT_NAME&gt;_CPI</code></td><td>Client model generation, not projection generation.</td></tr>
+<tr><td>Java implementation sources</td><td>Compiled and packaged into IFS OData Provider WAR artifacts</td><td>WAR is deployed to middleware; not a source file.</td></tr>
+<tr><td>Projection/client build process</td><td><code>_ant_generate_db.log</code></td><td>Build log contains projection/client code-generation entries.</td></tr>
+</tbody></table>
+<h3>28.1 Simplified lifecycle</h3>
+<pre><button class="copy">Copy</button><code>1. Edit source model
+   .projection
+   .plsvc (if PL/SQL implementation is needed)
+   *FunctionsImpl.java / *ActionsImpl.java (if Java is needed)
+             |
+             v
+2. Validate model and dependencies in Developer Studio
+             |
+             v
+3. Build / code generation
+             |
+             +--> ProjectionName.svc
+             +--> ProjectionName_SVC database package
+             +--> Java classes packaged in OData Provider WAR (if applicable)
+             +--> _ant_generate_db.log
+             |
+             v
+4. Deploy database and middleware artifacts
+             |
+             v
+5. Configure exposure / permissions
+             |
+             v
+6. Test OData endpoint and client page</code></pre>
+
+<h3>28.2 .svc file</h3>
+<p>The <code>.svc</code> file is a generated projection service artifact. It is not the place to maintain custom business logic. Modify the source model and implementation files, then regenerate.</p>
+
+<h3>28.3 _SVC database package</h3>
+<p>The projection service package is generated from the projection model and is named using the projection name plus <code>_SVC</code> (converted according to IFS naming rules). It is not the same as the LU business API package such as <code>C_UTILITY_BILL_ENTRY_API</code>.</p>
+
+<h3>28.4 .cpi and _CPI clarification</h3>
+<p><code>.cpi</code> and <code>_CPI</code> belong to the Client model generation path. They should not be listed as generated projection artifacts. The projection generates .svc / _SVC.</p>
+
+<h3>28.5 WAR package clarification</h3>
+<p>The <code>ifs-odata-provider-*.war</code> package contains the OData provider framework and compiled Java implementations from the application build. It is deployed to the IFS middleware server. It is not a projection source file and should not be edited manually.</p>
+
+<h3>28.6 Generated files – editing rules</h3>
+<ul><li>Do not hand-edit .svc or generated _SVC package source.</li><li>Do not hand-edit the OData Provider WAR.</li><li>Do not manually create generated deployment artifacts to bypass model generation.</li><li>Change the authoritative source file, validate, regenerate and deploy.</li><li>Use generated logs and scaffolds to determine the exact implementation contract.</li></ul>
+<p>Official reference: <a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/100_how_to_develop_aurena_pages/010_getting_started/" target="_blank" rel="noopener">IFS Cloud 24R1 – Getting Started / Code Generation</a>.</p>
+</section>
+
+<section id="overrides" class="section">
+<h2>29. Overridable Methods and .plsvc Implementation Patterns</h2>
+<p>IFS projection development uses overridable methods to move many validations and server-side behaviors away from the client. The exact signatures differ between regular entities and virtual entities, and between CRUD methods and custom operations.</p>
+
+<h3>29.1 Generated CRUD methods</h3>
+<p>When CRUD operations are enabled for an entity or virtual, the framework can generate overridable CRUD methods. Typical method families include Create, Read, Update and Delete handling. The generated signature may contain ETag, key, attribute and information parameters; do not copy a signature from another entity type without checking your generated scaffold.</p>
+<h3>29.2 When should you override a CRUD method?</h3>
+<ul><li>To add server-side validation before creating or updating.</li><li>To set or transform values before save.</li><li>To add business checks that must run for every client/integration call.</li><li>To change supported entity-specific behavior while still invoking the correct base behavior.</li></ul>
+<h3>29.3 Conceptual method pattern</h3>
+<pre><button class="copy">Copy</button><code>-- Illustrative only: use the exact generated signature.
+@Override
+PROCEDURE CRUD_Create(
+   etag_ IN OUT VARCHAR2,
+   key_  IN OUT <generated_key_type>,
+   attr_ IN OUT VARCHAR2
+)
+IS
+BEGIN
+   -- 1. Validate incoming data
+   -- 2. Apply server-side defaults / rules
+   -- 3. Invoke or preserve the generated/base CRUD behavior
+   NULL;
+END CRUD_Create;</code></pre>
+<div class="callout warning">The above is a teaching outline, not compilable code. The generated signature, key type, attribute representation and base-call pattern must come from the exact .plsvc scaffold for your entity and IFS release.</div>
+
+<h3>29.4 Custom Action implementation</h3>
+<p>The Action declaration in the projection defines the public contract. The .plsvc file implements the server behavior. A bound action receives the entity key implicitly; extra parameters are declared in the projection.</p>
+<pre><button class="copy">Copy</button><code>-- Projection
+action ReopenUtilityBill {
+   parameter Reason Text {
+      required = [true];
+   }
+   ludependencies = CUtilityBillEntry;
+}</code></pre>
+<pre><button class="copy">Copy</button><code>-- .plsvc concept: generated method name/signature must be inspected
+PROCEDURE Reopen_Utility_Bill (
+   bill_no_ IN VARCHAR2,
+   reason_  IN VARCHAR2
+)
+IS
+BEGIN
+   -- Validate state and user authorization
+   -- Call owning business API
+   C_UTILITY_BILL_ENTRY_API.Reopen(bill_no_, reason_);
+END Reopen_Utility_Bill;</code></pre>
+
+<h3>29.5 Custom Function implementation</h3>
+<pre><button class="copy">Copy</button><code>-- Projection
+function GetUtilityBillBalance Number {
+   parameter BillNo Text;
+}</code></pre>
+<pre><button class="copy">Copy</button><code>-- Conceptual PL/SQL body
+FUNCTION Get_Utility_Bill_Balance (
+   bill_no_ IN VARCHAR2
+) RETURN NUMBER
+IS
+   balance_ NUMBER;
+BEGIN
+   SELECT NVL(SUM(amount), 0)
+   INTO balance_
+   FROM c_utility_bill_line
+   WHERE bill_no = bill_no_;
+
+   RETURN balance_;
+END Get_Utility_Bill_Balance;</code></pre>
+
+<h3>29.6 Keep business logic in the correct layer</h3>
+<table><thead><tr><th>Requirement</th><th>Preferred location</th></tr></thead><tbody>
+<tr><td>Reusable business rule for the LU</td><td>Owning entity/LU API and its .plsql implementation</td></tr>
+<tr><td>Projection-specific operation contract</td><td>.projection</td></tr>
+<tr><td>Projection-specific PL/SQL implementation</td><td>.plsvc</td></tr>
+<tr><td>Java-only service logic</td><td>FunctionsImpl.java / ActionsImpl.java as appropriate</td></tr>
+<tr><td>Page layout and UI commands</td><td>.client</td></tr>
+</tbody></table>
+<p>Do not put all business logic in the projection service package. Reusable business rules should normally remain in the owning LU/API so that other entry points receive the same validation.</p>
+<p>Official reference: <a href="https://docs.ifs.com/techdocs/25R2/060_development/022_user_interface/030_aurena_dev/099_concepts/overridable_methods/" target="_blank" rel="noopener">IFS Overridable Methods</a>.</p>
+</section>
+
+<section id="security-deep" class="section">
+<h2>30. Action Security, Initial Checks and Dependencies</h2>
+<h3>30.1 Why unbound Action security matters</h3>
+<p>A bound action operates on a fetched entity instance, so entity access and row-level security are normally applied as part of obtaining that entity. An unbound action is not automatically tied to an entity row. If it receives keys and acts on protected records, the developer must implement the appropriate authorization check.</p>
+<h3>30.2 <code>initialcheck</code> options</h3>
+<table><thead><tr><th>Form</th><th>Meaning</th><th>When used</th></tr></thead><tbody>
+<tr><td><code>initialcheck none;</code></td><td>No generated initial security check. Use only when no row-level authorization is required or security is otherwise correctly handled.</td><td>Operations without protected row keys; virtual/structure workflows where appropriate.</td></tr>
+<tr><td><code>initialcheck implementation;</code></td><td>Indicates that security is implemented manually in the action implementation/business logic.</td><td>Custom authorization logic exists in PL/SQL.</td></tr>
+<tr><td><code>initialcheck UserAllowedSite(Contract);</code></td><td>Uses a predefined authorization check for the supplied parameter.</td><td>Site/contract-restricted operation.</td></tr>
+<tr><td><code>initialcheck MyOwnCheck(Contract, PartNo);</code></td><td>Calls a custom check method that must exist with the expected signature and Boolean return behavior.</td><td>Specialized customer authorization.</td></tr>
+</tbody></table>
+<h3>30.3 Example with predefined check</h3>
+<pre><button class="copy">Copy</button><code>action RebuildPartAvailability {
+   initialcheck UserAllowedSite(Contract);
+   parameter Contract Text;
+   parameter PartNo Text;
+}</code></pre>
+<p>The parameter referenced in the check must be declared in the action. Use only predefined checks documented for your release, with the correct parameter count and datatypes.</p>
+<h3>30.4 Example with custom check</h3>
+<pre><button class="copy">Copy</button><code>action RunCompanyUtilityProcess {
+   initialcheck C_User_Allowed_Utility_Process(CompanyId);
+   parameter CompanyId Text;
+}</code></pre>
+<p>The corresponding custom check must be implemented with the exact method naming and signature required by the IFS framework. It must return a Boolean decision where true means permitted and false means denied. Generate and inspect the scaffold rather than guessing suffix conventions.</p>
+<h3>30.5 <code>ludependencies</code> does not grant access</h3>
+<p>Dependencies help the client refresh affected data. They do not grant permission, perform commits, or replace row-level security. Always enforce authorization in the supported server-side mechanism.</p>
+</section>
+
+<section id="customization-matrix" class="section">
+<h2>31. What Can Be Customized in a Projection?</h2>
+<table><thead><tr><th>Customization requirement</th><th>File / location</th><th>Typical change</th></tr></thead><tbody>
+<tr><td>Expose another entity collection</td><td>.projection</td><td>Add an entityset and ensure the entity is available.</td></tr>
+<tr><td>Hide internal fields</td><td>.projection</td><td>Override entity and use exclude attributes where appropriate.</td></tr>
+<tr><td>Expose extra model attributes</td><td>.projection</td><td>Add supported attributes / prefetch values or expose a reference.</td></tr>
+<tr><td>Change field label</td><td>.projection</td><td>Set label.</td></tr>
+<tr><td>Change default value</td><td>.projection</td><td>Set default expression where supported.</td></tr>
+<tr><td>Make field read-only conditionally</td><td>.projection</td><td>Set editable expression.</td></tr>
+<tr><td>Make field conditionally mandatory</td><td>.projection</td><td>Set required expression.</td></tr>
+<tr><td>Validate entered values</td><td>.projection and backend API</td><td>Use validate/message for UI/service validation and enforce critical rules in backend logic.</td></tr>
+<tr><td>Change exposed CRUD operations</td><td>.projection</td><td>Configure crud.</td></tr>
+<tr><td>Add parent-child navigation</td><td>.projection</td><td>Add reference or array with correct keys.</td></tr>
+<tr><td>Expose SQL-based read-only data</td><td>.projection</td><td>Add query with from, where, keys and attributes.</td></tr>
+<tr><td>Expose aggregate metrics</td><td>.projection</td><td>Add summary with keys and aggregate fetch expressions.</td></tr>
+<tr><td>Add business operation</td><td>.projection + .plsvc / Java</td><td>Declare action and implement it.</td></tr>
+<tr><td>Add calculated/retrieved value</td><td>.projection + .plsvc or query function</td><td>Declare function and return type; implement or define a supported query-based function.</td></tr>
+<tr><td>Add temporary wizard data</td><td>.projection + .plsvc</td><td>Define virtual entities and their operations.</td></tr>
+<tr><td>Change time zone display</td><td>.projection</td><td>Use displaytimezone/additionaltimezones for Timestamp fields.</td></tr>
+<tr><td>Implement in Java</td><td>.projection + Java implementation source</td><td>Set implementation to Java where supported and implement generated interface.</td></tr>
+<tr><td>Reuse common model declarations</td><td>.fragment + .projection</td><td>Create fragment and include it.</td></tr>
+<tr><td>Change page layout</td><td>.client</td><td>Modify page/list/group/command/dialog and data bindings.</td></tr>
+<tr><td>Change LU business rules</td><td>.entity / .plsql / owning API</td><td>Change the entity model or business logic in its supported layer.</td></tr>
+</tbody></table>
+
+<h3>31.1 Changes that should not be made directly</h3>
+<ul><li>Do not directly edit generated .svc files.</li><li>Do not manually modify the generated _SVC package as the permanent customization source.</li><li>Do not unpack and edit the OData Provider WAR as a normal customization workflow.</li><li>Do not add arbitrary physical database columns by changing only a projection.</li><li>Do not assume changing projection metadata creates a database table or LU.</li><li>Do not rely on client visibility to enforce business authorization.</li></ul>
+
+<h3>31.2 Example: add a custom calculated value safely</h3>
+<p>If the bill total is calculated from bill lines, first decide whether the value should be a query expression, an entity attribute fetched from a supported expression, or a function. A read-only calculation is normally a Function or Query concept, not an Action.</p>
+<pre><button class="copy">Copy</button><code>function GetUtilityBillTotal Number {
+   parameter BillNo Text;
+}</code></pre>
+<p>Then implement the function through the generated PL/SQL scaffold or a supported query-based function. Ensure the function does not change database content.</p>
+
+<h3>31.3 Example: add a custom approval process</h3>
+<pre><button class="copy">Copy</button><code>action ApproveUtilityBill {
+   parameter ApprovalRemarks Text {
+      required = [false];
+   }
+   ludependencies = CUtilityBillEntry;
+}</code></pre>
+<p>Implement the approval using the owning business API, validate the current bill state and user authorization, and return an appropriate framework-supported response. Do not update status columns directly if the owning API provides a business operation.</p>
+</section>
+
+<section id="release-checks" class="section">
+<h2>32. Release-Specific Syntax and Validation Checklist</h2>
+<p>Projection grammar evolves. The official IFS documentation for 24R1 should be the baseline when working in an IFS Cloud 24R1 environment. Newer 25R1/25R2/26R1 documentation can describe features or refinements that may not exist in 24R1.</p>
+<h3>32.1 Validate every declaration</h3>
+<ul><li>Confirm the control exists in the 24R1 Projection Controls reference.</li><li>Confirm the property is valid in that control (entity, query, action, function, virtual, etc.).</li><li>Confirm the data type is supported in that context.</li><li>Confirm bound/unbound operation syntax and implicit key parameters.</li><li>Confirm relationship keys match the referenced source keys.</li><li>Confirm query keys uniquely identify result rows.</li><li>Confirm the action security/initialcheck rule for unbound actions.</li><li>Generate code and use the actual .plsvc / Java scaffold.</li><li>Check _ant_generate_db.log for model/code-generation errors.</li><li>Test OData behavior with the intended permission set.</li></ul>
+<h3>32.2 Official IFS references</h3>
+<ul>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/100_how_to_develop_aurena_pages/010_getting_started/" target="_blank" rel="noopener">IFS 24R1 – Getting Started / model files and code generation</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/entity/" target="_blank" rel="noopener">IFS 24R1 – Entity projection control</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/function/" target="_blank" rel="noopener">IFS 24R1 – Function projection control</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r2/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/actions/" target="_blank" rel="noopener">IFS – Actions reference (24R2; compare against 24R1)</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r2/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/query/" target="_blank" rel="noopener">IFS – Query reference (24R2; compare against 24R1)</a></li>
+<li><a href="https://docs.ifs.com/techdocs/25r1/060_development/022_user_interface/030_aurena_dev/130_aurena_component_reference/110_projection_controls/virtual/" target="_blank" rel="noopener">IFS – Virtual reference (25R1; compare against 24R1)</a></li>
+<li><a href="https://docs.ifs.com/techdocs/25R2/060_development/022_user_interface/030_aurena_dev/099_concepts/overridable_methods/" target="_blank" rel="noopener">IFS – Overridable methods</a></li>
+<li><a href="https://docs.ifs.com/techdocs/25R2/060_development/022_user_interface/030_aurena_dev/090_naming_and_syntax_guidelines/" target="_blank" rel="noopener">IFS – Naming and syntax guidelines</a></li>
+</ul>
+<div class="callout warning"><strong>Accuracy note:</strong> No static guide can safely promise that every syntax token across all IFS Cloud releases is valid in every model context. Use this guide to understand the concepts and patterns; use the installed 24R1 Developer Studio parser, generated scaffold and matching IFS documentation to confirm exact grammar.</div>
+</section>
+
+<footer><strong>IFS Cloud Projection File Guide</strong><br>Learning reference for projection concepts, keywords, functionality, generated files and customization. Always validate version-specific syntax in your IFS development environment.</footer>
+</main>
+</div>
+<script>
+const search=document.getElementById('search');
+const sections=[...document.querySelectorAll('main section')];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ if(!q){sections.forEach(s=>s.classList.remove('hidden'));document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('hidden'));return;}
+ sections.forEach(s=>s.classList.toggle('hidden',!s.innerText.toLowerCase().includes(q)));
+ document.querySelectorAll('.nav a').forEach(a=>{
+  const id=a.getAttribute('href').slice(1), sec=document.getElementById(id);
+  a.classList.toggle('hidden',!sec||!sec.innerText.toLowerCase().includes(q));
+ });
+});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const text=btn.parentElement.querySelector('code').innerText;
+ try{await navigator.clipboard.writeText(text);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1300)}
+ catch(e){btn.textContent='Select code';}
+}));
+document.getElementById('theme').addEventListener('click',()=>{
+ const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+});
+const checks=[...document.querySelectorAll('#checklist-items input')];
+function updateProgress(){const n=checks.filter(c=>c.checked).length;document.getElementById('progressbar').style.width=(n/checks.length*100)+'%';document.getElementById('progresslabel').textContent=`${n} of ${checks.length} completed`;}
+checks.forEach(c=>c.addEventListener('change',updateProgress));
+const navLinks=[...document.querySelectorAll('.nav a')];
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}}),{rootMargin:'-15% 0px -75% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>

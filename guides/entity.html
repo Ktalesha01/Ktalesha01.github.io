@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFS Cloud Entity Model – Complete Technical Guide</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#fff;--text:#182230;--muted:#667085;--line:#e4e7ec;--blue:#175cd3;--blue2:#eff8ff;--code:#101828;--codeText:#e6edf7;--green:#067647;--shadow:0 2px 10px rgba(16,24,40,.05)}
+[data-theme="dark"]{--bg:#101828;--panel:#182230;--text:#f2f4f7;--muted:#98a2b3;--line:#344054;--blue:#84adff;--blue2:#1d2939;--code:#0b1220;--codeText:#e6edf7;--green:#6ce9a6;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{height:64px;position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:18px}
+.brand{font-weight:750;letter-spacing:-.3px;white-space:nowrap}.brand span{color:var(--blue)}
+.search{margin-left:auto;max-width:440px;flex:1;position:relative}.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit}.search:before{content:"⌕";position:absolute;left:13px;top:3px;font-size:23px;color:var(--muted)}
+.iconbtn,.mobilebtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 11px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);max-width:1540px;margin:auto}
+.sidebar{height:calc(100vh - 64px);position:sticky;top:64px;overflow:auto;padding:24px 16px 36px;border-right:1px solid var(--line);background:var(--panel)}
+.side-label{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:750;margin:12px 10px}
+.nav a{display:block;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:13px;line-height:1.4}
+.nav a:hover,.nav a.active{background:var(--blue2);color:var(--blue);text-decoration:none}
+.main{min-width:0;padding:44px clamp(22px,5vw,78px) 90px;max-width:1120px}
+.hero{padding:30px 34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--panel),var(--blue2));box-shadow:var(--shadow);margin-bottom:34px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.13;letter-spacing:-1.3px;margin:10px 0 14px}
+h2{font-size:27px;letter-spacing:-.6px;line-height:1.25;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 10px;letter-spacing:-.2px}
+h4{font-size:16px;margin:20px 0 8px}
+p{margin:10px 0 14px}.muted{color:var(--muted)}.lead{font-size:17px;max-width:850px;color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12px;color:var(--muted);background:var(--panel)}
+.callout{padding:15px 17px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:9px;background:var(--panel);margin:18px 0}
+.callout.warn{border-left-color:#dc6803}.callout.good{border-left-color:#079455}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow)}
+.card h3,.card h4{margin-top:0}.flow{display:flex;flex-direction:column;align-items:center;gap:8px;margin:20px 0}.flowbox{width:min(100%,560px);padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-align:center}.arrow{color:var(--blue);font-size:22px}
+table{width:100%;border-collapse:collapse;margin:17px 0 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--blue2);font-weight:700}tr:last-child td{border-bottom:0}
+pre{position:relative;background:var(--code);color:var(--codeText);padding:18px 18px;border-radius:11px;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0 20px;border:1px solid #344054}
+pre code{white-space:pre}.copy{position:absolute;right:9px;top:8px;border:1px solid #475467;background:#1d2939;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer}
+.inline{font: .9em ui-monospace,monospace;background:var(--blue2);padding:2px 5px;border-radius:5px}
+ul,ol{padding-left:23px}li{margin:5px 0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:700}
+.quizq{border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0;background:var(--panel)}
+.quizq label{display:block;padding:6px 8px;border-radius:6px;cursor:pointer}.quizq label:hover{background:var(--blue2)}
+.quizresult{font-weight:700;margin-top:14px}
+.progress{height:4px;background:var(--line);position:fixed;top:64px;left:0;z-index:21;width:100%}.progress span{display:block;height:100%;width:0;background:var(--blue)}
+footer{border-top:1px solid var(--line);padding:25px 0;margin-top:55px;color:var(--muted);font-size:13px}
+.mobilebtn{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:30;top:64px;left:0;width:290px;height:calc(100vh - 64px);box-shadow:var(--shadow)}.sidebar.open{display:block}.mobilebtn{display:block}.main{padding:28px 20px 70px}.grid2{grid-template-columns:1fr}.topbar{padding:0 12px;gap:10px}.brand{font-size:13px}.search{max-width:none}}
+@media print{.topbar,.sidebar,.progress,.copy,.mobilebtn{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.hero{box-shadow:none}body{background:white;color:black}pre{white-space:pre-wrap;word-break:break-word}}
+</style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="topbar">
+<button class="mobilebtn" id="menuBtn" aria-label="Open navigation">☰</button>
+<div class="brand">IFS Cloud <span>Technical Guide</span></div>
+<div class="search"><input id="searchInput" type="search" placeholder="Search concepts, keywords, files… (Ctrl + K)" aria-label="Search guide"></div>
+<button class="iconbtn" id="themeBtn" title="Toggle light/dark mode">◐</button>
+<button class="iconbtn" onclick="window.print()" title="Print or save as PDF">Print</button>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="side-label">Guide contents</div>
+<nav class="nav" id="nav">
+<a href="#overview">1. Understanding Entity Model</a>
+<a href="#structure">2. Entity Model File Structure</a>
+<a href="#attributes">3. Attributes</a>
+<a href="#datatypes">4. Attribute Data Types</a>
+<a href="#flags">5. Attribute Flags</a>
+<a href="#properties">6. Attribute Properties</a>
+<a href="#associations">7. Associations</a>
+<a href="#states">8. State Machine</a>
+<a href="#codegen">9. Code Generation Properties</a>
+<a href="#generalization">10. Generalization</a>
+<a href="#validation">11. Validation & Business Rules</a>
+<a href="#database">12. Database Concepts</a>
+<a href="#generated">13. Generated Files</a>
+<a href="#sourcefiles">14. Source Files</a>
+<a href="#layering">15. Override & Overtake</a>
+<a href="#dictionary">16. Dictionary & Metadata</a>
+<a href="#projection">17. Projection & Client</a>
+<a href="#example">18. Practical Example</a>
+<a href="#workflow">19. Development Workflow</a>
+<a href="#mistakes">20. Common Mistakes</a>
+<a href="#bestpractices">21. Best Practices</a>
+<a href="#references">22. Further Reading</a>
+<a href="#quiz">23. Knowledge Check</a>
+<a href="#layers-customization">24. Layering & customization</a>
+<a href="#custom-files">25. Customizable source files</a>
+<a href="#entity-advanced">26. Advanced entity concepts</a>
+<a href="#online-update">27. Online update scripts</a>
+<a href="#change-matrix">28. What can be changed?</a>
+<a href="#corrections">29. Important clarifications</a>
+</nav>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="eyebrow">IFS Cloud • Developer Studio • Entity Modeling</div>
+<h1>Complete Entity Model & Generated Files Guide</h1>
+<p class="lead">A detailed learning resource for understanding <strong>.entity</strong> files, model keywords, attributes, associations, state machines, code generation, PL/SQL integration, projections and the files generated by IFS Developer Studio.</p>
+<div class="pills"><span class="pill">29 learning chapters</span><span class="pill">Syntax examples</span><span class="pill">Generated-file reference</span><span class="pill">Interactive quiz</span></div>
+</section>
+
+<div class="callout warn"><strong>Version and syntax note:</strong> Generated output and supported model syntax vary by IFS Cloud release, component, entity configuration and Developer Studio version. Several snippets below are conceptual or illustrative. Validate exact syntax against your target environment—particularly IFS Cloud 24R1—before deploying.</div>
+
+<section id="overview">
+<h2>1. Understanding Entity Model in IFS Cloud</h2>
+<h3>1.1 What is an Entity?</h3>
+<p>An <strong>Entity</strong> represents a business object in IFS Cloud. Examples include customers, suppliers, employees and custom business objects such as <code class="inline">CUtilityMaster</code>, <code class="inline">CUtilityBillEntry</code> and <code class="inline">CUtilityBillLine</code>.</p>
+<p>An entity defines:</p>
+<ul><li><strong>Attributes:</strong> information stored in the entity.</li><li><strong>Primary keys:</strong> how records are uniquely identified.</li><li><strong>Associations:</strong> relationships with other entities.</li><li><strong>State machines:</strong> the lifecycle of an entity.</li><li><strong>Business logic:</strong> operations and validations.</li><li><strong>Code-generation properties:</strong> how implementation is generated.</li><li><strong>Security and data access characteristics.</strong></li></ul>
+<p>In the database, an entity is represented through database tables, views and packages. IFS also uses the older term <strong>Logical Unit (LU)</strong>; LU and Entity refer to the same fundamental business-object concept in this context.</p>
+<h3>1.2 Entity Model vs Projection vs Page</h3>
+<div class="flow">
+<div class="flowbox"><strong>Entity Model (.entity)</strong><br><span class="muted">Business object, attributes, relationships and business logic</span></div><div class="arrow">↓</div>
+<div class="flowbox"><strong>Generated database implementation</strong><br><span class="muted">Tables, base views, packages, indexes and supporting objects</span></div><div class="arrow">↓</div>
+<div class="flowbox"><strong>Projection (.projection)</strong><br><span class="muted">Exposes entity data and operations through the API layer</span></div><div class="arrow">↓</div>
+<div class="flowbox"><strong>Client (.client)</strong><br><span class="muted">Pages, forms, lists, commands and user interactions</span></div>
+</div>
+<p>For a utility bill management screen, <code class="inline">CUtilityBillEntry.entity</code> defines the bill header; <code class="inline">CUtilityBillLine.entity</code> defines bill details; generated database objects store information; a projection exposes records and operations; and a client page displays the bill entry form.</p>
+<div class="callout good">Creating an entity does not automatically complete the entire user interface. Projection and client development are separate activities.</div>
+</section>
+
+<section id="structure">
+<h2>2. Entity Model File Structure</h2>
+<p>An entity model file generally has the following structure. Not every entity requires every block.</p>
+<pre><button class="copy">Copy</button><code>entityname CUtilityMaster;
+component  CUTIL;
+layer      Cust;
+
+codegenproperties {
+   // Entity-level code generation properties
+}
+
+attributes {
+   // Entity attributes
+}
+
+associations {
+   // Relationships with other entities
+}
+
+states {
+   // State machine definitions
+}</code></pre>
+<h3>2.1 <code class="inline">entityname</code></h3><p>Defines the name of the entity and identifies the business object being modeled.</p>
+<pre><button class="copy">Copy</button><code>entityname EntityName;
+
+// Example
+entityname CUtilityMaster;</code></pre>
+<h3>2.2 <code class="inline">component</code></h3><p>Specifies the component to which the entity belongs and organizes development objects into an IFS component.</p>
+<pre><button class="copy">Copy</button><code>component ComponentName;
+
+// Example
+component CUTIL;</code></pre>
+<h3>2.3 <code class="inline">layer</code></h3><p>Defines the development layer in which the model exists. Layering supports standard IFS development and customization.</p>
+<table><thead><tr><th>Layer</th><th>Meaning</th></tr></thead><tbody><tr><td>Core</td><td>Standard IFS application implementation</td></tr><tr><td>Cust</td><td>Customer customization</td></tr><tr><td>Ext</td><td>Extension layer</td></tr><tr><td>Localization</td><td>Country-specific implementation</td></tr></tbody></table>
+<pre><button class="copy">Copy</button><code>layer Cust;</code></pre>
+<p>Actual available layers depend on your development project and setup. For customization, use the supported customization layer rather than changing standard Core source directly.</p>
+</section>
+
+<section id="attributes">
+<h2>3. Attributes – The Most Important Part of an Entity</h2>
+<p>An attribute represents a field or property of an entity. A utility master might contain UtilityId, UtilityName, UtilityType, Description and Active.</p>
+<h3>3.1 General Attribute Syntax</h3>
+<pre><button class="copy">Copy</button><code>attributes {
+   key          UtilityId       NUMBER        KMI-L;
+   public       UtilityName     TEXT(100)     A-IUL;
+   public       UtilityType     TEXT(30)      A-IUL;
+   private      Description     TEXT(2000)    A-IU-;
+}</code></pre>
+<p>General pattern: <code class="inline">attribute_category AttributeName DataType AttributeFlags;</code></p>
+<h3>3.2 Types of Attributes</h3>
+<h4>A. <code class="inline">key</code></h4><p>Defines an attribute that participates in the entity's primary key and uniquely identifies a record.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   key UtilityId NUMBER KMI-L;
+}</code></pre>
+<p>Example: UtilityId 1 = Electricity, 2 = Water, 3 = Gas. Composite keys can contain multiple key attributes:</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   key CompanyId   TEXT(20) KMI-L;
+   key UtilityCode TEXT(30) KMI-L;
+}</code></pre>
+<p>The combination of CompanyId and UtilityCode identifies the record.</p>
+<h4>B. <code class="inline">parentkey</code></h4><p>Defines a key attribute inherited from a parent entity. It is used when a child entity depends on a parent entity.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   parentkey CompanyId TEXT(20) PMI-L;
+   key       BillNo    NUMBER    KMI-L;
+}</code></pre>
+<p>CompanyId is inherited from the parent; BillNo identifies the individual child record within the parent. The primary key consists of the parent key and child key.</p>
+<h4>C. <code class="inline">public</code></h4><p>Defines an attribute visible to other entities and useful when another entity needs to retrieve information from this entity.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   key    UtilityId   NUMBER    KMI-L;
+   public UtilityName TEXT(100) A-IUL;
+}</code></pre>
+<h4>D. <code class="inline">private</code></h4><p>Defines an attribute private to the entity model. It is used for entity-specific information that should not be exposed as a public attribute to other entity models.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   key     UtilityId    NUMBER    KMI-L;
+   private InternalNote TEXT(500) A-IU-;
+}</code></pre>
+<h4>E. Derived attributes</h4><p>A derived attribute obtains its value from another entity rather than storing it as a normal column in the current entity. For example, <code class="inline">CUtilityBillEntry</code> can contain UtilityId and derive UtilityName from <code class="inline">CUtilityMaster</code>. The source and derivation must be defined using the appropriate model association and derived-attribute configuration. A derived attribute should not be confused with a normal database column.</p>
+<h3>3.3 Primary Key vs Parent Key</h3>
+<table><thead><tr><th>Feature</th><th>Key</th><th>Parent key</th></tr></thead><tbody><tr><td>Purpose</td><td>Identifies the entity record</td><td>Inherits part of the parent identity</td></tr><tr><td>Used in</td><td>Independent and child entities</td><td>Dependent child entities</td></tr><tr><td>Part of primary key</td><td>Yes</td><td>Yes</td></tr><tr><td>Example</td><td>BillNo</td><td>CompanyId</td></tr></tbody></table>
+<p>For utility billing, the header can use BillNo as its key, while the detail uses BillNo as a parent key and LineNo as its own key. The child record is identified by BillNo + LineNo.</p>
+</section>
+
+<section id="datatypes">
+<h2>4. Attribute Data Types</h2>
+<table><thead><tr><th>Data type</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>TEXT</code></td><td>Character/string value</td><td><code>TEXT(100)</code></td></tr><tr><td><code>NUMBER</code></td><td>Numeric value</td><td><code>NUMBER</code></td></tr><tr><td><code>DATE</code></td><td>Date value</td><td><code>DATE</code></td></tr><tr><td><code>BOOLEAN</code></td><td>Boolean value where supported</td><td><code>BOOLEAN</code></td></tr><tr><td><code>BLOB</code></td><td>Binary large object</td><td><code>BLOB</code></td></tr><tr><td><code>CLOB</code></td><td>Character large object</td><td><code>CLOB</code></td></tr></tbody></table>
+<p>Exact supported types and formats depend on IFS model version and context. Validate a type in Developer Studio before using it.</p>
+<h3>4.1 TEXT</h3><pre><button class="copy">Copy</button><code>AttributeName TEXT(length)
+
+// Example
+public UtilityName TEXT(100) A-IUL;</code></pre><p>Possible values include Electricity, Water and Gas.</p>
+<h3>4.2 NUMBER</h3><pre><button class="copy">Copy</button><code>AttributeName NUMBER
+
+// Example
+public BillAmount NUMBER A-IUL;</code></pre><p>Use numeric attributes for quantities, amounts, counters and identifiers where appropriate.</p>
+<h3>4.3 DATE</h3><pre><button class="copy">Copy</button><code>public BillDate DATE A-IUL;</code></pre><p>Typical uses include invoice date, joining date, transaction date and expiry date.</p>
+<h3>4.4 Data type vs Database data type</h3><p>Do not confuse the entity model's type with the final database representation. The model describes the attribute using IFS model language, and the code generator translates it into the appropriate database implementation and metadata.</p>
+<h3>4.5 Attribute names and database column names</h3>
+<table><thead><tr><th>Entity model attribute</th><th>Typical database column</th></tr></thead><tbody><tr><td>BillMonth</td><td>BILL_MONTH</td></tr><tr><td>UtilityType</td><td>UTILITY_TYPE</td></tr></tbody></table>
+</section>
+
+<section id="flags">
+<h2>5. Attribute Flags – Understanding KMI-L, A-IUL, etc.</h2>
+<pre><button class="copy">Copy</button><code>attributes {
+   key     UtilityId   NUMBER       KMI-L;
+   public  UtilityName TEXT(100)    A-IUL;
+   private Description TEXT(2000)   A-IU-;
+}</code></pre>
+<p>These flags provide metadata used by IFS code generation and view generation.</p>
+<table><thead><tr><th>Flag</th><th>Common context</th></tr></thead><tbody><tr><td><code>KMI-L</code></td><td>Key attribute</td></tr><tr><td><code>PMI-L</code></td><td>Parent key attribute</td></tr><tr><td><code>A-IUL</code></td><td>Public attribute</td></tr><tr><td><code>AMIUL</code></td><td>Private attribute</td></tr></tbody></table>
+<div class="callout warn"><strong>Important:</strong> Do not treat these strings as interchangeable or assume each letter has the same meaning in every position. They are positional flag codes; their interpretation must be checked against generated column definitions and the IFS version's attribute-property documentation. The suffix and position can affect generated column behavior.</div>
+<pre><button class="copy">Copy</button><code>COLUMN Description IS
+   Flags = 'AMIUL'
+   Datatype = 'STRING(200)'
+   Prompt = 'Description';</code></pre>
+<p>The flags influence metadata of the generated view. Generally allow Developer Studio to generate these values instead of manually inventing flag combinations.</p>
+</section>
+
+<section id="properties">
+<h2>6. Attribute Properties</h2>
+<p>Attribute properties are additional settings that influence attribute behavior. They are generally placed inside braces after the attribute declaration.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   public AttributeName TEXT(100) A-IUL {
+      PropertyName "PropertyValue";
+   }
+}</code></pre>
+<h3>6.1 LabelText</h3><p>Defines the label displayed for an attribute.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   public UtilityName TEXT(100) A-IUL {
+      LabelText "Utility Name";
+   }
+}</code></pre>
+<h3>6.2 Prompt</h3><p>Used in view metadata to define a descriptive prompt for a column.</p>
+<pre><button class="copy">Copy</button><code>COLUMN UTILITY_NAME IS
+   Prompt = 'Utility Name';</code></pre>
+<p>This COLUMN definition belongs to the views model, not the entity attribute declaration.</p>
+<h3>6.3 DbBasicDataTranslation</h3><p>Indicates that an attribute participates in basic-data translation. This is useful when descriptions need to be maintained in multiple languages.</p>
+<pre><button class="copy">Copy</button><code>attributes {
+   private Description TEXT(740) AMIUL {
+      DbBasicDataTranslation "true";
+   }
+}</code></pre>
+<h3>6.4 Attribute-level code generation properties</h3>
+<pre><button class="copy">Copy</button><code>attributes {
+   private Description TEXT(2000) A-IU- {
+      LabelText "Description";
+   }
+}</code></pre>
+<p>The entity model supports code-generation properties at entity, attribute, association and state levels.</p>
+</section>
+
+<section id="associations">
+<h2>7. Associations – Connecting Entities</h2>
+<p>Associations define relationships between entities. Example: <code class="inline">CUtilityMaster → CUtilityBillEntry → CUtilityBillLine</code>.</p>
+<table><thead><tr><th>Entity</th><th>Example attributes</th></tr></thead><tbody><tr><td>CUtilityMaster</td><td>UtilityId (PK), UtilityName, UtilityType</td></tr><tr><td>CUtilityBillEntry</td><td>BillNo (PK), UtilityId (FK), BillDate</td></tr><tr><td>CUtilityBillLine</td><td>BillNo (Parent Key), LineNo (PK), Amount</td></tr></tbody></table>
+<h3>7.1 Parent Association</h3><p>Establishes a master-detail relationship between two entities. A parent can exist without child records, but the child depends on its parent.</p>
+<pre><button class="copy">Copy</button><code>association BillLineRef
+   parent CUtilityBillEntry
+   child  CUtilityBillLine;</code></pre>
+<p>Typical child entity example:</p>
+<pre><button class="copy">Copy</button><code>entityname CUtilityBillLine;
+component  CUTIL;
+layer      Cust;
+
+attributes {
+   parentkey BillNo NUMBER PMI-L;
+   key       LineNo NUMBER KMI-L;
+
+   public    Description TEXT(200) A-IUL;
+   public    Amount      NUMBER    A-IUL;
+}</code></pre>
+<p>Use parent associations for sales order/order lines, purchase order/order lines, invoice header/invoice lines and utility bill/bill details.</p>
+<h3>7.2 Reference Association</h3><p>Establishes a foreign-key relationship between two entities. <code class="inline">CUtilityBillEntry</code> can refer to <code class="inline">CUtilityMaster</code> through UtilityId.</p>
+<pre><button class="copy">Copy</button><code>associations {
+   reference UtilityRef(UtilityId)
+      to CUtilityMaster(UtilityId);
+}</code></pre>
+<p>A reference can validate that the referenced record exists, retrieve related information, establish foreign-key metadata and control delete behavior.</p>
+<table><thead><tr><th>Utility master ID</th><th>Utility name</th></tr></thead><tbody><tr><td>1</td><td>Electricity</td></tr><tr><td>2</td><td>Water</td></tr></tbody></table>
+<table><thead><tr><th>BillNo</th><th>UtilityId</th><th>Amount</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>5000</td></tr><tr><td>102</td><td>2</td><td>2000</td></tr></tbody></table>
+<p>The example demonstrates the relationship. Use the actual association syntax and reference properties supported by your Developer Studio release.</p>
+<h3>7.3 Dependency Association</h3><p>Defines a dependency between entities without representing the normal parent-child ownership relationship. It can be relevant to entity lifecycle, delete handling, relationship dependencies and validation of dependent records. Do not use a dependency simply because two entities are related.</p>
+<h3>7.4 Based On Association</h3><p>Defines entity inheritance/generalization. It allows an entity to use common structure and behavior from another entity. For example, <code class="inline">CUtilityMaster</code> can be a base entity for <code class="inline">CElectricityUtility</code> and <code class="inline">CWaterUtility</code>.</p>
+<h3>7.5 Association Delete Behavior</h3>
+<table><thead><tr><th>Validation</th><th>General purpose</th></tr></thead><tbody><tr><td>Restrict</td><td>Prevents deletion when dependent references exist</td></tr><tr><td>Cascade</td><td>Allows deletion to propagate according to the relationship</td></tr><tr><td>NoCheck</td><td>Does not perform normal reference validation</td></tr><tr><td>Custom</td><td>Uses customized validation behavior</td></tr><tr><td>Customlist</td><td>Uses customized list-based validation behavior</td></tr></tbody></table>
+<p>The exact syntax and applicability of delete behavior depend on association type. Restrictive behavior can prevent deleting a utility master while bill entries reference it.</p>
+</section>
+
+<section id="states">
+<h2>8. State Machine – Managing Entity Status</h2>
+<p>A state machine controls the lifecycle of a business object. Example utility bill lifecycle: <strong>New → Submitted → Approved → Paid</strong>, with a possible Rejected path.</p>
+<div class="flow">
+<div class="flowbox"><strong>New</strong><br><span class="muted">Initial state</span></div><div class="arrow">↓ Submit</div>
+<div class="flowbox"><strong>Submitted</strong></div><div class="arrow">↓ Approve</div>
+<div class="flowbox"><strong>Approved</strong></div><div class="arrow">↓ Pay</div>
+<div class="flowbox"><strong>Paid</strong><br><span class="tag">End state</span></div>
+</div>
+<table><thead><tr><th>Keyword/concept</th><th>Meaning</th></tr></thead><tbody><tr><td><code>states</code></td><td>Defines available states</td></tr><tr><td><code>startstate</code></td><td>Defines the initial state</td></tr><tr><td><code>state</code></td><td>Defines an individual state</td></tr><tr><td><code>event</code></td><td>Defines an action that triggers a transition</td></tr><tr><td><code>transitionTo</code></td><td>Specifies the destination state</td></tr><tr><td><code>condition</code></td><td>Specifies an additional condition before transition</td></tr><tr><td><code>action</code></td><td>Specifies additional logic during transition</td></tr><tr><td><code>endstate</code></td><td>Defines a terminal state</td></tr></tbody></table>
+<h3>8.1 Example of a state machine</h3><p>The following is a conceptual illustration. Use the state editor or exact generated syntax in your IFS release when implementing it.</p>
+<pre><button class="copy">Copy</button><code>states {
+   startstate New {
+      event Submit {
+         transitionTo Submitted;
+      }
+   }
+
+   state Submitted {
+      event Approve {
+         transitionTo Approved;
+      }
+
+      event Reject {
+         transitionTo Rejected;
+      }
+   }
+
+   state Approved {
+      event Pay {
+         transitionTo Paid;
+      }
+   }
+
+   endstate Paid;
+   endstate Rejected;
+}</code></pre>
+<h3>8.2 startstate</h3><p>Defines where the entity lifecycle begins. For a new utility bill, the initial state could be New.</p>
+<h3>8.3 event</h3><p>An event is an action that changes the state. Examples include Submit, Approve, Reject, Pay and Cancel.</p>
+<h3>8.4 transitionTo</h3><p>Defines the destination state after an event. Example: <code class="inline">event Approve { transitionTo Approved; }</code>.</p>
+<h3>8.5 condition</h3><p>Ensures additional business rules are satisfied before a transition. Examples: bill amount must be greater than zero, bill date must be available, and supplier must be valid.</p>
+<h3>8.6 action</h3><p>Performs additional processing during a state transition, such as updating approval date, sending notification, updating a related entity or writing an audit record.</p>
+<h3>8.7 endstate</h3><p>Represents a terminal lifecycle state. Once a bill reaches Paid, it may no longer be eligible for normal processing.</p>
+<h3>8.8 Generated state machine methods</h3>
+<table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>Finite_State_Machine___</code></td><td>Main state transition engine</td></tr><tr><td><code>Finite_State_Set___</code></td><td>Sets the state</td></tr><tr><td><code>Set_Approved__</code></td><td>Example state transition method</td></tr><tr><td><code>Set_Cancelled__</code></td><td>Example state transition method</td></tr><tr><td>Condition methods</td><td>Execute additional validations</td></tr><tr><td>Action methods</td><td>Execute additional business logic</td></tr></tbody></table>
+<p>IFS may generate a skeleton for an action method that you complete in the PL/SQL source file. You generally should not rewrite the entire state machine implementation manually.</p>
+</section>
+
+<section id="codegen">
+<h2>9. Code Generation Properties (<code class="inline">codegenproperties</code>)</h2>
+<p>Code-generation properties control how Developer Studio generates database and application implementation. They can be specified at entity, attribute, association and state levels.</p>
+<pre><button class="copy">Copy</button><code>codegenproperties {
+   PropertyName "PropertyValue";
+}
+
+// Example
+codegenproperties {
+   TitleText "Utility Master";
+}</code></pre>
+<table><thead><tr><th>Property</th><th>Meaning / use</th></tr></thead><tbody><tr><td><code>TitleText</code></td><td>Defines the entity title text</td></tr><tr><td><code>DbTableName</code></td><td>Controls the generated database table name</td></tr><tr><td><code>DbObjversionStyle</code></td><td>Controls generated object-version expression</td></tr><tr><td><code>GenerateStorageFile</code></td><td>Controls storage-file generation</td></tr><tr><td><code>ExposeEntityAsService</code></td><td>Controls entity service exposure</td></tr><tr><td><code>EditionStrategy</code></td><td>Controls the editioning strategy</td></tr><tr><td><code>States</code></td><td>Used in state machine configuration</td></tr></tbody></table>
+<h3>9.1 TitleText</h3><p>Defines the descriptive title for the entity.</p><pre><button class="copy">Copy</button><code>codegenproperties {
+   TitleText "Utility Master";
+}</code></pre>
+<h3>9.2 DbTableName</h3><p>Specifies the database table name used by the entity implementation. It is relevant in special modeling scenarios such as generalization and shared-table entities; do not set it casually on an ordinary entity.</p><pre><button class="copy">Copy</button><code>codegenproperties {
+   DbTableName "C_UTILITY_MASTER_TAB";
+}</code></pre>
+<h3>9.3 GenerateStorageFile</h3><p>Controls whether a storage file is generated. This property is relevant in certain specialized entity implementations, such as child entities sharing a parent table.</p><pre><button class="copy">Copy</button><code>codegenproperties {
+   GenerateStorageFile "no";
+}</code></pre>
+<h3>9.4 ExposeEntityAsService</h3><p>Controls whether an entity is exposed through the Entity Services API mechanism. Entity Service APIs support entity CRUD operations and state transitions. They are distinct from projection APIs intended for end-user interactive access.</p><pre><button class="copy">Copy</button><code>codegenproperties {
+   ExposeEntityAsService "false";
+}</code></pre>
+<h3>9.5 EditionStrategy</h3><p>Controls how entity records participate in the database editioning strategy. This is an advanced property associated with online patching and edition-aware data management. Use it only when the application design requires it.</p><pre><button class="copy">Copy</button><code>codegenproperties {
+   EditionStrategy "datarecord";
+}</code></pre>
+</section>
+
+<section id="generalization">
+<h2>10. Generalization and Entity Inheritance</h2>
+<p>Generalization is used when multiple entities share a common structure. Example: <code class="inline">CUtilityMaster</code> is the base entity; <code class="inline">CElectricityUtility</code> and <code class="inline">CWaterUtility</code> are specialized entities.</p>
+<div class="flow"><div class="flowbox"><strong>CUtilityMaster (Base Entity)</strong><br><span class="muted">UtilityId, UtilityName, Description</span></div><div class="arrow">↙ &nbsp; ↘</div><div class="grid2" style="width:100%;max-width:560px"><div class="card"><strong>CElectricityUtility</strong><br><span class="muted">MeterNo, Voltage</span></div><div class="card"><strong>CWaterUtility</strong><br><span class="muted">MeterNo, WaterType</span></div></div></div>
+<p>The specialized entity inherits common model characteristics from its base entity. Common attributes belong in the base entity; specialized attributes belong in the derived entity.</p>
+<table><thead><tr><th>Generalization</th><th>Parent association</th></tr></thead><tbody><tr><td>Represents specialization/inheritance</td><td>Represents master-detail ownership</td></tr><tr><td>Shares a table in the documented generalization model</td><td>Normally has separate tables</td></tr><tr><td>Uses a discriminator such as ROW_TYPE</td><td>Uses parent keys</td></tr><tr><td>Reuses common structure</td><td>Links dependent records</td></tr></tbody></table>
+<p>Generalization is not the same as a parent-child association.</p>
+</section>
+
+<section id="validation">
+<h2>11. Entity Validation and Business Rules</h2>
+<p>Entity modeling affects data validity. Consider whether an attribute is mandatory, whether its value has the correct format, whether a referenced entity exists, whether the record can be deleted, whether the entity is in a valid state, and whether users have access to the data.</p>
+<h3>Example: Custom validation</h3>
+<pre><button class="copy">Copy</button><code>IF (newrec_.bill_amount <= 0) THEN
+   Error_SYS.Record_General(
+      'CUtilityBillEntry',
+      'INVALIDAMOUNT: Bill amount must be greater than zero.'
+   );
+END IF;</code></pre>
+<div class="callout warn">This is an illustrative validation fragment, not a complete method. Place it in an appropriate generated or custom entity method and use the correct record variables for that method.</div>
+</section>
+
+<section id="database">
+<h2>12. Entity-Level Database Concepts</h2>
+<table><thead><tr><th>Database object</th><th>Purpose</th></tr></thead><tbody><tr><td>Table</td><td>Stores entity records</td></tr><tr><td>Base view</td><td>Provides a database view of the entity</td></tr><tr><td>Package</td><td>Implements entity-specific business logic</td></tr><tr><td>Indexes</td><td>Improve data access</td></tr><tr><td>Sequences</td><td>Support generated identifiers where applicable</td></tr><tr><td>Constraints</td><td>Enforce database-level rules</td></tr><tr><td>Editioning views</td><td>Support edition-aware database access</td></tr></tbody></table>
+<p>For a hypothetical <code class="inline">CUtilityMaster</code>, generated objects may include <code class="inline">C_UTILITY_MASTER_TAB</code>, <code class="inline">C_UTILITY_MASTER</code> and <code class="inline">C_UTILITY_MASTER_API</code>. These are illustrative naming conventions; actual names depend on entity name and configuration.</p>
+<h3>12.1 Entity Table</h3><pre><button class="copy">Copy</button><code>SELECT *
+FROM C_UTILITY_MASTER_TAB;</code></pre><p>The table is the physical storage location.</p>
+<h3>12.2 Base View</h3><pre><button class="copy">Copy</button><code>SELECT *
+FROM C_UTILITY_MASTER;</code></pre><p>The base view exposes entity data in a form used by IFS framework functionality.</p>
+<h3>12.3 Entity Package</h3><pre><button class="copy">Copy</button><code>BEGIN
+   C_UTILITY_MASTER_API.New__(
+      info_,
+      objid_,
+      objversion_,
+      attr_,
+      'DO'
+   );
+END;</code></pre>
+<p>This is an example of a legacy-style internal API pattern; use the method signatures generated in your particular entity and release.</p>
+<div class="callout warn">Do not directly manipulate generated database objects. Model changes and source changes should go through code generation and deployment. Manual changes can cause inconsistencies between entity model, generated views, packages, dictionary metadata and runtime behavior.</div>
+</section>
+
+<section id="generated">
+<h2>13. Files Generated from an Entity Model</h2>
+<p>Developer Studio transforms the model and relevant source files into deployable database files. Some generated files contain database structures, some package code, and others upgrade scripts.</p>
+<h3>13.1 Complete generated file list</h3>
+<table><thead><tr><th>Extension</th><th>Primary responsibility</th><th>Category</th></tr></thead><tbody>
+<tr><td><code>.cre</code></td><td>Create database objects</td><td>Installation</td></tr><tr><td><code>.edv</code></td><td>Editioning views</td><td>Database</td></tr><tr><td><code>.api</code></td><td>Package specification and public views</td><td>Database API</td></tr><tr><td><code>.apv</code></td><td>Base and additional views</td><td>Database</td></tr><tr><td><code>.apy</code></td><td>Package body</td><td>Business logic</td></tr><tr><td><code>.ins</code></td><td>Insert build data</td><td>Installation</td></tr><tr><td><code>.cln</code></td><td>Online update cleanup</td><td>Deployment</td></tr><tr><td><code>.ddl</code></td><td>Database structure updates</td><td>Deployment</td></tr><tr><code>.dml</code><td>Data updates</td><td>Deployment</td></tr><tr><td><code>.bsp</code></td><td>Bootstrap operations</td><td>Deployment</td></tr><tr><td><code>.xet</code></td><td>Cross-edition triggers</td><td>Deployment</td></tr></tbody></table>
+<h3>13.2 <code class="inline">.cre</code> – Create Database Objects</h3><span class="tag">Database structure</span><p>Holds deployable database object creation scripts. It can contain definitions for tables, indexes, sequences, object types and other required database objects. .cre files are used during a new installation.</p>
+<pre><button class="copy">Copy</button><code>CREATE TABLE C_UTILITY_MASTER_TAB (
+   UTILITY_ID   NUMBER NOT NULL,
+   UTILITY_NAME VARCHAR2(100),
+   UTILITY_TYPE VARCHAR2(30),
+   DESCRIPTION  VARCHAR2(2000),
+
+   CONSTRAINT C_UTILITY_MASTER_PK
+      PRIMARY KEY (UTILITY_ID)
+);</code></pre>
+<p>This is illustrative SQL, not a literal generated .cre file. Remember: .cre creates database objects; .ddl performs database structure changes during an online update.</p>
+<h3>13.3 <code class="inline">.edv</code> – Editioning Views</h3><span class="tag">Database structure</span><p>Contains editioning view definitions. Editioning views help IFS manage database object versions during online updates.</p>
+<pre><button class="copy">Copy</button><code>CREATE OR REPLACE EDITIONING VIEW C_UTILITY_MASTER AS
+SELECT
+   UTILITY_ID,
+   UTILITY_NAME,
+   UTILITY_TYPE,
+   DESCRIPTION
+FROM C_UTILITY_MASTER_TAB;</code></pre>
+<p>The actual generated SQL and editioning configuration are managed by IFS.</p>
+<h3>13.4 <code class="inline">.api</code> – Package Specification and Public Views</h3><span class="tag">Database API</span><p>Contains the deployable package specification and public views. A package specification defines which procedures, functions, constants and types are publicly declared.</p>
+<pre><button class="copy">Copy</button><code>CREATE OR REPLACE PACKAGE C_UTILITY_MASTER_API IS
+
+   PROCEDURE New__(
+      info_       OUT VARCHAR2,
+      objid_      OUT VARCHAR2,
+      objversion_ OUT VARCHAR2,
+      attr_       IN OUT VARCHAR2,
+      action_     IN VARCHAR2
+   );
+
+   PROCEDURE Modify__(
+      info_       OUT VARCHAR2,
+      objid_      IN VARCHAR2,
+      objversion_ IN OUT VARCHAR2,
+      attr_       IN OUT VARCHAR2,
+      action_     IN VARCHAR2
+   );
+
+   PROCEDURE Remove__(
+      info_       OUT VARCHAR2,
+      objid_      IN VARCHAR2,
+      objversion_ IN VARCHAR2,
+      action_     IN VARCHAR2
+   );
+
+END C_UTILITY_MASTER_API;</code></pre>
+<p>This is an illustrative package interface. The actual generated API contains release- and entity-specific declarations. .api does not mean REST API exclusively; here it is a deployable database source file.</p>
+<h3>13.5 <code class="inline">.apv</code> – Base View and Extra Views</h3><span class="tag">Database views</span><p>Holds the deployable base view and additional views.</p>
+<pre><button class="copy">Copy</button><code>CREATE OR REPLACE VIEW C_UTILITY_MASTER AS
+SELECT
+   UTILITY_ID,
+   UTILITY_NAME,
+   UTILITY_TYPE,
+   DESCRIPTION
+FROM C_UTILITY_MASTER_TAB;</code></pre>
+<p>This is simplified SQL. Additional views can also be defined using the views source model.</p>
+<h3>13.6 <code class="inline">.apy</code> – Package Body</h3><span class="tag">Business logic</span><p>Contains the deployable package body. The package body implements methods declared in the package specification.</p>
+<pre><button class="copy">Copy</button><code>CREATE OR REPLACE PACKAGE BODY C_UTILITY_MASTER_API IS
+
+   PROCEDURE Validate_Utility___ (
+      newrec_ IN C_UTILITY_MASTER_TAB%ROWTYPE
+   )
+   IS
+   BEGIN
+      IF newrec_.utility_name IS NULL THEN
+         Error_SYS.Record_General(
+            'CUtilityMaster',
+            'NAMEEMPTY: Utility name cannot be empty.'
+         );
+      END IF;
+   END Validate_Utility___;
+
+END C_UTILITY_MASTER_API;</code></pre>
+<p>This is a simplified example, not a complete implementation of the generated IFS package.</p>
+<table><thead><tr><th>.api</th><th>.apy</th></tr></thead><tbody><tr><td>Package specification</td><td>Package body</td></tr><tr><td>Declares methods</td><td>Implements methods</td></tr><tr><td>Defines public interface</td><td>Contains implementation</td></tr><tr><td>Defines exposed declarations</td><td>Contains actual logic</td></tr></tbody></table>
+<h3>13.7 <code class="inline">.ins</code> – Installation Data</h3><p>Contains data insertion scripts used during the build process. It is not the same as a normal application transaction that users create through the screen.</p>
+<pre><button class="copy">Copy</button><code>INSERT INTO C_UTILITY_MASTER_TAB (
+   UTILITY_ID,
+   UTILITY_NAME,
+   UTILITY_TYPE
+)
+VALUES (
+   1,
+   'Electricity',
+   'POWER'
+);</code></pre>
+<p>IFS uses naming suffixes for these files: LANG for most model types and SD for Search Domains.</p>
+<h3>13.8 <code class="inline">.cln</code> – Cleanup Script</h3><p>Contains code executed to clean up an online update. Typical use cases include removing obsolete temporary objects, cleaning up structures no longer needed after an update and finalizing database changes.</p>
+<pre><button class="copy">Copy</button><code>BEGIN
+   -- Cleanup obsolete database objects
+   -- after an online update.
+   NULL;
+END;
+/</code></pre>
+<h3>13.9 <code class="inline">.ddl</code> – Data Definition Language</h3><p>Contains database structure changes performed as part of an online update.</p>
+<pre><button class="copy">Copy</button><code>ALTER TABLE C_UTILITY_MASTER_TAB
+ADD ACTIVE_DB VARCHAR2(5);
+
+CREATE INDEX C_UTILITY_MASTER_IX1
+ON C_UTILITY_MASTER_TAB (UTILITY_TYPE);
+
+ALTER TABLE C_UTILITY_MASTER_TAB
+MODIFY UTILITY_NAME VARCHAR2(150);</code></pre>
+<p>DDL changes database structures.</p>
+<h3>13.10 <code class="inline">.dml</code> – Data Manipulation Language</h3><p>Contains data modifications performed during an online update.</p>
+<pre><button class="copy">Copy</button><code>UPDATE C_UTILITY_MASTER_TAB
+SET ACTIVE_DB = 'TRUE'
+WHERE ACTIVE_DB IS NULL;
+
+INSERT INTO C_UTILITY_MASTER_TAB (
+   UTILITY_ID,
+   UTILITY_NAME
+)
+VALUES (
+   2,
+   'Water'
+);
+
+DELETE FROM C_UTILITY_MASTER_TAB
+WHERE UTILITY_ID = 999;</code></pre>
+<p>DML changes stored data. DDL examples include CREATE, ALTER and DROP; DML examples include INSERT, UPDATE and DELETE.</p>
+<h3>13.11 <code class="inline">.bsp</code> – Bootstrap File</h3><p>Contains bootstrap code that must sometimes execute early during an update installation. It is intended for operations that need to happen before the normal update sequence is completed. This is an advanced deployment mechanism, not a normal place to implement entity business logic.</p>
+<h3>13.12 <code class="inline">.xet</code> – Cross Edition Trigger</h3><p>Contains cross-edition triggers used during online updates. These triggers help manage data synchronization between database editions while an online update is in progress. Do not create these triggers manually unless your update design specifically requires them.</p>
+</section>
+
+<section id="sourcefiles">
+<h2>14. Source Files Associated with an Entity</h2>
+<p>Not every file in the entity folder is generated. Some are developer-maintained source files that provide input to the code generator.</p>
+<h3>14.1 <code class="inline">.entity</code></h3><p>Defines the business object: entity name, component, layer, attributes, associations, states and code-generation properties.</p>
+<h3>14.2 <code class="inline">.plsql</code></h3><p>Contains PL/SQL business logic associated with an entity. Use it for custom methods, method overrides, method overtakes, validation logic, business calculations and entity-specific processing.</p>
+<pre><button class="copy">Copy</button><code>PROCEDURE Validate_Utility___ (
+   newrec_ IN C_UTILITY_MASTER_TAB%ROWTYPE
+)
+IS
+BEGIN
+   IF newrec_.utility_name IS NULL THEN
+      Error_SYS.Record_General(
+         'CUtilityMaster',
+         'NAMEEMPTY: Utility name is mandatory.'
+      );
+   END IF;
+END Validate_Utility___;</code></pre>
+<p>This is an illustrative source method. The generated package must contain the correct declaration and integration point.</p>
+<h3>14.3 <code class="inline">.views</code></h3><p>Defines database views and view-related metadata. It can be used for additional views, overriding views, overtaking views, additional editioning views and view column definitions where applicable.</p>
+<pre><button class="copy">Copy</button><code>VIEW C_UTILITY_MASTER_INFO IS
+SELECT
+   utility_id,
+   utility_name,
+   utility_type
+FROM c_utility_master_tab;</code></pre>
+<p>The exact views DSL syntax and view conventions should follow your component's existing files. The automatically generated base view should not be manually changed in the generated base views file. Make changes through the entity model or supported views source files.</p>
+<h3>14.4 <code class="inline">.storage</code></h3><p>Defines additional database storage objects and storage-related implementation. It can be used for additional tables, sequences, indexes, database storage objects and storage-related customizations.</p>
+<p>Do not confuse .storage with .cre: .storage is developer-maintained input; .cre is generated deployable output.</p>
+<h3>14.5 <code class="inline">.clnsource</code></h3><p>Source code for online update cleanup operations. It contributes to the generated .cln file.</p>
+<h3>14.6 <code class="inline">.ddlsource</code></h3><p>Source code for online update database structure modifications. It contributes to the generated .ddl file.</p>
+<h3>14.7 <code class="inline">.dmlsource</code></h3><p>Source code for online update data modifications. It contributes to the generated .dml file.</p>
+<h3>14.8 <code class="inline">.xetrigger</code></h3><p>Source code for cross-edition trigger definitions. It contributes to the generated .xet file.</p>
+<h3>14.9 Source vs generated files</h3>
+<table><thead><tr><th>Source file</th><th>Generated file</th><th>Responsibility</th></tr></thead><tbody><tr><td>.entity</td><td>Multiple generated files</td><td>Entity model</td></tr><tr><td>.plsql</td><td>.api, .apy</td><td>PL/SQL implementation</td></tr><tr><td>.views</td><td>.apv, .edv</td><td>Views</td></tr><tr><td>.storage</td><td>Database creation output</td><td>Storage objects</td></tr><tr><td>.clnsource</td><td>.cln</td><td>Cleanup</td></tr><tr><td>.ddlsource</td><td>.ddl</td><td>Structure changes</td></tr><tr><td>.dmlsource</td><td>.dml</td><td>Data changes</td></tr><tr><td>.xetrigger</td><td>.xet</td><td>Cross-edition triggers</td></tr></tbody></table>
+<p>Source files contribute to code generation; source files themselves are not deployed directly.</p>
+</section>
+
+<section id="layering">
+<h2>15. @Override and @Overtake – Important PL/SQL Concepts</h2>
+<p>These annotations are not entity-model attribute keywords, but they are essential for understanding how entity implementations are extended in layered development.</p>
+<h3>15.1 <code class="inline">@Override</code></h3><p>Replaces the implementation of an existing overridable method while retaining its defined method contract.</p>
+<pre><button class="copy">Copy</button><code>@Override
+PROCEDURE Validate_Utility___ (
+   newrec_ IN C_UTILITY_MASTER_TAB%ROWTYPE
+)
+IS
+BEGIN
+   -- Custom validation logic
+   NULL;
+END Validate_Utility___;</code></pre>
+<p>Use it when you need to replace the behavior of an existing method in a supported layer.</p>
+<h3>15.2 <code class="inline">@Overtake</code></h3><p>Allows a layered implementation to take control of an existing method while providing a way to invoke the previous implementation.</p>
+<pre><button class="copy">Copy</button><code>@Overtake
+PROCEDURE Some_Method___
+IS
+BEGIN
+   -- Additional logic before original method
+
+   super(Some_Method___);
+
+   -- Additional logic after original method
+END Some_Method___;</code></pre>
+<p>This is a conceptual illustration. The exact method signature and use of super must follow the target method's generated implementation.</p>
+<table><thead><tr><th>Override</th><th>Overtake</th></tr></thead><tbody><tr><td>Replaces the implementation</td><td>Extends/intercepts the implementation</td></tr><tr><td>Original method logic is not automatically retained</td><td>Previous implementation can be invoked</td></tr><tr><td>Used for replacing behavior</td><td>Used for adding logic around existing behavior</td></tr></tbody></table>
+<p>Prefer extending behavior where possible instead of unnecessarily replacing standard IFS logic.</p>
+</section>
+
+<section id="dictionary">
+<h2>16. Dictionary and Metadata Generation</h2>
+<p>IFS has a framework service called Dictionary that stores metadata about entities. It stores information about entities, attributes, database columns, views, packages, associations, relationships and other entity metadata.</p>
+<p><code class="inline">Dictionary_SYS</code> is the framework system service used to expose dictionary metadata.</p>
+<p>When an entity and its attributes are modeled, IFS generates implementation and metadata describing that entity and its attributes. That information is used by framework services such as history logging.</p>
+<div class="callout">Dictionary metadata is not a substitute for the physical table or view; it describes the application structure.</div>
+</section>
+
+<section id="projection">
+<h2>17. How Entity Model Connects to Projection and Client Files</h2>
+<p>An entity model is the server-side business-object definition. A projection exposes its functionality to clients.</p>
+<h3>17.1 Projection entity</h3><p>A projection entity connects to an entity model.</p>
+<pre><button class="copy">Copy</button><code>entity CUtilityMaster {
+   crud = Create, Read, Update, Delete;
+}</code></pre>
+<p>This is illustrative projection syntax; use the CRUD configuration supported by your release. A projection can expose selected attributes or restrict operations.</p>
+<pre><button class="copy">Copy</button><code>@Override
+entity CUtilityMaster {
+   crud = Read;
+   exclude attributes = Description;
+}</code></pre>
+<p>This example exposes read functionality and excludes the specified attribute.</p>
+<h3>17.2 Projection references</h3><p>Projection models can define references to other data sources.</p>
+<pre><button class="copy">Copy</button><code>reference UtilityRef(UtilityId)
+   to CUtilityMaster(UtilityId);</code></pre>
+<p>This allows a client to navigate related information.</p>
+<h3>17.3 Client file</h3><p>The client file defines how information is displayed to users. Common UI concepts include pages, lists, forms, tabs, commands, fields, references, search functionality and actions.</p>
+<div class="grid2"><div class="card"><h4>Header tab</h4><ul><li>Bill Number</li><li>Utility</li><li>Bill Date</li><li>Bill Month</li></ul></div><div class="card"><h4>Detail tab</h4><ul><li>Line Number</li><li>Description</li><li>Quantity</li><li>Amount</li></ul></div></div>
+<p>The entity model defines data and business behavior, while projection and client files define exposure and presentation.</p>
+</section>
+
+<section id="example">
+<h2>18. Complete Practical Example – Utility Management</h2>
+<p>Create three entities: <code class="inline">CUtilityMaster</code>, <code class="inline">CUtilityBillEntry</code> and <code class="inline">CUtilityBillLine</code>.</p>
+<h3>18.1 Utility Master</h3>
+<pre><button class="copy">Copy</button><code>entityname CUtilityMaster;
+component  CUTIL;
+layer      Cust;
+
+codegenproperties {
+   TitleText "Utility Master";
+}
+
+attributes {
+   key UtilityId NUMBER KMI-L;
+
+   public UtilityName TEXT(100) A-IUL {
+      LabelText "Utility Name";
+   }
+
+   public UtilityType TEXT(30) A-IUL {
+      LabelText "Utility Type";
+   }
+
+   public Description TEXT(2000) A-IUL {
+      LabelText "Description";
+   }
+
+   public Active TEXT(5) A-IUL {
+      LabelText "Active";
+   }
+}</code></pre>
+<p>Explanation: entityname defines the entity; component identifies its component; layer specifies the development layer; codegenproperties defines generation configuration; attributes contains fields; key defines the primary key; public defines attributes visible to other entities.</p>
+<h3>18.2 Utility Bill Entry</h3>
+<pre><button class="copy">Copy</button><code>entityname CUtilityBillEntry;
+component  CUTIL;
+layer      Cust;
+
+codegenproperties {
+   TitleText "Utility Bill Entry";
+}
+
+attributes {
+   key BillNo NUMBER KMI-L;
+
+   public UtilityId NUMBER A-IUL;
+
+   public BillDate DATE A-IUL;
+
+   public BillMonth TEXT(6) A-IUL;
+
+   public TotalAmount NUMBER A-IUL;
+
+   public Description TEXT(2000) A-IUL;
+}</code></pre>
+<p>This entity contains the bill header. The utility reference can be modeled between UtilityId and CUtilityMaster.</p>
+<h3>18.3 Utility Bill Line</h3>
+<pre><button class="copy">Copy</button><code>entityname CUtilityBillLine;
+component  CUTIL;
+layer      Cust;
+
+codegenproperties {
+   TitleText "Utility Bill Line";
+}
+
+attributes {
+   parentkey BillNo NUMBER PMI-L;
+
+   key LineNo NUMBER KMI-L;
+
+   public Description TEXT(2000) A-IUL;
+
+   public Quantity NUMBER A-IUL;
+
+   public UnitPrice NUMBER A-IUL;
+
+   public Amount NUMBER A-IUL;
+}</code></pre>
+<p>This entity contains bill details. The parent key connects the detail record to its header.</p>
+<div class="callout warn">These examples demonstrate model structure and attribute concepts. They are not a guarantee of a complete, deployable three-entity implementation. Before generating code, add and validate the appropriate parent association, reference associations, attribute flags and any required entity properties in your Developer Studio release.</div>
+</section>
+
+<section id="workflow">
+<h2>19. Entity Model Development Process in IFS Developer Studio</h2>
+<ol><li><strong>Create the entity model:</strong> create a new entity model in the appropriate component and layer.</li><li><strong>Define the entity:</strong> specify entity name, component and layer.</li><li><strong>Add attributes:</strong> add keys, parent keys, public and private attributes with appropriate data types.</li><li><strong>Define associations:</strong> add parent associations, references, dependencies or based-on relationships.</li><li><strong>Define states:</strong> add state machines when the business object requires a lifecycle.</li><li><strong>Set code-generation properties:</strong> configure entity, attribute and association properties.</li><li><strong>Validate the model:</strong> check syntax, relationships, attribute definitions and generation warnings.</li><li><strong>Generate code:</strong> run the appropriate model code-generation process in Developer Studio.</li><li><strong>Review generated files:</strong> inspect .cre, .api, .apv, .apy and other generated output.</li><li><strong>Deploy and test:</strong> deploy through the supported IFS build and delivery process, then verify database objects and functionality.</li></ol>
+</section>
+
+<section id="mistakes">
+<h2>20. Common Mistakes While Working with Entity Models</h2>
+<table><thead><tr><th>Problem</th><th>Possible reason</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Entity generation fails</td><td>Invalid model syntax</td><td>Entity declarations and attribute definitions</td></tr>
+<tr><td>Primary key error</td><td>Missing or invalid key</td><td>key and parentkey</td></tr>
+<tr><td>Reference validation fails</td><td>Incorrect association</td><td>Referenced entity and key attributes</td></tr>
+<tr><td>Child entity cannot be created</td><td>Incorrect parent association</td><td>Parent keys and association definition</td></tr>
+<tr><td>Duplicate record error</td><td>Incorrect primary key design</td><td>Composite primary key</td></tr>
+<tr><td>Package compilation fails</td><td>Invalid PL/SQL implementation</td><td>.plsql and generated package</td></tr>
+<tr><td>View compilation fails</td><td>Invalid view source</td><td>.views</td></tr>
+<tr><td>Entity not visible through API</td><td>Projection/service exposure configuration</td><td>Projection and entity service settings</td></tr>
+<tr><td>State transition fails</td><td>Incorrect transition or condition</td><td>State machine and PL/SQL methods</td></tr>
+<tr><td>Changes are not reflected</td><td>Code generation/deployment not completed</td><td>Generated files and delivery</td></tr>
+<tr><td>Online update fails</td><td>Incorrect update scripts</td><td>.ddl, .dml, .cln and .xet</td></tr>
+</tbody></table>
+</section>
+
+<section id="bestpractices">
+<h2>21. Important Best Practices</h2>
+<ol><li>Never modify standard Core files directly for customization work.</li><li>Use the correct component and layer.</li><li>Choose primary keys carefully before creating dependent entities.</li><li>Use parent associations for genuine master-detail relationships.</li><li>Use references for foreign-key relationships.</li><li>Avoid unnecessary duplicate attributes.</li><li>Use meaningful attribute names.</li><li>Use appropriate data types and lengths.</li><li>Avoid changing generated files manually.</li><li>Keep business logic in the appropriate PL/SQL source methods.</li><li>Validate entity models before generating code.</li><li>Review generated views and packages after generation.</li><li>Understand the impact of changes on existing records before modifying keys or data types.</li><li>Consider row-level security and entity exposure when developing APIs.</li><li>Test both entity CRUD operations and state transitions.</li></ol>
+</section>
+
+<section id="references">
+<h2>22. Official IFS Documentation – Further Reading</h2>
+<p>Use the official IFS Technical Documentation portal and search for these topics:</p>
+<div class="card">
+<p><strong>IFS Technical Documentation</strong> · <a href="https://docs.ifs.com/" target="_blank" rel="noopener">Open docs.ifs.com ↗</a></p>
+<ul><li>Entity – Introduction and modeling</li><li>Attributes – Keys, properties and data types</li><li>Associations – Relationships and validations</li><li>State Machine – States and transitions</li><li>Generalizations – Entity inheritance</li><li>Model Files</li><li>Code Generator and Generated Files</li><li>Views File</li><li>Dictionary</li><li>Projection Entity</li><li>Entity Services APIs</li><li>Development Quick Guide</li></ul>
+</div>
+<div class="callout warn">Version note: Documentation may include newer IFS Cloud releases. If your target environment is IFS Cloud 24R1, verify release-specific syntax and code-generation behavior against your actual target version.</div>
+</section>
+
+<section id="quiz">
+<h2>23. Knowledge Check</h2>
+<p>Test your understanding. Select one answer for each question and submit to see your score and explanations.</p>
+<div id="quizContainer"></div>
+<button class="iconbtn" id="submitQuiz" style="background:var(--blue);color:white;border-color:var(--blue);padding:10px 16px">Submit answers</button>
+<button class="iconbtn" id="retryQuiz" style="display:none;margin-left:8px">Try again</button>
+<div class="quizresult" id="quizResult" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Recommended Study Sequence</h2>
+<ol><li>Entity model syntax and attribute flags.</li><li>Parent keys, composite keys and associations.</li><li>Derived attributes and reference validation.</li><li>State machines and generated methods.</li><li>Code-generation properties.</li><li>.plsql, .views and .storage source files.</li><li>Generated .cre, .api, .apv and .apy files.</li><li>Projection entities and OData exposure.</li><li>Layering, override and overtake.</li><li>Deployment, online updates and editioning.</li></ol>
+<div class="callout good"><strong>Practical learning recommendation:</strong> Create a simple entity, generate its code and compare the .entity, .api, .apy, .apv and .cre files. This makes the relationship between the model and generated implementation much easier to understand.</div>
+</section>
+
+<footer>
+<strong>IFS Cloud Entity Model – Complete Technical Guide</strong><br>
+Learning reference for entity modeling, layered customization, Developer Studio and generated database files.<br>
+Technical examples marked illustrative or conceptual must be validated against the target IFS release before deployment.
+</footer>
+
+<section id="layers-customization">
+<h2>24. Layering and Customization Entity Models</h2>
+<p>IFS Cloud uses layers to separate standard application implementation from customer-specific extensions. A customization should normally be implemented in the supported customer layer, not by editing generated Base/Core files.</p>
+<h3>24.1 Base, Core and Cust – what is the difference?</h3>
+<table><thead><tr><th>Layer / term</th><th>Meaning</th><th>Developer guidance</th></tr></thead><tbody>
+<tr><td>Base</td><td>Template-generated source derived from the model and code-generation templates.</td><td>Do not edit generated Base source. Change the model or supported higher-layer source.</td></tr>
+<tr><td>Core</td><td>Standard IFS application implementation maintained by IFS R&amp;D.</td><td>Do not modify standard Core files in a customer solution.</td></tr>
+<tr><td>Cust</td><td>Customer customization layer.</td><td>Place customer-specific model and source changes in the Cust files.</td></tr>
+<tr><td>Ext / other layers</td><td>Other extension layers may exist depending on the solution and project setup.</td><td>Follow the project's configured layer hierarchy and naming conventions.</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>Key rule:</strong> Base source files are generated from the model and changes made directly to generated Base files are overwritten during the next code generation. Layered source files are included in code generation when they follow the naming and coding standards.</div>
+<h3>24.2 Where are model files and source files stored?</h3>
+<pre><button class="copy">Copy</button><code>&lt;component&gt;/model/&lt;component&gt;/
+&lt;component&gt;/source/&lt;component&gt;/database/</code></pre>
+<p>Model files are stored under the component's <code class="inline">model</code> folder. Code/source files are stored under <code class="inline">source/&lt;component&gt;/database</code>.</p>
+<h3>24.3 File naming convention for Cust</h3>
+<p>The customization layer uses the <code class="inline">-Cust</code> suffix. The same base name before the first hyphen ties the model and source files together across layers.</p>
+<table><thead><tr><th>Purpose</th><th>Core example</th><th>Customization example</th></tr></thead><tbody>
+<tr><td>Entity model</td><td><code>model/COMPONENT/Sample.entity</code></td><td><code>model/COMPONENT/Sample -Cust.entity</code></td></tr>
+<tr><td>PL/SQL source</td><td><code>source/COMPONENT/database/Sample.plsql</code></td><td><code>source/COMPONENT/database/Sample -Cust.plsql</code></td></tr>
+<tr><td>Views source</td><td><code>source/COMPONENT/database/Sample.views</code></td><td><code>source/COMPONENT/database/Sample -Cust.views</code></td></tr>
+<tr><td>Storage source</td><td><code>source/COMPONENT/database/Sample.storage</code></td><td><code>source/COMPONENT/database/Sample -Cust.storage</code></td></tr>
+</tbody></table>
+<p>Example: if the Core entity is <code class="inline">Sample.entity</code>, the customer model extension is <code class="inline">Sample -Cust.entity</code>. Keep the base name consistent so the code generator can combine the layers.</p>
+<h3>24.4 What can a customization entity file change?</h3>
+<p>IFS documentation explicitly lists these supported model-level customization activities:</p>
+<ul><li>Add new attributes.</li><li>Add new associations.</li><li>Add new states.</li><li>Change Core attributes.</li><li>Change Core associations.</li><li>Change Core states.</li></ul>
+<p>This is different from editing the generated table, package or base view manually. A model change is made in the layered entity model and then processed through code generation.</p>
+<h3>24.5 Example – extending a standard entity</h3>
+<p>Assume a standard entity already exists and the requirement is to add a customer-specific reference number. The conceptual customization is made in the Cust entity model, not by adding a column manually to the generated table.</p>
+<pre><button class="copy">Copy</button><code>// Conceptual illustration only – validate exact model syntax
+// against the target release and the existing Cust model.
+
+// Sample -Cust.entity
+// Add the customer-specific attribute in the
+// customization entity model using the model editor.
+
+attributes {
+   public CustomerReference TEXT(50) A-IUL;
+}</code></pre>
+<div class="callout">The snippet illustrates the intent, not a universal paste-ready extension grammar. In a layered entity, use the Developer Studio model editor and the existing model's conventions; do not duplicate the full Core entity declaration into the Cust file.</div>
+</section>
+
+<section id="custom-files">
+<h2>25. Customizable Source Files – What Each File Allows You to Change</h2>
+<p>IFS source files are divided into model files and code files. Model files define Entity, Enumeration, Utility and Search Domain models. Code files add or change business logic, views and database objects. The source files are inputs to code generation; they are not deployed directly.</p>
+<table><thead><tr><th>Customization source file</th><th>What you can do</th><th>Generated / deployable result</th></tr></thead><tbody>
+<tr><td><code>.entity</code></td><td>Add/change entity attributes, associations and states; configure model behavior and code generation.</td><td>Contributes to generated table, views and package structures.</td></tr>
+<tr><td><code>.plsql</code></td><td>Add methods; override Base/Core methods; overtake Base/Core methods where supported.</td><td><code>.api</code> and <code>.apy</code></td></tr>
+<tr><td><code>.views</code></td><td>Add views; override/overtake Base/Core views; add/override/overtake editioning views; add materialized views; change view and attribute metadata.</td><td><code>.apv</code> and, for editioning views, <code>.edv</code></td></tr>
+<tr><td><code>.storage</code></td><td>Overtake storage objects; add sequences, extra indexes and additional tables.</td><td>Deployable database object scripts, commonly represented in generated creation output.</td></tr>
+<tr><td><code>.clnsource</code></td><td>Add cleanup code to run in the clean stage after an update.</td><td><code>.cln</code></td></tr>
+<tr><td><code>.ddlsource</code></td><td>Add controlled Oracle DDL statements for schema changes during updates.</td><td><code>.ddl</code> (and related generated update artifacts depending on generator/version)</td></tr>
+<tr><td><code>.dmlsource</code></td><td>Add controlled DML for data changes during updates.</td><td><code>.dml</code> (and related generated update artifacts depending on generator/version)</td></tr>
+<tr><td><code>.xetrigger</code></td><td>Define cross-edition triggers used to synchronize data between editions during online updates.</td><td><code>.xet</code></td></tr>
+</tbody></table>
+<h3>25.1 Customization .plsql – business logic changes</h3>
+<p>The PL/SQL source file contains business logic and is processed by the code generator into deployable package specification/body files. A customization PL/SQL file can:</p>
+<ul><li>Add new methods for customer-specific logic.</li><li>Override methods from Base.</li><li>Overtake methods from Base, when necessary.</li><li>Override methods from Core.</li><li>Overtake methods from Core, when necessary.</li></ul>
+<p>Prefer a new method or a supported override where it meets the requirement. Overtake should be used carefully because it wraps or intercepts existing behavior and can make future upgrades harder.</p>
+<pre><button class="copy">Copy</button><code>// Illustrative method in Sample -Cust.plsql
+PROCEDURE Validate_Customer_Reference___ (
+   newrec_ IN sample_tab%ROWTYPE )
+IS
+BEGIN
+   IF newrec_.customer_reference IS NULL THEN
+      Error_SYS.Record_General(
+         'Sample',
+         'CUSTREFREQ: Customer reference is required.'
+      );
+   END IF;
+END Validate_Customer_Reference___;</code></pre>
+<p>This is an illustrative PL/SQL method body. The method must be integrated using the valid method declaration, method protection and invocation pattern for the entity and release.</p>
+<h3>25.2 Customization .views – view changes</h3>
+<p>A <code class="inline">.views</code> file contains view definitions and view/attribute properties. It is not directly deployable; code generation produces the deployable view files.</p>
+<p>In a customization views file, you can:</p>
+<ul><li>Add new views.</li><li>Override all views from Core and Base layers.</li><li>Overtake all views from Core and Base layers.</li><li>Add new editioning views.</li><li>Override or overtake editioning views from Core and Base layers.</li><li>Add new materialized views.</li></ul>
+<p>View-level properties include items such as Prompt and Objversion. Attribute-level properties include Flags, Datatype, Enumeration, Prompt and Ref. In a views file, use <code class="inline">STRING</code> for text data types rather than the entity-model spelling <code class="inline">TEXT</code>.</p>
+<pre><button class="copy">Copy</button><code>// Illustrative view definition – adapt to your model
+VIEW C_UTILITY_MASTER_INFO IS
+   Prompt = 'Utility Master Information'
+   Utility_Name.Datatype = 'STRING(100)'
+   Utility_Name.Prompt = 'Utility Name'
+SELECT
+   utility_id   utility_id,
+   utility_name utility_name,
+   utility_type utility_type
+FROM c_utility_master_tab;</code></pre>
+<div class="callout warn"><strong>Do not edit the generated Base views file.</strong> The Base views file is expected to be completely generated. Put supported view changes in the appropriate layered <code class="inline">.views</code> source file. Consider Row Level Security whenever creating or changing views.</div>
+<h3>25.3 Customization .storage – database objects</h3>
+<p>The storage file is used for overtaking storage objects and adding sequences, extra indexes and additional tables. It is the source-level place for supported storage customizations; the generated database creation file is output from code generation.</p>
+<p>Typical reasons to use it:</p><ul><li>A custom supporting table is needed.</li><li>An additional sequence is needed.</li><li>An extra index is required for a query/access pattern.</li><li>An existing supported storage object needs to be overtaken in a higher layer.</li></ul>
+<p>Do not create a duplicate table or index blindly. Check existing entity storage, naming, editioning and deployment requirements first. Use the Storage File documentation for the exact declaration syntax in your release.</p>
+<h3>25.4 Customization .clnsource – post-update cleanup</h3>
+<p>Use this source when an online update requires cleanup after the new system is running—for example, removal of an obsolete temporary object after the migration is complete. Cleanup timing matters: do not remove an object while the new code still depends on it.</p>
+<h3>25.5 Customization .ddlsource – schema changes during online updates</h3>
+<p>Used to generate Oracle DDL statements for update-time schema changes. IFS documentation shows a code-registration wrapper pattern:</p>
+<pre><button class="copy">Copy</button><code>@CodeRegistration &lt;CODE_REGISTRATION_IDENTIFIER&gt;
+DECLARE
+BEGIN
+   -- DDL database statements
+END;</code></pre>
+<p>Important constraints: use only approved EBR-compliant framework methods in this context; do not hard-code real table (RTB) names inside DDLSOURCE logic. Resolve edition-aware names through the framework. DDL scripts are not a general license to make intrusive changes to live tables.</p>
+<h3>25.6 Customization .dmlsource – data migration/update logic</h3>
+<p>Used to generate Oracle DML for data changes during an update. The documented wrapper pattern is:</p>
+<pre><button class="copy">Copy</button><code>@CodeRegistration &lt;CODE_REGISTRATION_IDENTIFIER&gt;
+DECLARE
+BEGIN
+   -- DML database statements
+END;</code></pre>
+<p>Use edition-aware migration patterns. Do not casually update columns used by the current edition, delete live data without a strategy, or insert rows without considering editioning. For large data changes, use chunked updates to avoid long-running locks.</p>
+<h3>25.7 Customization .xetrigger – cross-edition triggers</h3>
+<p>Cross-edition triggers are used during online upgrades to propagate changes between old and new editions while both editions may be active. They are an advanced online-update mechanism; create them only when the migration design requires them and follow the release-specific XETRIGGER rules.</p>
+</section>
+
+<section id="entity-advanced">
+<h2>26. Advanced Entity Model Concepts Often Missed</h2>
+<h3>26.1 Data validity</h3>
+<p>Data validity concerns whether values and records are valid for the entity and its business rules. It includes mandatory data, valid ranges/formats, reference correctness and lifecycle constraints. Model-level validity and PL/SQL validation complement database constraints; they are not interchangeable.</p>
+<ul><li>Primary-key uniqueness is a database identity rule.</li><li>Reference validation ensures a referenced record is valid according to the association.</li><li>Business validation checks domain rules, such as a bill amount being positive.</li><li>State validation controls whether an operation is allowed in the current lifecycle state.</li></ul>
+<h3>26.2 Row Level Security (RLS)</h3>
+<p>Row Level Security controls which individual records a user is allowed to view or manipulate, based on access grants, business roles and configured security rules. It is not the same as projection CRUD grants: CRUD controls operations, while row-level security restricts which rows are accessible.</p>
+<div class="callout warn">When adding or overriding views, consider whether the expected row-level security behavior is preserved. An additional view that bypasses the intended security path can expose data unintentionally. RLS should be designed and tested at the relevant storage/view access points.</div>
+<h3>26.3 Attribute metadata in the views file</h3>
+<p>The entity model is the source for model attributes. The generated Base views file contains column definitions for model attributes and the base view definition. Do not hand-edit this generated file. In a custom views file, properties can be set at the column level or at a specific view-attribute level.</p>
+<table><thead><tr><th>Property</th><th>Meaning</th><th>Scope</th></tr></thead><tbody><tr><td>Flags</td><td>Metadata flags for the attribute</td><td>Column or view attribute</td></tr><tr><td>Datatype</td><td>Data type/format exposed by the view</td><td>Column or view attribute</td></tr><tr><td>Enumeration</td><td>Enumeration used for a list of values</td><td>View attribute</td></tr><tr><td>Prompt</td><td>Display label/prompt</td><td>View or attribute</td></tr><tr><td>Ref</td><td>Reference to an attribute in another entity</td><td>View attribute</td></tr></tbody></table>
+<h3>26.4 Public vs private views</h3>
+<p>IFS view files distinguish public and private view definitions. Public views are deployed first. If a public/base view depends on another view, make sure that dependency is defined in the correct public section and appears earlier in the deployment dependency chain.</p>
+<h3>26.5 Editioning views</h3>
+<p>Editioning views are used by application business logic to facilitate online upgrades. They are generated into <code class="inline">.edv</code> and deployed before <code class="inline">.apv</code> and <code class="inline">.api</code>. Avoid API calls inside editioning views because of this deployment order.</p>
+<h3>26.6 Materialized views</h3>
+<p>Materialized views can be defined in a views file. IFS generates deployment handling to support online update behavior; because materialized views are not editionable in the same way as ordinary views, the generated implementation can use an edition-specific materialized view table and a stable synonym. Avoid dropping/recreating a live materialized view without following the documented online-update pattern.</p>
+<h3>26.7 Generalization discriminator</h3>
+<p>Generalization models represent specialized entity types sharing a common base model. A discriminator such as <code class="inline">ROW_TYPE</code> identifies the specific derived type in the shared-table design. This is different from a normal parent-child relationship.</p>
+<h3>26.8 Entity model vs Enumeration, Utility and Dbchange models</h3>
+<table><thead><tr><th>Model file</th><th>Purpose</th></tr></thead><tbody><tr><td><code>.entity</code></td><td>Models a business object/entity and its attributes, associations and states.</td></tr><tr><td><code>.enumeration</code></td><td>Models a fixed list of values; customization can add values/subsets or change supported Core values/subsets.</td></tr><tr><td><code>.utility</code></td><td>Models utility packages rather than entity table-backed business objects.</td></tr><tr><td><code>.dbchange</code></td><td>Groups database-change scripts (CLNSOURCE, DDLSOURCE, DMLSOURCE, XETRIGGER) not suitably located on an entity or utility, e.g. after a model is obsolete.</td></tr></tbody></table>
+</section>
+
+<section id="online-update">
+<h2>27. Online Update Files – Lifecycle and Safety</h2>
+<p>Online-update source files are not ordinary runtime business logic files. They are controlled migration/update scripts with execution timing and editioning constraints.</p>
+<table><thead><tr><th>Source file</th><th>When / why it is used</th><th>Key caution</th></tr></thead><tbody>
+<tr><td><code>.ddlsource</code></td><td>Schema definition changes, such as adding a column during an update.</td><td>Avoid intrusive changes to objects/columns actively used by the running system; use EBR-safe framework methods and dynamic table-name resolution.</td></tr>
+<tr><td><code>.dmlsource</code></td><td>Data transformation, initialization or correction during an update.</td><td>Use an editioning strategy; avoid changing current-edition data in unsafe ways; use chunk updates for large tables.</td></tr>
+<tr><td><code>.clnsource</code></td><td>Cleanup stage after the new system is up and running.</td><td>Remove only objects that are no longer needed by the new application.</td></tr>
+<tr><td><code>.xetrigger</code></td><td>Synchronize data between editions during an online upgrade.</td><td>Ensure trigger behavior is correct during coexistence of editions.</td></tr>
+</tbody></table>
+<h3>27.1 Typical high-level update sequence</h3>
+<div class="flow"><div class="flowbox"><strong>Prepare / generate</strong><br><span class="muted">Source files are processed by the code generator</span></div><div class="arrow">↓</div><div class="flowbox"><strong>Schema and edition preparation</strong><br><span class="muted">DDL and edition-aware structures</span></div><div class="arrow">↓</div><div class="flowbox"><strong>Data migration / synchronization</strong><br><span class="muted">DML and cross-edition trigger handling as required</span></div><div class="arrow">↓</div><div class="flowbox"><strong>New application edition active</strong></div><div class="arrow">↓</div><div class="flowbox"><strong>Cleanup stage</strong><br><span class="muted">CLNSOURCE removes obsolete objects when safe</span></div></div>
+<p>This is a conceptual lifecycle; exact stage order and script execution are controlled by the IFS delivery/install framework and the target release.</p>
+</section>
+
+<section id="change-matrix">
+<h2>28. What Changes Can Be Done? – Practical Decision Matrix</h2>
+<table><thead><tr><th>Requirement</th><th>Correct starting point</th><th>Do not do this</th></tr></thead><tbody>
+<tr><td>Add a field to an entity</td><td>Customization <code>.entity</code> model</td><td>Manually ALTER the generated table as a permanent customization</td></tr>
+<tr><td>Add a relationship to another entity</td><td>Customization <code>.entity</code> association</td><td>Only add a database FK and omit model metadata</td></tr>
+<tr><td>Add a new lifecycle state/event</td><td>Customization <code>.entity</code> state model</td><td>Hard-code state values in unrelated client logic</td></tr>
+<tr><td>Add validation or business calculation</td><td>Customization <code>.plsql</code> or supported model logic</td><td>Edit generated <code>.apy</code> directly</td></tr>
+<tr><td>Add an extra read/reporting view</td><td>Customization <code>.views</code></td><td>Edit generated <code>.apv</code> directly</td></tr>
+<tr><td>Change a supported view definition</td><td>Customization <code>.views</code> override/overtake</td><td>Patch the database view manually and leave source unchanged</td></tr>
+<tr><td>Add index / sequence / supporting table</td><td>Customization <code>.storage</code> where supported</td><td>Create untracked objects manually in the database</td></tr>
+<tr><td>Transform existing data during delivery</td><td><code>.dmlsource</code> with approved EBR-safe approach</td><td>Run an ad-hoc update against live data without migration design</td></tr>
+<tr><td>Add a column or structural change for an online update</td><td><code>.ddlsource</code> with EBR-safe approach</td><td>Use intrusive DDL against objects used by the active edition</td></tr>
+<tr><td>Remove obsolete objects after update</td><td><code>.clnsource</code></td><td>Drop an object before new code no longer needs it</td></tr>
+<tr><td>Synchronize old/new edition data</td><td><code>.xetrigger</code> when required</td><td>Use a normal trigger without understanding EBR implications</td></tr>
+<tr><td>Expose entity to UI/API</td><td>Projection and permission configuration</td><td>Assume entity generation automatically creates a complete client page</td></tr>
+<tr><td>Restrict which rows users can access</td><td>Row Level Security and relevant access-control design</td><td>Rely only on hiding a field or page control</td></tr>
+</tbody></table>
+<h3>28.1 Before you change a Core entity</h3>
+<ol><li>Identify the exact Core entity and its current model.</li><li>Check whether the required extension is supported in the Cust model/source layer.</li><li>Check downstream references, projections, client pages, reports and integrations.</li><li>Use the correct layered filename and component.</li><li>Generate code and inspect the generated differences.</li><li>Build and test in a development environment before delivery.</li><li>Test upgrades and data migration behavior, not just fresh installation.</li></ol>
+</section>
+
+<section id="corrections">
+<h2>29. Important Clarifications and Corrections to Earlier Examples</h2>
+<ul>
+<li><strong>Generated files are conditional:</strong> not every entity produces every extension listed in the guide. The actual outputs depend on model type, template, code-generator version, target version and source files.</li>
+<li><strong>Base files are generated:</strong> do not edit generated Base source files. Put supported changes in the model or higher-layer source files.</li>
+<li><strong>.api vs .apy vs .apv:</strong> <code class="inline">.api</code> contains deployable package specification and public views; <code class="inline">.apy</code> contains package body; <code class="inline">.apv</code> contains base and additional views. Editioning views are generated into <code class="inline">.edv</code>.</li>
+<li><strong>.storage is a source file:</strong> it is used for supported storage-object extensions such as extra indexes, sequences and additional tables. It is not the same thing as generated <code class="inline">.cre</code>.</li>
+<li><strong>Attribute flags are positional:</strong> do not infer a flag's meaning from a few examples or manually invent combinations. Confirm the exact flag semantics in the documentation and generated model for your release.</li>
+<li><strong>Examples are not universal copy/paste templates:</strong> snippets marked illustrative or conceptual must be adapted to the entity's generated signatures, naming and target release.</li>
+<li><strong>Online update scripts need special care:</strong> DDLSOURCE, DMLSOURCE, CLNSOURCE and XETRIGGER are governed by EBR and deployment rules. They are not substitutes for ordinary runtime PL/SQL.</li>
+</ul>
+<h3>Official documentation links</h3>
+<ul>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/090_source_code_file/model_files/" target="_blank" rel="noopener">Model Files – IFS 24R1</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/090_source_code_file/" target="_blank" rel="noopener">Source Code Files – IFS 24R1</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/090_source_code_file/plsql_files/" target="_blank" rel="noopener">PL/SQL File – IFS 24R1</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/090_source_code_file/views_files/" target="_blank" rel="noopener">Views File – IFS 24R1</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/090_source_code_file/storage_files/" target="_blank" rel="noopener">Storage File – IFS 24R1</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/100_code_generation/" target="_blank" rel="noopener">Code Generation – IFS 24R1</a></li>
+<li><a href="https://docs.ifs.com/techdocs/24r1/060_development/027_base_server_dev/007_concepts/250_online_upgrades/" target="_blank" rel="noopener">Database Scripts for Online Updates – IFS 24R1</a></li>
+</ul>
+<p>Some URLs may redirect or differ depending on the documentation portal's current release structure. Use the release selector in the official IFS documentation if a page is moved.</p>
+</section>
+
+</main>
+</div>
+<script>
+const quizData=[
+{q:"Which keyword defines the primary key of an entity?",o:["public","key","private","parentkey"],a:1,e:"The key keyword defines an attribute that participates in the entity's primary key."},
+{q:"Which file contains the deployable PL/SQL package body?",o:[".api",".apv",".apy",".cre"],a:2,e:".apy contains the deployable package body, while .api contains package specifications and public views."},
+{q:"Which association is appropriate for a bill header and its dependent bill lines?",o:["Reference","Based On","Parent Association","Dependency"],a:2,e:"A parent association represents the master-detail relationship."},
+{q:"Which generated file contains online update data modifications?",o:[".ddl",".dml",".cre",".edv"],a:1,e:".dml contains data manipulation operations during an online update."},
+{q:"Which attribute type inherits a key from its parent entity?",o:["key","public","private","parentkey"],a:3,e:"parentkey identifies inherited parent-key attributes."},
+{q:"Which method is the main state transition engine?",o:["Finite_State_Machine___","New__","Remove__","Modify__"],a:0,e:"Finite_State_Machine___ manages state machine transitions."}
+];
+const qc=document.getElementById('quizContainer');
+function renderQuiz(){qc.innerHTML='';quizData.forEach((q,i)=>{const d=document.createElement('div');d.className='quizq';d.innerHTML=`<strong>${i+1}. ${q.q}</strong>`+q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')+`<div class="explain" id="exp${i}" hidden></div>`;qc.appendChild(d)});}
+renderQuiz();
+document.getElementById('submitQuiz').addEventListener('click',()=>{let score=0;quizData.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);const exp=document.getElementById(`exp${i}`);if(selected&&Number(selected.value)===q.a)score++;exp.hidden=false;exp.style.marginTop='10px';exp.innerHTML=(selected&&Number(selected.value)===q.a?'✓ Correct. ':'✕ Correct answer: '+q.o[q.a]+'. ')+q.e;});document.getElementById('quizResult').textContent=`Your score: ${score} / ${quizData.length}`;document.getElementById('retryQuiz').style.display='inline-block';});
+document.getElementById('retryQuiz').addEventListener('click',()=>{renderQuiz();document.getElementById('quizResult').textContent='';document.getElementById('retryQuiz').style.display='none';});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.parentElement.querySelector('code').innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200)}catch(e){btn.textContent='Select code';}}));
+document.getElementById('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('sidebar').classList.remove('open')));
+const search=document.getElementById('searchInput');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('main section').forEach(s=>{const match=!q||s.innerText.toLowerCase().includes(q);s.style.display=match?'':'none';});document.querySelectorAll('#nav a').forEach(a=>{const s=document.querySelector(a.getAttribute('href'));a.style.display=(!q||s?.innerText.toLowerCase().includes(q))?'':'none';});});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();}});
+window.addEventListener('scroll',()=>{const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;document.getElementById('progressBar').style.width=(max?d.scrollTop/max*100:0)+'%';});
+const sections=[...document.querySelectorAll('main section[id]')];const navLinks=[...document.querySelectorAll('#nav a')];
+const obs=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

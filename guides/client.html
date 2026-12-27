@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Complete IFS Cloud Client File development guide">
+<title>IFS Cloud Client File — Complete Development Guide</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#637083;--line:#e3e8f0;--accent:#2459a6;--accent2:#eaf1fb;--code:#111827;--shadow:0 8px 28px rgba(20,35,60,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.topbar{height:64px;position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.brand{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand-mark{background:#183f78;color:white;border-radius:9px;padding:5px 9px;font-size:12px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.top-actions button,.mobile-menu{border:1px solid var(--line);background:white;color:var(--text);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:600}
+.layout{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;padding:26px}
+.sidebar{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.sidebar h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px}
+.search{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;margin-bottom:14px}
+.toc{display:flex;flex-direction:column;gap:3px}
+.toc a{font-size:12.5px;color:#45546b;padding:5px 8px;border-radius:7px;line-height:1.4}
+.toc a:hover,.toc a.active{background:var(--accent2);color:var(--accent);text-decoration:none}
+.toc .toc-l2{padding-left:17px;font-size:11.5px}
+.content{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:38px 48px;box-shadow:var(--shadow)}
+.hero{margin:-38px -48px 34px;padding:52px 48px 42px;background:linear-gradient(135deg,#102f59,#2459a6 60%,#4778b6);color:white;border-radius:18px 18px 0 0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;opacity:.78}
+.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.12;max-width:850px;margin:16px 0}
+.hero p{font-size:16px;color:#e5edf9;max-width:760px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-meta span{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);padding:5px 10px;border-radius:999px;font-size:12px}
+h2{font-size:25px;line-height:1.3;margin:42px 0 15px;padding-bottom:9px;border-bottom:1px solid var(--line);color:#183f78}
+h3{font-size:19px;margin:28px 0 10px;color:#214e83}
+h4{font-size:16px;margin:22px 0 8px}
+p{margin:10px 0}
+.prose{color:#344258}
+.callout{padding:13px 16px;background:#fff8e8;border-left:4px solid #e4a32d;border-radius:8px;color:#5c481d}
+.bullet,.numbered{margin:5px 0 5px 14px;color:#344258}
+pre{position:relative;background:var(--code);color:#e5edf7;border-radius:11px;padding:19px 18px;overflow:auto;margin:14px 0 20px;line-height:1.55}
+pre code{font:12.5px/1.6 "Cascadia Code",Consolas,monospace;white-space:pre}
+.copy{position:absolute;right:9px;top:9px;background:#263449;color:#e7edf5;border:1px solid #43516a;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:11px}
+.table-wrap{overflow-x:auto;margin:15px 0 20px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:440px}
+th{background:#eaf1fb;color:#183f78;text-align:left;font-weight:700}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td code{background:#eef2f7;padding:2px 4px;border-radius:4px;font:12px Consolas,monospace}
+.footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:12px}
+.mobile-menu{display:none}
+@media(max-width:950px){.layout{grid-template-columns:1fr;padding:14px}.sidebar{position:relative;top:auto;max-height:320px}.content{padding:26px 22px}.hero{margin:-26px -22px 28px;padding:38px 22px}.mobile-menu{display:inline-block}}
+@media(max-width:560px){.topbar{padding:0 12px}.brand{font-size:13px}.top-actions button{padding:7px 9px;font-size:11px}.layout{padding:9px}.content{padding:20px 15px}.hero{margin:-20px -15px 24px;padding:32px 15px}h2{font-size:22px}}
+@media print{.topbar,.sidebar,.copy{display:none!important}.layout{display:block;padding:0}.content{border:0;box-shadow:none;padding:0}.hero{border-radius:0;print-color-adjust:exact}pre{white-space:pre-wrap;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="brand"><span class="brand-mark">IFS</span> Client File Development Guide</div>
+  <div class="top-actions">
+    <button onclick="window.print()">Print / Save PDF</button>
+    <button onclick="document.getElementById('guide-search').focus()">Search topics</button>
+  </div>
+</nav>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Contents</h2>
+    <input id="guide-search" class="search" type="search" placeholder="Filter sections..." aria-label="Filter sections">
+    <nav class="toc" id="toc"><a class="toc-l1" href="#1-1-what-is-a-client-file">1.1 What is a Client File?</a><a class="toc-l1" href="#1-2-relationship-between-entity-projection-and-client">1.2 Relationship between Entity, Projection and Client</a><a class="toc-l2" href="#example">Example</a><a class="toc-l1" href="#1-3-client-file-extension-and-location">1.3 Client File Extension and Location</a><a class="toc-l1" href="#1-4-client-file-vs-projection-file">1.4 Client File vs Projection File</a><a class="toc-l1" href="#2-1-generated-file-cpi">2.1 Generated File – `.cpi`</a><a class="toc-l2" href="#generation-flow">Generation flow</a><a class="toc-l1" href="#2-2-should-you-manually-modify-the-generated-cpi-file">2.2 Should You Manually Modify the Generated `.cpi` File?</a><a class="toc-l1" href="#2-3-other-files-associated-with-client-development">2.3 Other Files Associated with Client Development</a><a class="toc-l1" href="#3-1-general-syntax">3.1 General Syntax</a><a class="toc-l1" href="#3-2-explanation-of-important-keywords">3.2 Explanation of Important Keywords</a><a class="toc-l1" href="#3-3-client">3.3 `client`</a><a class="toc-l1" href="#3-4-component">3.4 `component`</a><a class="toc-l1" href="#3-5-layer">3.5 `layer`</a><a class="toc-l1" href="#3-6-projection">3.6 `projection`</a><a class="toc-l1" href="#4-1-what-is-navigator">4.1 What is Navigator?</a><a class="toc-l1" href="#4-2-basic-syntax">4.2 Basic Syntax</a><a class="toc-l2" href="#explanation">Explanation</a><a class="toc-l1" href="#4-3-multiple-navigator-entries">4.3 Multiple Navigator Entries</a><a class="toc-l1" href="#4-4-navigator-entry-vs-page">4.4 Navigator Entry vs Page</a><a class="toc-l1" href="#5-1-what-is-a-page">5.1 What is a Page?</a><a class="toc-l1" href="#5-2-basic-syntax">5.2 Basic Syntax</a><a class="toc-l1" href="#5-3-page-with-an-entity-set">5.3 Page with an Entity Set</a><a class="toc-l1" href="#5-4-page-without-an-entity-set">5.4 Page Without an Entity Set</a><a class="toc-l1" href="#5-5-important-page-properties">5.5 Important Page Properties</a><a class="toc-l2" href="#example-2">Example</a><a class="toc-l1" href="#6-1-what-is-arrange">6.1 What is `arrange`?</a><a class="toc-l2" href="#syntax">Syntax</a><a class="toc-l2" href="#example-3">Example</a><a class="toc-l1" href="#6-2-multiple-components">6.2 Multiple Components</a><a class="toc-l1" href="#7-1-what-is-a-selector">7.1 What is a Selector?</a><a class="toc-l1" href="#7-2-basic-syntax">7.2 Basic Syntax</a><a class="toc-l1" href="#7-3-selector-with-multiple-attributes">7.3 Selector with Multiple Attributes</a><a class="toc-l1" href="#7-4-static-keyword">7.4 Static Keyword</a><a class="toc-l1" href="#7-5-selector-and-group-relationship">7.5 Selector and Group Relationship</a><a class="toc-l1" href="#8-1-what-is-a-group">8.1 What is a Group?</a><a class="toc-l1" href="#8-2-basic-syntax">8.2 Basic Syntax</a><a class="toc-l1" href="#8-3-explanation-of-keywords">8.3 Explanation of Keywords</a><a class="toc-l1" href="#8-4-multiple-groups">8.4 Multiple Groups</a><a class="toc-l1" href="#8-5-read-only-and-editable-fields">8.5 Read-only and Editable Fields</a><a class="toc-l1" href="#9-1-what-is-a-list">9.1 What is a List?</a><a class="toc-l1" href="#9-2-basic-syntax">9.2 Basic Syntax</a><a class="toc-l1" href="#9-3-list-with-multiple-fields">9.3 List with Multiple Fields</a><a class="toc-l1" href="#9-4-list-views">9.4 List Views</a><a class="toc-l1" href="#9-5-list-vs-group">9.5 List vs Group</a><a class="toc-l1" href="#10-1-what-is-a-command">10.1 What is a Command?</a><a class="toc-l1" href="#10-2-basic-syntax">10.2 Basic Syntax</a><a class="toc-l1" href="#10-3-command-with-a-message">10.3 Command with a Message</a><a class="toc-l1" href="#10-4-command-at-page-level">10.4 Command at Page Level</a><a class="toc-l1" href="#10-5-command-at-list-level">10.5 Command at List Level</a><a class="toc-l1" href="#10-6-important-command-concepts">10.6 Important Command Concepts</a><a class="toc-l1" href="#10-7-command-execution-and-server-calls">10.7 Command Execution and Server Calls</a><a class="toc-l1" href="#11-1-what-is-a-dialog">11.1 What is a Dialog?</a><a class="toc-l1" href="#11-2-basic-structure">11.2 Basic Structure</a><a class="toc-l1" href="#11-3-dialog-with-a-group">11.3 Dialog with a Group</a><a class="toc-l1" href="#11-4-when-to-use-dialogs">11.4 When to Use Dialogs</a><a class="toc-l1" href="#12-1-what-is-an-assistant">12.1 What is an Assistant?</a><a class="toc-l1" href="#12-2-basic-assistant-syntax">12.2 Basic Assistant Syntax</a><a class="toc-l1" href="#12-3-assistant-keywords">12.3 Assistant Keywords</a><a class="toc-l1" href="#12-4-assistant-lifecycle">12.4 Assistant Lifecycle</a><a class="toc-l1" href="#12-5-assistant-commands">12.5 Assistant Commands</a><a class="toc-l1" href="#13-1-what-is-a-field">13.1 What is a Field?</a><a class="toc-l1" href="#13-2-field-syntax">13.2 Field Syntax</a><a class="toc-l1" href="#13-3-field-properties">13.3 Field Properties</a><a class="toc-l1" href="#13-4-common-field-data-types">13.4 Common Field Data Types</a><a class="toc-l1" href="#14-1-what-is-lov">14.1 What is LOV?</a><a class="toc-l1" href="#14-2-lov-syntax">14.2 LOV Syntax</a><a class="toc-l1" href="#14-3-lov-with-a-custom-selector">14.3 LOV with a Custom Selector</a><a class="toc-l1" href="#14-4-lov-vs-reference">14.4 LOV vs Reference</a><a class="toc-l1" href="#15-1-what-is-an-enumeration">15.1 What is an Enumeration?</a><a class="toc-l1" href="#15-2-status-indicators">15.2 Status Indicators</a><a class="toc-l1" href="#15-3-boolean-control">15.3 Boolean Control</a><a class="toc-l1" href="#16-1-progress-field">16.1 Progress Field</a><a class="toc-l1" href="#16-2-radio-button">16.2 Radio Button</a><a class="toc-l1" href="#16-3-toast-notification">16.3 Toast Notification</a><a class="toc-l1" href="#16-4-calendar">16.4 Calendar</a><a class="toc-l1" href="#16-5-file-selector">16.5 File Selector</a><a class="toc-l1" href="#17-1-variables">17.1 Variables</a><a class="toc-l1" href="#17-2-assignment">17.2 Assignment</a><a class="toc-l1" href="#17-3-conditions">17.3 Conditions</a><a class="toc-l1" href="#17-4-function-calls">17.4 Function Calls</a><a class="toc-l1" href="#17-5-action-calls">17.5 Action Calls</a><a class="toc-l1" href="#17-6-navigation">17.6 Navigation</a><a class="toc-l1" href="#17-7-refresh">17.7 Refresh</a><a class="toc-l1" href="#18-1-what-is-a-fragment">18.1 What is a Fragment?</a><a class="toc-l1" href="#18-2-creating-a-fragment">18.2 Creating a Fragment</a><a class="toc-l1" href="#18-3-including-a-fragment">18.3 Including a Fragment</a><a class="toc-l1" href="#18-4-what-can-be-included-in-a-fragment">18.4 What Can Be Included in a Fragment?</a><a class="toc-l1" href="#18-5-example">18.5 Example</a><a class="toc-l1" href="#18-6-important-fragment-rules">18.6 Important Fragment Rules</a><a class="toc-l1" href="#19-1-core-vs-cust">19.1 Core vs Cust</a><a class="toc-l1" href="#19-2-creating-a-custom-client">19.2 Creating a Custom Client</a><a class="toc-l1" href="#19-3-override">19.3 `@Override`</a><a class="toc-l1" href="#19-4-overtake">19.4 `@Overtake`</a><a class="toc-l1" href="#19-5-important-difference">19.5 Important Difference</a><a class="toc-l1" href="#19-6-important-rule-for-commands">19.6 Important Rule for Commands</a><a class="toc-l1" href="#19-7-adding-new-components">19.7 Adding New Components</a><a class="toc-l1" href="#19-8-what-happens-during-deployment">19.8 What Happens During Deployment?</a><a class="toc-l1" href="#21-1-entity-set-binding">21.1 Entity Set Binding</a><a class="toc-l1" href="#21-2-entity-binding">21.2 Entity Binding</a><a class="toc-l1" href="#21-3-master-detail-relationship">21.3 Master-Detail Relationship</a><a class="toc-l1" href="#21-4-virtual-attributes">21.4 Virtual Attributes</a><a class="toc-l1" href="#21-5-functions-vs-actions-in-client-commands">21.5 Functions vs Actions in Client Commands</a><a class="toc-l1" href="#21-6-variables-and-temporary-data">21.6 Variables and Temporary Data</a><a class="toc-l1" href="#21-7-dynamic-visibility">21.7 Dynamic Visibility</a><a class="toc-l1" href="#21-8-dynamic-enablement">21.8 Dynamic Enablement</a><a class="toc-l1" href="#21-9-search-filtering-and-sorting">21.9 Search, Filtering and Sorting</a><a class="toc-l1" href="#21-10-charts-and-data-visualization">21.10 Charts and Data Visualization</a><a class="toc-l1" href="#21-11-singleton">21.11 Singleton</a><a class="toc-l1" href="#21-12-markdown-text">21.12 Markdown Text</a><a class="toc-l1" href="#22-1-expected-file-structure">22.1 Expected File Structure</a><a class="toc-l1" href="#22-2-projection-requirements">22.2 Projection Requirements</a><a class="toc-l1" href="#22-3-client-model">22.3 Client Model</a><a class="toc-l1" href="#22-4-what-happens-when-the-user-opens-the-page">22.4 What Happens When the User Opens the Page?</a><a class="toc-l1" href="#23-1-creating-the-client">23.1 Creating the Client</a><a class="toc-l1" href="#23-2-editing-the-client">23.2 Editing the Client</a><a class="toc-l1" href="#23-3-generate-code">23.3 Generate Code</a><a class="toc-l1" href="#23-4-generated-file">23.4 Generated File</a><a class="toc-l1" href="#23-5-deployment">23.5 Deployment</a><a class="toc-l1" href="#23-6-generation-reference">23.6 Generation Reference</a><a class="toc-l1" href="#24-1-troubleshooting-checklist">24.1 Troubleshooting Checklist</a><a class="toc-l1" href="#24-2-important-debugging-technique">24.2 Important Debugging Technique</a><a class="toc-l2" href="#1-keep-the-client-and-projection-separate">1. Keep the Client and Projection Separate</a><a class="toc-l2" href="#2-use-fragments-for-reusable-components">2. Use Fragments for Reusable Components</a><a class="toc-l2" href="#3-avoid-excessive-server-calls">3. Avoid Excessive Server Calls</a><a class="toc-l2" href="#4-use-proper-naming-conventions">4. Use Proper Naming Conventions</a><a class="toc-l2" href="#5-use-customization-instead-of-changing-core">5. Use Customization Instead of Changing Core</a><a class="toc-l2" href="#6-validate-projection-dependencies">6. Validate Projection Dependencies</a><a class="toc-l2" href="#7-handle-business-validation-on-the-server">7. Handle Business Validation on the Server</a><a class="toc-l2" href="#8-consider-performance">8. Consider Performance</a><a class="toc-l2" href="#9-test-customizations-after-updates">9. Test Customizations After Updates</a><a class="toc-l1" href="#30-expanded">30. Expanded Architecture and File Lifecycle</a><a class="toc-l1" href="#31-expanded">31. Customization File Types and Changes</a><a class="toc-l1" href="#32-expanded">32. Header and Structural Keywords</a><a class="toc-l1" href="#33-expanded">33. Command Language Keywords</a><a class="toc-l1" href="#34-expanded">34. Control Properties and Advanced UI Syntax</a><a class="toc-l1" href="#35-expanded">35. Specialized Controls and Patterns</a><a class="toc-l1" href="#36-expanded">36. Version Matrix and Syntax Catalogue</a><a class="toc-l1" href="#37-expanded">37. End-to-End Customization Example</a><a class="toc-l1" href="#38-expanded">38. Official References and Accuracy Notes</a></nav>
+  </aside>
+  <main class="content" id="content">
+    <header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>Complete IFS Cloud Client File (.client) Development Guide – Expanded Edition</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">IFS Cloud – Aurena / IFS Developer Studio</p>
+<p class="prose">Technical Reference &amp; Practical Examples</p>
+<p class="prose">This guide covers the Client Model (<code>.client</code>) in IFS Cloud, including its syntax, keywords, properties, UI components, functionality, relationships with projection files, generated files, customization techniques, and practical development examples.</p>
+<p class="prose">The objective is to help you understand not just how to write a client file, but also why each keyword is used, where it is used, how it works, and how to implement it in a real IFS Cloud application.</p>
+<p class="prose">The examples primarily follow the IFS Cloud Aurena development model. Some syntax and available properties can differ between IFS Cloud releases, so validate the examples against the target version in Developer Studio.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>1. Introduction to Client Files</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="1-1-what-is-a-client-file">1.1 What is a Client File?</h2>
+<p class="prose">A Client File is a model file with the .client extension used to define the user interface of an IFS Cloud Web application.</p>
+<p class="prose">It describes how information is displayed to users and how users interact with the application.</p>
+<p class="prose">A client file defines:</p>
+<div class="bullet">• Pages and their layouts.</div>
+<div class="bullet">• Lists and tables.</div>
+<div class="bullet">• Groups and fields.</div>
+<div class="bullet">• Commands and buttons.</div>
+<div class="bullet">• Dialogs and assistant screens.</div>
+<div class="bullet">• Navigation entries.</div>
+<div class="bullet">• Data bindings.</div>
+<div class="bullet">• Actions and functions exposed by projections.</div>
+<div class="bullet">• Search, filtering, sorting and presentation behavior.</div>
+<div class="bullet">• User interaction and navigation between pages.</div>
+<p class="prose">In simple terms:</p>
+<p class="prose">The Entity Model defines the business data, the Projection File exposes the data and operations, and the Client File defines how users interact with that data.</p>
+<h2 id="1-2-relationship-between-entity-projection-and-client">1.2 Relationship between Entity, Projection and Client</h2>
+<p class="prose">Entity Model (.entity)</p>
+<p class="prose">Defines database-related business entities, attributes, keys and relationships.</p>
+<p class="prose">↓</p>
+<p class="prose">Projection Model (.projection)</p>
+<p class="prose">Exposes entities, entity sets, enumerations, actions, functions and other services through the API.</p>
+<p class="prose">↓</p>
+<p class="prose">Client Model (.client)</p>
+<p class="prose">Defines pages, lists, fields, dialogs, commands and navigation.</p>
+<p class="prose">↓</p>
+<p class="prose">IFS Cloud Web UI (Aurena)</p>
+<p class="prose">The final screens and interactions displayed to the user.</p>
+<h3 id="example">Example</h3>
+<p class="prose">Suppose you are developing a Utility Bill Entry screen.</p>
+<div class="numbered">Entity Model: Defines CUtilityBillEntry and its attributes.</div>
+<div class="numbered">Projection: Exposes CUtilityBillEntry through CUtilityBillHandling.</div>
+<div class="numbered">Client: Creates the Utility Bill Entry page, list, fields, buttons and commands.</div>
+<div class="numbered">Aurena: Displays the final Utility Bill Entry screen.</div>
+<h2 id="1-3-client-file-extension-and-location">1.3 Client File Extension and Location</h2>
+<div class="table-wrap"><table><tr><th>Property</th><th>Description</th></tr><tr><td>Extension</td><td>.client</td></tr><tr><td>Model type</td><td>Client Model</td></tr><tr><td>Development tool</td><td>IFS Developer Studio</td></tr><tr><td>UI framework</td><td>IFS Cloud Web / Aurena</td></tr><tr><td>Generated deployment file</td><td>.cpi</td></tr><tr><td>Database package</td><td>&lt;CLIENT_NAME&gt;_CPI</td></tr><tr><td>Typical project location</td><td>Component&#x27;s Client folder</td></tr></table></div>
+<p class="prose">Example:</p>
+<pre><code>MyComponent/
+    Client/
+        CUtilityBillHandling.client</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="1-4-client-file-vs-projection-file">1.4 Client File vs Projection File</h2>
+<div class="table-wrap"><table><tr><th>Client File</th><th>Projection File</th></tr><tr><td>Defines user interface</td><td>Defines service/API exposure</td></tr><tr><td>Contains pages</td><td>Contains entities and entity sets</td></tr><tr><td>Contains lists</td><td>Defines data sources</td></tr><tr><td>Contains groups</td><td>Defines data attributes</td></tr><tr><td>Contains commands</td><td>Exposes actions and functions</td></tr><tr><td>Defines navigation</td><td>Defines API endpoints</td></tr><tr><td>Generates .cpi</td><td>Generates .svc</td></tr></table></div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>2. Files Generated from a Client File</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">One of the most important things to understand is what happens when you generate code from a .client file.</p>
+<h2 id="2-1-generated-file-cpi">2.1 Generated File – <code>.cpi</code></h2>
+<p class="prose">When you generate code from:</p>
+<pre><code>CUtilityBillHandling.client</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">IFS Developer Studio generates:</p>
+<pre><code>CUtilityBillHandling.cpi</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The generated .cpi file represents the client model in the format used for deployment.</p>
+<p class="prose">The corresponding database package follows this naming convention:</p>
+<pre><code>C_UTILITY_BILL_HANDLING_CPI</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The exact package name depends on the client model name and the naming conventions applied by IFS.</p>
+<h3 id="generation-flow">Generation flow</h3>
+<p class="prose">Source file: CUtilityBillHandling.client</p>
+<p class="prose">↓ Generate Code</p>
+<p class="prose">Generated file: CUtilityBillHandling.cpi</p>
+<p class="prose">↓ Build and deployment</p>
+<p class="prose">Database deployment object: C_UTILITY_BILL_HANDLING_CPI</p>
+<p class="prose">↓</p>
+<p class="prose">Final application: IFS Cloud Web / Aurena UI</p>
+<h2 id="2-2-should-you-manually-modify-the-generated-cpi-file">2.2 Should You Manually Modify the Generated <code>.cpi</code> File?</h2>
+<p class="prose">No. The .cpi file is generated from the .client model.</p>
+<p class="prose">You should modify the original .client file and regenerate the code.</p>
+<p class="prose">Generated files are normally stored in the Developer Studio gen directory, outside the workspace, and should not be edited or committed as source files.</p>
+<h2 id="2-3-other-files-associated-with-client-development">2.3 Other Files Associated with Client Development</h2>
+<div class="table-wrap"><table><tr><th>File</th><th>Purpose</th></tr><tr><td>.client</td><td>Main UI model</td></tr><tr><td>.cpi</td><td>Generated client deployment representation</td></tr><tr><td>.projection</td><td>Exposes the service and data contract</td></tr><tr><td>.svc</td><td>Generated projection deployment representation</td></tr><tr><td>.fragment</td><td>Reusable UI model sections</td></tr><tr><td>.entity</td><td>Defines business entity models</td></tr><tr><td>.plsql</td><td>Entity and business logic implementation</td></tr><tr><td>.plsvc</td><td>Projection service implementation, where applicable</td></tr></table></div>
+<p class="callout">Important: Not every associated file is generated by the client file itself. They are separate source models or implementation files that work together to create the application.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>3. Basic Structure of a Client File</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">A newly created client file contains basic sections for defining the navigation entries, pages, commands and visual components.</p>
+<h2 id="3-1-general-syntax">3.1 General Syntax</h2>
+<pre><code>client CUtilityBillHandling;
+component MYCOMP;
+layer Cust;
+
+projection CUtilityBillHandling;
+
+navigator {
+   entry CUtilityBillEntryNav {
+      label = &quot;Utility Bill Entry&quot;;
+      page CUtilityBillEntryPage;
+   }
+}
+
+page CUtilityBillEntryPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The example illustrates the overall structure. The entity set and projection must exist and the exact declarations must match their definitions.</p>
+<h2 id="3-2-explanation-of-important-keywords">3.2 Explanation of Important Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th><th>Purpose</th></tr><tr><td>client</td><td>Client model declaration</td><td>Defines the client model name</td></tr><tr><td>component</td><td>Component name</td><td>Identifies the IFS component</td></tr><tr><td>layer</td><td>Model layer</td><td>Identifies Core, Cust or another applicable layer</td></tr><tr><td>projection</td><td>Projection reference</td><td>Connects the client to its data source</td></tr><tr><td>navigator</td><td>Navigation container</td><td>Defines application navigation</td></tr><tr><td>entry</td><td>Navigator entry</td><td>Creates an application menu entry</td></tr><tr><td>page</td><td>Page declaration</td><td>Creates a UI page</td></tr><tr><td>using</td><td>Data source association</td><td>Associates a page with an entity set</td></tr><tr><td>label</td><td>Display text</td><td>Defines text shown in the UI</td></tr><tr><td>include fragment</td><td>Fragment inclusion</td><td>Reuses shared model definitions</td></tr></table></div>
+<h2 id="3-3-client">3.3 <code>client</code></h2>
+<p class="prose">Meaning: Declares the client model.</p>
+<p class="prose">Syntax:</p>
+<pre><code>client &lt;ClientName&gt;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>client CUtilityBillHandling;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The name identifies the client model and is used when generating the .cpi file.</p>
+<h2 id="3-4-component">3.4 <code>component</code></h2>
+<p class="prose">Meaning: Specifies the IFS component to which the model belongs.</p>
+<p class="prose">Syntax:</p>
+<pre><code>component &lt;ComponentName&gt;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>component CUST;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The component determines where the model belongs in the IFS application structure.</p>
+<h2 id="3-5-layer">3.5 <code>layer</code></h2>
+<p class="prose">Meaning: Specifies the application layer in which the model is defined.</p>
+<p class="prose">Syntax:</p>
+<pre><code>layer &lt;LayerName&gt;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Common examples:</p>
+<pre><code>layer Core;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<pre><code>layer Cust;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<div class="bullet">• Core: Original IFS application layer.</div>
+<div class="bullet">• Cust: Customer customization layer.</div>
+<p class="prose">When creating a customization of an existing client, the customization model should use Cust.</p>
+<h2 id="3-6-projection">3.6 <code>projection</code></h2>
+<p class="prose">Meaning: Associates the client model with a projection.</p>
+<p class="prose">Syntax:</p>
+<pre><code>projection &lt;ProjectionName&gt;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>projection CUtilityBillHandling;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is particularly important when the client name and projection name are different.</p>
+<p class="prose">For example:</p>
+<pre><code>client CUtilityBillEntry;
+component CUST;
+layer Cust;
+
+projection CUtilityBillHandling;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Here:</p>
+<div class="bullet">• Client: CUtilityBillEntry</div>
+<div class="bullet">• Projection: CUtilityBillHandling</div>
+<p class="prose">The client uses the projection&#x27;s exposed entities, entity sets, actions and functions.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>4. Navigator – Creating Application Menu Entries</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="4-1-what-is-navigator">4.1 What is Navigator?</h2>
+<p class="prose">Navigator defines the navigation entries through which users access application pages.</p>
+<p class="prose">For example, suppose you create these screens:</p>
+<div class="bullet">• Utility Bill Entry</div>
+<div class="bullet">• Utility Bill Overview</div>
+<div class="bullet">• Utility Bill Analysis</div>
+<div class="bullet">• Utility Master</div>
+<p class="prose">You can expose them through navigator entries.</p>
+<h2 id="4-2-basic-syntax">4.2 Basic Syntax</h2>
+<pre><code>navigator {
+   entry UtilityBillEntryNav {
+      label = &quot;Utility Bill Entry&quot;;
+      page CUtilityBillEntryPage;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="explanation">Explanation</h3>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Purpose</th></tr><tr><td>navigator</td><td>Starts the navigator definition</td></tr><tr><td>entry</td><td>Creates a navigation entry</td></tr><tr><td>label</td><td>Defines the displayed entry name</td></tr><tr><td>page</td><td>Identifies the page to open</td></tr></table></div>
+<h2 id="4-3-multiple-navigator-entries">4.3 Multiple Navigator Entries</h2>
+<pre><code>navigator {
+   entry UtilityBillEntryNav {
+      label = &quot;Utility Bill Entry&quot;;
+      page CUtilityBillEntryPage;
+   }
+
+   entry UtilityBillOverviewNav {
+      label = &quot;Utility Bill Overview&quot;;
+      page CUtilityBillOverviewPage;
+   }
+
+   entry UtilityMasterNav {
+      label = &quot;Utility Master&quot;;
+      page CUtilityMasterPage;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This creates three separate navigation entries.</p>
+<h2 id="4-4-navigator-entry-vs-page">4.4 Navigator Entry vs Page</h2>
+<p class="prose">These two concepts are different.</p>
+<div class="table-wrap"><table><tr><th>Navigator Entry</th><th>Page</th></tr><tr><td>Provides access to a screen</td><td>Defines the actual screen</td></tr><tr><td>Appears in navigation</td><td>Appears in the main UI area</td></tr><tr><td>Refers to a page</td><td>Contains UI components</td></tr><tr><td>Used for navigation</td><td>Used for displaying information</td></tr></table></div>
+<p class="prose">A page does not necessarily need its own navigator entry. It can also be opened through commands and navigation from other pages.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>5. Page – Creating Screens</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="5-1-what-is-a-page">5.1 What is a Page?</h2>
+<p class="prose">A Page is the primary container used to display application content.</p>
+<p class="prose">It can contain:</p>
+<div class="bullet">• Lists</div>
+<div class="bullet">• Groups</div>
+<div class="bullet">• Selectors</div>
+<div class="bullet">• Commands</div>
+<div class="bullet">• Dialog triggers</div>
+<div class="bullet">• Other supported visual controls</div>
+<p class="prose">A page can be connected to an entity set or can be created without directly specifying a data source.</p>
+<h2 id="5-2-basic-syntax">5.2 Basic Syntax</h2>
+<pre><code>page &lt;PageName&gt; {
+   label = &quot;Page Label&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>page CUtilityBillOverviewPage {
+   label = &quot;Utility Bill Overview&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="5-3-page-with-an-entity-set">5.3 Page with an Entity Set</h2>
+<pre><code>page CUtilityBillEntryPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Here:</p>
+<div class="bullet">• page: Defines the page.</div>
+<div class="bullet">• CUtilityBillEntryPage: Page identifier.</div>
+<div class="bullet">• using: Connects the page to a data source.</div>
+<div class="bullet">• CUtilityBillEntrySet: Entity set exposed by the projection.</div>
+<div class="bullet">• label: Defines the page heading.</div>
+<h2 id="5-4-page-without-an-entity-set">5.4 Page Without an Entity Set</h2>
+<pre><code>page CUtilityDashboardPage {
+   label = &quot;Utility Dashboard&quot;;
+
+   group UtilitySummaryGroup;
+   list UtilityBillList;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is useful when the page contains components with their own data sources.</p>
+<h2 id="5-5-important-page-properties">5.5 Important Page Properties</h2>
+<p class="prose">The exact available properties depend on the page type and IFS release.</p>
+<div class="table-wrap"><table><tr><th>Property / Declaration</th><th>Purpose</th></tr><tr><td>label</td><td>Page display name</td></tr><tr><td>description</td><td>Provides explanatory text</td></tr><tr><td>selector</td><td>Adds a record selector</td></tr><tr><td>group</td><td>Adds a group</td></tr><tr><td>list</td><td>Adds a list</td></tr><tr><td>arrange</td><td>Defines component layout</td></tr><tr><td>command</td><td>Associates commands</td></tr><tr><td>visible</td><td>Controls visibility</td></tr><tr><td>enabled</td><td>Controls availability</td></tr><tr><td>init command</td><td>Performs initialization logic where supported</td></tr></table></div>
+<h3 id="example-2">Example</h3>
+<pre><code>page CUtilityBillEntryPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+
+   selector UtilityBillSelector;
+   group UtilityBillHeaderGroup;
+   list UtilityBillLineList;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This page uses a selector, a group and a list.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>6. Arrange – Controlling Page Layout</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="6-1-what-is-arrange">6.1 What is <code>arrange</code>?</h2>
+<p class="prose">The arrange declaration controls the organization of visual components on a page.</p>
+<p class="prose">Instead of simply placing all components together, you can define how they should be arranged.</p>
+<h3 id="syntax">Syntax</h3>
+<pre><code>arrange {
+   group GeneralGroup;
+   list DetailsList;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="example-3">Example</h3>
+<pre><code>page CUtilityBillEntryPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+
+   arrange {
+      group UtilityBillHeaderGroup;
+      list UtilityBillLineList;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This organizes the header group and line list in the page layout.</p>
+<h2 id="6-2-multiple-components">6.2 Multiple Components</h2>
+<pre><code>page CUtilityDashboardPage {
+   label = &quot;Utility Dashboard&quot;;
+
+   arrange {
+      group SummaryGroup;
+      list PendingBillsList;
+      list ApprovedBillsList;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">When to use: When designing pages that contain multiple independent sections.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>7. Selector – Selecting Records</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="7-1-what-is-a-selector">7.1 What is a Selector?</h2>
+<p class="prose">A Selector allows users to select one record from a collection of records.</p>
+<p class="prose">For example, suppose the Utility Bill Entry page contains multiple bills.</p>
+<p class="prose">The selector allows the user to select a Bill No. The associated group can then display the details of the selected bill.</p>
+<h2 id="7-2-basic-syntax">7.2 Basic Syntax</h2>
+<pre><code>selector &lt;SelectorName&gt; for &lt;EntityName&gt; {
+   static &lt;AttributeName&gt;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>selector UtilityBillSelector for CUtilityBillEntry {
+   static BillNo;
+   static BillDate;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The selector uses the entity and exposes selected attributes for the record selection interface.</p>
+<h2 id="7-3-selector-with-multiple-attributes">7.3 Selector with Multiple Attributes</h2>
+<pre><code>selector EmployeeSelector for EmployeeInfo {
+   static Company;
+   static EmployeeId;
+   static Name;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is useful when the user needs to identify a particular employee from multiple records.</p>
+<h2 id="7-4-static-keyword">7.4 Static Keyword</h2>
+<p class="prose">static identifies an attribute to be displayed as a static selector item.</p>
+<p class="prose">Example:</p>
+<pre><code>selector UtilitySelector for CUtilityMaster {
+   static UtilityId;
+   static UtilityName;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The attributes must be available in the corresponding projection entity.</p>
+<h2 id="7-5-selector-and-group-relationship">7.5 Selector and Group Relationship</h2>
+<pre><code>page CUtilityBillPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+
+   selector UtilityBillSelector;
+   group UtilityBillHeaderGroup;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The selector and group are separate UI components. A group can be associated with a selector to display the selected record.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>8. Group – Displaying Record Details</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="8-1-what-is-a-group">8.1 What is a Group?</h2>
+<p class="prose">A Group is used to display attributes belonging to a particular record.</p>
+<p class="prose">For example, a Utility Bill Header Group can display:</p>
+<div class="bullet">• Bill No</div>
+<div class="bullet">• Bill Date</div>
+<div class="bullet">• Utility ID</div>
+<div class="bullet">• Supplier</div>
+<div class="bullet">• Bill Month</div>
+<div class="bullet">• Total Amount</div>
+<div class="bullet">• Status</div>
+<h2 id="8-2-basic-syntax">8.2 Basic Syntax</h2>
+<pre><code>group &lt;GroupName&gt; for &lt;EntityName&gt; {
+   field &lt;AttributeName&gt;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>group UtilityBillHeaderGroup for CUtilityBillEntry {
+   label = &quot;Bill Header&quot;;
+
+   field BillNo;
+   field BillDate;
+   field BillMonth;
+   field UtilityId;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="8-3-explanation-of-keywords">8.3 Explanation of Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>group</td><td>Defines a group component</td></tr><tr><td>for</td><td>Specifies the entity used by the group</td></tr><tr><td>field</td><td>Adds an attribute to the group</td></tr><tr><td>label</td><td>Defines the group&#x27;s display name</td></tr></table></div>
+<h2 id="8-4-multiple-groups">8.4 Multiple Groups</h2>
+<pre><code>group UtilityBillHeaderGroup for CUtilityBillEntry {
+   label = &quot;Bill Details&quot;;
+
+   field BillNo;
+   field BillDate;
+   field BillMonth;
+}
+
+group UtilityBillAmountGroup for CUtilityBillEntry {
+   label = &quot;Amount Details&quot;;
+
+   field NetAmount;
+   field TaxAmount;
+   field TotalAmount;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This separates bill details and amount details into two groups.</p>
+<h2 id="8-5-read-only-and-editable-fields">8.5 Read-only and Editable Fields</h2>
+<p class="prose">The ability to edit a field depends on the attribute definition, projection exposure, permissions, business logic and the control&#x27;s configuration.</p>
+<p class="prose">Do not assume that displaying a field automatically makes it editable.</p>
+<p class="prose">For example, an attribute can be exposed as read-only by its projection definition. The client cannot override that server-side restriction.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>9. List – Displaying Multiple Records</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="9-1-what-is-a-list">9.1 What is a List?</h2>
+<p class="prose">A List displays multiple records in a tabular or other supported list presentation.</p>
+<p class="prose">For example, the Utility Bill Entry page may have multiple bill lines.</p>
+<p class="prose">A list can display:</p>
+<div class="bullet">• Part No</div>
+<div class="bullet">• Description</div>
+<div class="bullet">• Quantity</div>
+<div class="bullet">• Unit Price</div>
+<div class="bullet">• Tax Amount</div>
+<div class="bullet">• Total Amount</div>
+<h2 id="9-2-basic-syntax">9.2 Basic Syntax</h2>
+<pre><code>list &lt;ListName&gt; for &lt;EntityName&gt; {
+   field &lt;AttributeName&gt;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>list UtilityBillLineList for CUtilityBillLine {
+   label = &quot;Utility Bill Lines&quot;;
+
+   field LineNo;
+   field Description;
+   field Quantity;
+   field UnitPrice;
+   field TotalAmount;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="9-3-list-with-multiple-fields">9.3 List with Multiple Fields</h2>
+<pre><code>list EmployeeList for EmployeeInfo {
+   label = &quot;Employee Information&quot;;
+
+   field Company;
+   field EmployeeId;
+   field Name;
+   field Department;
+   field Position;
+   field EmploymentStatus;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="9-4-list-views">9.4 List Views</h2>
+<p class="prose">IFS Cloud lists support different ways of presenting information.</p>
+<div class="table-wrap"><table><tr><th>View</th><th>Purpose</th></tr><tr><td>List View</td><td>Displays records in a list format</td></tr><tr><td>Table View</td><td>Displays data in rows and columns</td></tr><tr><td>Card View</td><td>Displays records in a card-style layout</td></tr></table></div>
+<p class="prose">The list also supports different editing modes.</p>
+<div class="table-wrap"><table><tr><th>Editing mode</th><th>Purpose</th></tr><tr><td>singleCellEdit</td><td>Edit individual cells</td></tr><tr><td>singleRowEdit</td><td>Edit one row at a time</td></tr><tr><td>multiRowEdit</td><td>Edit multiple rows</td></tr></table></div>
+<p class="prose">The default editing mode and available modes depend on the list configuration.</p>
+<h2 id="9-5-list-vs-group">9.5 List vs Group</h2>
+<div class="table-wrap"><table><tr><th>Group</th><th>List</th></tr><tr><td>Displays one record&#x27;s details</td><td>Displays multiple records</td></tr><tr><td>Usually used for headers</td><td>Usually used for line items</td></tr><tr><td>Displays fields in a form-like layout</td><td>Displays columns and rows</td></tr><tr><td>Can work with a selector</td><td>Commonly works with an entity set or collection</td></tr></table></div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>10. Commands – Adding Buttons and Business Operations</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="10-1-what-is-a-command">10.1 What is a Command?</h2>
+<p class="prose">A Command is a script defined in the client model.</p>
+<p class="prose">It is commonly displayed as a button or menu item.</p>
+<p class="prose">For example:</p>
+<div class="bullet">• Calculate Amount</div>
+<div class="bullet">• Approve Bill</div>
+<div class="bullet">• Cancel Bill</div>
+<div class="bullet">• Create Invoice</div>
+<div class="bullet">• Refresh Data</div>
+<div class="bullet">• Navigate to Details</div>
+<p class="prose">A command can execute client-side logic, invoke projection functions and actions, set variables, display messages or navigate to another page.</p>
+<h2 id="10-2-basic-syntax">10.2 Basic Syntax</h2>
+<pre><code>command &lt;CommandName&gt; {
+   label = &quot;Button Label&quot;;
+
+   execute {
+      // Command logic
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>command RefreshUtilityBillCommand {
+   label = &quot;Refresh&quot;;
+
+   execute {
+      refresh;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The exact supported statements must be checked against the command language reference for your IFS version.</p>
+<h2 id="10-3-command-with-a-message">10.3 Command with a Message</h2>
+<p class="prose">A typical command can display an information message:</p>
+<pre><code>command ShowMessageCommand {
+   label = &quot;Show Message&quot;;
+
+   execute {
+      alert(&quot;Utility Bill Processing&quot;);
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Use the supported command-language message syntax in the target release.</p>
+<h2 id="10-4-command-at-page-level">10.4 Command at Page Level</h2>
+<p class="prose">Commands can be implemented at page level.</p>
+<pre><code>page CUtilityBillEntryPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+
+   command RefreshUtilityBillCommand;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="10-5-command-at-list-level">10.5 Command at List Level</h2>
+<p class="prose">Commands can also be associated with lists.</p>
+<pre><code>list UtilityBillLineList for CUtilityBillLine {
+   label = &quot;Utility Bill Lines&quot;;
+
+   field LineNo;
+   field Quantity;
+   field UnitPrice;
+
+   command CalculateLineCommand;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">A list command can operate in the context of the selected row.</p>
+<h2 id="10-6-important-command-concepts">10.6 Important Command Concepts</h2>
+<div class="table-wrap"><table><tr><th>Concept</th><th>Purpose</th></tr><tr><td>command</td><td>Defines the command</td></tr><tr><td>label</td><td>Button text</td></tr><tr><td>execute</td><td>Contains command execution logic</td></tr><tr><td>variable</td><td>Declares command variables</td></tr><tr><td>set</td><td>Assigns values</td></tr><tr><td>call</td><td>Invokes supported operations</td></tr><tr><td>navigate</td><td>Navigates to a page or URL</td></tr><tr><td>refresh</td><td>Refreshes supported data</td></tr><tr><td>alert</td><td>Displays an alert</td></tr><tr><td>confirm</td><td>Requests user confirmation, where supported</td></tr><tr><td>enabled</td><td>Controls whether a command is available</td></tr><tr><td>visible</td><td>Controls command visibility</td></tr><tr><td>icon</td><td>Defines a supported icon</td></tr><tr><td>style</td><td>Controls command appearance</td></tr></table></div>
+<p class="prose">These are command-language concepts and declarations, not all interchangeable top-level client-file keywords. Their valid positions and exact syntax depend on the command construct.</p>
+<h2 id="10-7-command-execution-and-server-calls">10.7 Command Execution and Server Calls</h2>
+<p class="prose">A command can invoke a projection action or function.</p>
+<p class="prose">There are two important differences:</p>
+<p class="prose">Function:</p>
+<div class="bullet">• Used for calculations or retrieval.</div>
+<div class="bullet">• Does not change business data.</div>
+<div class="bullet">• Read-only operation.</div>
+<p class="prose">Action:</p>
+<div class="bullet">• Used for operations that can change data.</div>
+<div class="bullet">• Can execute business logic.</div>
+<div class="bullet">• May update database records.</div>
+<p class="prose">For example:</p>
+<div class="table-wrap"><table><tr><th>Requirement</th><th>Suitable operation</th></tr><tr><td>Calculate a bill amount</td><td>Function</td></tr><tr><td>Retrieve an outstanding balance</td><td>Function</td></tr><tr><td>Approve a bill</td><td>Action</td></tr><tr><td>Cancel a bill</td><td>Action</td></tr><tr><td>Create a new record</td><td>Action or standard CRUD operation</td></tr></table></div>
+<p class="prose">Avoid excessive server calls from commands. Where possible, perform related server-side processing in one projection operation.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>11. Dialog – Creating Popup Windows</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="11-1-what-is-a-dialog">11.1 What is a Dialog?</h2>
+<p class="prose">A Dialog is a popup window displayed over the existing application page.</p>
+<p class="prose">It is useful when the user needs to enter additional information or confirm an operation without navigating to another page.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Enter cancellation reason.</div>
+<div class="bullet">• Enter approval remarks.</div>
+<div class="bullet">• Select a date range.</div>
+<div class="bullet">• Confirm an operation.</div>
+<div class="bullet">• Enter additional processing information.</div>
+<h2 id="11-2-basic-structure">11.2 Basic Structure</h2>
+<p class="prose">A dialog is defined as a reusable client component.</p>
+<pre><code>dialog UtilityBillCancelDialog {
+   label = &quot;Cancel Utility Bill&quot;;
+
+   group UtilityBillCancelGroup;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The dialog can then be invoked through a suitable command or other supported control.</p>
+<h2 id="11-3-dialog-with-a-group">11.3 Dialog with a Group</h2>
+<pre><code>group UtilityBillCancelGroup for CUtilityBillEntry {
+   label = &quot;Cancellation Details&quot;;
+
+   field BillNo;
+   field CancellationReason;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="11-4-when-to-use-dialogs">11.4 When to Use Dialogs</h2>
+<div class="table-wrap"><table><tr><th>Requirement</th><th>Use</th></tr><tr><td>Confirm cancellation</td><td>Dialog</td></tr><tr><td>Enter remarks</td><td>Dialog</td></tr><tr><td>Capture additional information</td><td>Dialog</td></tr><tr><td>Display a short form</td><td>Dialog</td></tr><tr><td>Complete a multi-step process</td><td>Assistant</td></tr></table></div>
+<p class="callout">Important: A dialog is a UI container. It does not independently perform database updates. Use the relevant projection operation and business logic to save or process data.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>12. Assistant – Multi-Step Business Processes</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="12-1-what-is-an-assistant">12.1 What is an Assistant?</h2>
+<p class="prose">An Assistant is a specialized page that guides users through a sequence of steps.</p>
+<p class="prose">It is useful when a business process requires multiple inputs or stages.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Employee transfer.</div>
+<div class="bullet">• Supplier onboarding.</div>
+<div class="bullet">• Inventory transfer.</div>
+<div class="bullet">• Payroll processing.</div>
+<div class="bullet">• Utility bill submission.</div>
+<div class="bullet">• Employee termination.</div>
+<h2 id="12-2-basic-assistant-syntax">12.2 Basic Assistant Syntax</h2>
+<pre><code>assistant CUtilityBillAssistant for CUtilityBillEntrySet {
+   label = &quot;Utility Bill Assistant&quot;;
+
+   steps {
+      step {
+         label = &quot;Bill Details&quot;;
+
+         group UtilityBillHeaderGroup;
+      }
+
+      step {
+         label = &quot;Bill Amount&quot;;
+
+         group UtilityBillAmountGroup;
+      }
+
+      final step {
+         label = &quot;Confirmation&quot;;
+      }
+   }
+
+   finish command {
+      label = &quot;Finish&quot;;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is a structural example. The exact placement and supported declarations should be validated using the target version&#x27;s assistant reference.</p>
+<h2 id="12-3-assistant-keywords">12.3 Assistant Keywords</h2>
+<div class="table-wrap"><table><tr><th>Keyword</th><th>Meaning</th><th>Purpose</th></tr><tr><td>assistant</td><td>Assistant declaration</td><td>Defines the wizard</td></tr><tr><td>steps</td><td>Step container</td><td>Defines the process stages</td></tr><tr><td>step</td><td>Individual step</td><td>Creates a normal step</td></tr><tr><td>final step</td><td>Final stage</td><td>Defines the last stage</td></tr><tr><td>label</td><td>Display text</td><td>Defines step name</td></tr><tr><td>description</td><td>Description</td><td>Explains the step</td></tr><tr><td>optional</td><td>Optional step</td><td>Allows a step to be skipped</td></tr><tr><td>enabled</td><td>Availability</td><td>Enables/disables a step</td></tr><tr><td>visible</td><td>Visibility</td><td>Controls visibility</td></tr><tr><td>valid</td><td>Validation status</td><td>Controls step validity</td></tr><tr><td>skipattribute</td><td>Skip condition</td><td>Controls supported skip behavior</td></tr><tr><td>group</td><td>Group reference</td><td>Adds a group to a step</td></tr><tr><td>list</td><td>List reference</td><td>Adds a list to a step</td></tr><tr><td>selector</td><td>Selector reference</td><td>Adds a selector to a step</td></tr><tr><td>init command</td><td>Initialization</td><td>Runs before the first step</td></tr><tr><td>next command</td><td>Next-step operation</td><td>Executes when moving forward</td></tr><tr><td>enter command</td><td>Step entry operation</td><td>Executes when entering a step</td></tr><tr><td>finish command</td><td>Completion operation</td><td>Executes when Finish is selected</td></tr><tr><td>cancel command</td><td>Cancellation operation</td><td>Executes when cancelled</td></tr><tr><td>restart command</td><td>Restart operation</td><td>Executes when restarted</td></tr><tr><td>setup</td><td>Initialization setup</td><td>Prepares assistant state</td></tr></table></div>
+<h2 id="12-4-assistant-lifecycle">12.4 Assistant Lifecycle</h2>
+<div class="numbered">Initialize: Execute setup and initialization logic.</div>
+<div class="numbered">First Step: Display the first set of controls.</div>
+<div class="numbered">Next Step: Validate input and execute the next-step logic.</div>
+<div class="numbered">Additional Steps: Collect remaining information.</div>
+<div class="numbered">Final Step: Present the final information for confirmation.</div>
+<div class="numbered">Finish: Execute the finish command and complete the process.</div>
+<h2 id="12-5-assistant-commands">12.5 Assistant Commands</h2>
+<div class="table-wrap"><table><tr><th>Command</th><th>When executed</th></tr><tr><td>init command</td><td>Before displaying the first step</td></tr><tr><td>enter command</td><td>When entering a step</td></tr><tr><td>next command</td><td>When moving to the next step</td></tr><tr><td>finish command</td><td>When completing the assistant</td></tr><tr><td>cancel command</td><td>When cancelling</td></tr><tr><td>restart command</td><td>When restarting</td></tr></table></div>
+<p class="prose">The finish command is mandatory in the documented assistant structure.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>13. Fields – Displaying Entity Attributes</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="13-1-what-is-a-field">13.1 What is a Field?</h2>
+<p class="prose">A Field is a visual control used to display or edit an entity attribute.</p>
+<p class="prose">For example:</p>
+<pre><code>field BillNo;
+field BillDate;
+field BillMonth;
+field TotalAmount;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">These fields reference attributes exposed by the projection.</p>
+<h2 id="13-2-field-syntax">13.2 Field Syntax</h2>
+<pre><code>field &lt;AttributeName&gt;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>group UtilityBillHeaderGroup for CUtilityBillEntry {
+   field BillNo;
+   field BillDate;
+   field BillMonth;
+   field UtilityId;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="13-3-field-properties">13.3 Field Properties</h2>
+<p class="prose">The following are common field-related configuration concepts. Their availability depends on the control type.</p>
+<div class="table-wrap"><table><tr><th>Property</th><th>Purpose</th></tr><tr><td>label</td><td>Field display name</td></tr><tr><td>description</td><td>Additional explanation</td></tr><tr><td>readonly</td><td>Prevents editing</td></tr><tr><td>editable</td><td>Controls editability where supported</td></tr><tr><td>mandatory</td><td>Indicates required input where supported</td></tr><tr><td>visible</td><td>Controls visibility</td></tr><tr><td>enabled</td><td>Controls availability</td></tr><tr><td>format</td><td>Controls display formatting</td></tr><tr><td>size</td><td>Controls field sizing</td></tr><tr><td>maxlength</td><td>Maximum text length where supported</td></tr><tr><td>default</td><td>Default value where supported</td></tr></table></div>
+<p class="prose">Do not apply these properties indiscriminately to every field. Some are defined on the entity attribute, while others belong to a specific client control.</p>
+<h2 id="13-4-common-field-data-types">13.4 Common Field Data Types</h2>
+<div class="table-wrap"><table><tr><th>Data type</th><th>Use</th><th>Example</th></tr><tr><td>Text</td><td>Character values</td><td>Supplier Name</td></tr><tr><td>Number</td><td>Numeric values</td><td>Quantity</td></tr><tr><td>Integer</td><td>Whole numbers</td><td>Line No</td></tr><tr><td>Date</td><td>Date values</td><td>Bill Date</td></tr><tr><td>Boolean</td><td>True/False</td><td>Active</td></tr><tr><td>Decimal</td><td>Decimal numbers</td><td>Amount</td></tr><tr><td>Enumeration</td><td>Predefined values</td><td>Status</td></tr><tr><td>Reference</td><td>Related entity</td><td>Supplier</td></tr><tr><td>Array</td><td>Multiple child records</td><td>Bill Lines</td></tr></table></div>
+<p class="prose">The client field uses the type exposed through the projection. It does not independently define the underlying database datatype.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>14. LOV – List of Values</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="14-1-what-is-lov">14.1 What is LOV?</h2>
+<p class="prose">LOV means List of Values.</p>
+<p class="prose">It allows users to select an existing value from another entity rather than manually typing it.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Company</div>
+<div class="bullet">• Supplier</div>
+<div class="bullet">• Employee</div>
+<div class="bullet">• Part No</div>
+<div class="bullet">• Contract</div>
+<div class="bullet">• Utility ID</div>
+<div class="bullet">• Currency</div>
+<h2 id="14-2-lov-syntax">14.2 LOV Syntax</h2>
+<p class="prose">A common client-model pattern is:</p>
+<pre><code>field SupplierNo {
+   lov SupplierRef;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The reference must be exposed in the projection.</p>
+<p class="prose">A selector can be associated with the LOV to control the selection list.</p>
+<pre><code>selector SupplierSelector for SupplierInfo {
+   static SupplierNo;
+   static Name;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="14-3-lov-with-a-custom-selector">14.3 LOV with a Custom Selector</h2>
+<pre><code>selector UtilitySelector for CUtilityMaster {
+   static UtilityId;
+   static UtilityName;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">A field can use the corresponding reference and selector:</p>
+<pre><code>field UtilityId {
+   lov UtilityIdRef with UtilitySelector;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This example assumes the projection exposes UtilityIdRef and that the target release supports this form of LOV declaration.</p>
+<h2 id="14-4-lov-vs-reference">14.4 LOV vs Reference</h2>
+<div class="table-wrap"><table><tr><th>LOV</th><th>Reference</th></tr><tr><td>UI selection mechanism</td><td>Data relationship</td></tr><tr><td>Helps users select a value</td><td>Connects related entities</td></tr><tr><td>Defined/configured in client</td><td>Defined in the projection/entity model</td></tr><tr><td>Can use a selector</td><td>Exposes the referenced data</td></tr></table></div>
+<p class="prose">A reference can exist without being displayed as an LOV.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>15. Enumerations and Status Indicators</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="15-1-what-is-an-enumeration">15.1 What is an Enumeration?</h2>
+<p class="prose">An Enumeration represents a predefined set of possible values.</p>
+<p class="prose">Example:</p>
+<pre><code>New
+Submitted
+Approved
+Rejected
+Cancelled</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The enumeration is generally defined in the entity or projection model and exposed to the client.</p>
+<p class="prose">The client can display the values using a field.</p>
+<pre><code>field Status;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="15-2-status-indicators">15.2 Status Indicators</h2>
+<p class="prose">IFS Cloud provides status and state indicator controls that can visually communicate a record&#x27;s state.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Approved</div>
+<div class="bullet">• Rejected</div>
+<div class="bullet">• Pending</div>
+<div class="bullet">• Completed</div>
+<div class="bullet">• In Progress</div>
+<p class="prose">These are useful when a user needs to understand the status of many records quickly.</p>
+<h2 id="15-3-boolean-control">15.3 Boolean Control</h2>
+<p class="prose">Boolean fields represent two possible states:</p>
+<pre><code>TRUE
+FALSE</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Examples:</p>
+<div class="bullet">• Active / Inactive</div>
+<div class="bullet">• Yes / No</div>
+<div class="bullet">• Completed / Not Completed</div>
+<p class="prose">IFS Cloud provides Boolean-related client controls to present these values appropriately.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>16. Other Client Controls and Functionalities</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">Apart from pages, groups, lists and commands, IFS Cloud provides many specialized controls.</p>
+<p class="prose">The following table serves as a practical reference catalogue. It is not a claim that every control is available in every release.</p>
+<div class="table-wrap"><table><tr><th>Control / Functionality</th><th>Purpose</th><th>Example use</th></tr><tr><td>Boolean</td><td>Display or edit Boolean values</td><td>Active flag</td></tr><tr><td>Radio Button</td><td>Select one option</td><td>Payment type</td></tr><tr><td>Checkbox</td><td>Select an option</td><td>Include in report</td></tr><tr><td>Progress Field</td><td>Display progress</td><td>Completion percentage</td></tr><tr><td>Rating</td><td>Display a rating</td><td>Supplier rating</td></tr><tr><td>Contact Widget</td><td>Display contact details</td><td>Employee contact</td></tr><tr><td>Signature</td><td>Capture/display signature</td><td>Approval</td></tr><tr><td>State Indicator</td><td>Display state visually</td><td>Document status</td></tr><tr><td>Toast</td><td>Display short notifications</td><td>Successful operation</td></tr><tr><td>Markdown Text</td><td>Display formatted text</td><td>Instructions</td></tr><tr><td>Calendar</td><td>Display or select dates</td><td>Leave planning</td></tr><tr><td>File Selector</td><td>Select files</td><td>Document upload</td></tr><tr><td>Image Controls</td><td>Display images</td><td>Product image</td></tr><tr><td>Chart</td><td>Visualize data</td><td>Monthly expenses</td></tr><tr><td>Selector</td><td>Select records</td><td>Employee selection</td></tr><tr><td>Advanced LOV</td><td>Advanced value selection</td><td>Supplier selection</td></tr><tr><td>Dialog</td><td>Popup interaction</td><td>Cancellation reason</td></tr><tr><td>Assistant</td><td>Multi-step workflow</td><td>Employee transfer</td></tr><tr><td>Command Group</td><td>Group related commands</td><td>Processing actions</td></tr></table></div>
+<h2 id="16-1-progress-field">16.1 Progress Field</h2>
+<p class="prose">A Progress Field visually represents how much of a task has been completed.</p>
+<p class="prose">Example use:</p>
+<pre><code>list CustomerContracts for CustomerContract {
+   progressfield {
+      label = &quot;Contract Progress&quot;;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The actual progress-value binding must be configured according to the control&#x27;s documented syntax.</p>
+<h2 id="16-2-radio-button">16.2 Radio Button</h2>
+<p class="prose">Used when the user must select one option from a predefined group.</p>
+<p class="prose">Example use:</p>
+<pre><code>PaymentType:
+   Cash
+   Bank
+   Cheque</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="16-3-toast-notification">16.3 Toast Notification</h2>
+<p class="prose">A Toast is a short notification displayed to the user.</p>
+<p class="prose">Typical applications:</p>
+<div class="bullet">• Record created successfully.</div>
+<div class="bullet">• Bill approved.</div>
+<div class="bullet">• Processing completed.</div>
+<div class="bullet">• Operation failed.</div>
+<p class="prose">Unlike a persistent dialog, a toast is intended to communicate a brief status message.</p>
+<h2 id="16-4-calendar">16.4 Calendar</h2>
+<p class="prose">Calendar controls are useful for:</p>
+<div class="bullet">• Selecting dates.</div>
+<div class="bullet">• Planning schedules.</div>
+<div class="bullet">• Viewing calendar-related records.</div>
+<div class="bullet">• Managing employee attendance.</div>
+<h2 id="16-5-file-selector">16.5 File Selector</h2>
+<p class="prose">File Selector controls allow users to select files for an operation.</p>
+<p class="prose">Typical applications:</p>
+<div class="bullet">• Importing employee data.</div>
+<div class="bullet">• Uploading supporting documents.</div>
+<div class="bullet">• Attaching invoice files.</div>
+<div class="bullet">• Selecting a file for processing.</div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>17. Command Language – Variables, Conditions and Execution</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">Commands are one of the most important parts of client development because they control user interactions.</p>
+<h2 id="17-1-variables">17.1 Variables</h2>
+<p class="prose">Variables store temporary values used during command execution.</p>
+<p class="prose">A variable declaration generally follows the command language&#x27;s supported declaration syntax.</p>
+<p class="prose">Conceptually:</p>
+<pre><code>variable TotalAmount Number;
+variable BillNoStr Text;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Use variables when:</p>
+<div class="bullet">• Storing a calculated amount.</div>
+<div class="bullet">• Holding a selected record&#x27;s value.</div>
+<div class="bullet">• Passing parameters to an action.</div>
+<div class="bullet">• Temporarily storing a function result.</div>
+<p class="callout">Important: These are illustrative declarations, not a universal syntax guarantee for every command block. Use the variable declaration examples in your target release&#x27;s command reference.</p>
+<h2 id="17-2-assignment">17.2 Assignment</h2>
+<p class="prose">Assignment means storing a value in a variable or supported attribute.</p>
+<p class="prose">Conceptual example:</p>
+<pre><code>execute {
+   set TotalAmount = 1000;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The set operation is used to assign a value in supported command contexts.</p>
+<h2 id="17-3-conditions">17.3 Conditions</h2>
+<p class="prose">Conditions are used to execute different logic depending on the current values.</p>
+<p class="prose">Conceptual example:</p>
+<pre><code>IF Status = &quot;Approved&quot;
+   THEN
+      Display success message
+ELSE
+   Display pending message</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The above is pseudocode, not a literal client command script.</p>
+<p class="prose">Use the actual if and else syntax documented for the command language rather than copying SQL or PL/SQL syntax into a command.</p>
+<h2 id="17-4-function-calls">17.4 Function Calls</h2>
+<p class="prose">Functions are used to retrieve values or perform calculations.</p>
+<p class="prose">Conceptual example:</p>
+<pre><code>Call CalculateBillAmount function
+Read returned amount
+Display calculated amount</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The projection defines the function, and the client command invokes it using the command language.</p>
+<h2 id="17-5-action-calls">17.5 Action Calls</h2>
+<p class="prose">Actions are used for operations that change business data.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Approve a utility bill.</div>
+<div class="bullet">• Cancel an invoice.</div>
+<div class="bullet">• Submit a request.</div>
+<div class="bullet">• Generate a transaction.</div>
+<p class="prose">A command is the user-interface mechanism; the action is the server-side operation.</p>
+<h2 id="17-6-navigation">17.6 Navigation</h2>
+<p class="prose">Navigation allows a command to open another application page.</p>
+<p class="prose">For example, a user may select a supplier and navigate to the supplier details page.</p>
+<p class="prose">The command language supports navigation statements, with the destination and parameters determined by the supported navigation syntax.</p>
+<h2 id="17-7-refresh">17.7 Refresh</h2>
+<p class="prose">Refresh is used to reload relevant displayed data after a change.</p>
+<p class="prose">For example:</p>
+<div class="numbered">User approves a bill.</div>
+<div class="numbered">The action executes successfully.</div>
+<div class="numbered">The page or list refreshes.</div>
+<div class="numbered">The new status appears.</div>
+<p class="prose">Performance recommendation: Avoid unnecessary refresh operations, especially when they cause repeated server requests.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>18. Fragments – Reusing Client Components</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<h2 id="18-1-what-is-a-fragment">18.1 What is a Fragment?</h2>
+<p class="prose">A Fragment is a reusable model file that allows common client and projection definitions to be shared across multiple models.</p>
+<p class="prose">Its extension is:</p>
+<pre><code>.fragment</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Fragments reduce duplication and make maintenance easier.</p>
+<p class="prose">For example, suppose you have five different pages that all require a Supplier Information List.</p>
+<p class="prose">Instead of creating the same list five times, you can define it once in a fragment and reuse it.</p>
+<h2 id="18-2-creating-a-fragment">18.2 Creating a Fragment</h2>
+<p class="prose">Example:</p>
+<pre><code>PubSupplierInfo.fragment</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">A fragment has designated CLIENT and PROJECTION FRAGMENTS sections. These sections must be preserved.</p>
+<h2 id="18-3-including-a-fragment">18.3 Including a Fragment</h2>
+<p class="prose">Syntax:</p>
+<pre><code>include fragment &lt;FragmentName&gt;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Example:</p>
+<pre><code>client CUtilityBillHandling;
+component CUST;
+layer Cust;
+
+projection CUtilityBillHandling;
+
+include fragment PubSupplierInfo;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="18-4-what-can-be-included-in-a-fragment">18.4 What Can Be Included in a Fragment?</h2>
+<div class="table-wrap"><table><tr><th>Component</th><th>Supported in fragment</th></tr><tr><td>Selector</td><td>Yes</td></tr><tr><td>Group</td><td>Yes</td></tr><tr><td>List</td><td>Yes</td></tr><tr><td>Dialog</td><td>Yes</td></tr><tr><td>Command</td><td>Yes</td></tr><tr><td>Client parts</td><td>Yes</td></tr><tr><td>Projection parts</td><td>Yes</td></tr><tr><td>Page</td><td>No</td></tr><tr><td>Assistant</td><td>No</td></tr></table></div>
+<p class="prose">A page and an assistant are top-level containers and cannot be placed inside a fragment.</p>
+<h2 id="18-5-example">18.5 Example</h2>
+<p class="prose">Fragment file:</p>
+<pre><code>// CLIENT FRAGMENTS
+
+list SupplierInfoList for SupplierInfo {
+   label = &quot;Supplier Information&quot;;
+
+   field SupplierNo;
+   field Name;
+   field Country;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Client file:</p>
+<pre><code>client CUtilityBillHandling;
+component CUST;
+layer Cust;
+
+projection CUtilityBillHandling;
+
+include fragment PubSupplierInfo;
+
+page UtilitySupplierPage {
+   label = &quot;Supplier Details&quot;;
+
+   list SupplierInfoList;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is an illustrative reuse pattern; the referenced entity and projection definitions must be available.</p>
+<h2 id="18-6-important-fragment-rules">18.6 Important Fragment Rules</h2>
+<div class="bullet">• Fragments are not standalone deployment models.</div>
+<div class="bullet">• They cannot be independently code-generated.</div>
+<div class="bullet">• The client or projection model that includes them is generated.</div>
+<div class="bullet">• They can contain both client and projection definitions.</div>
+<div class="bullet">• The designated fragment sections must remain in the file.</div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>19. Customization of Existing Client Files</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">This is particularly important when working with IFS Cloud customer customizations.</p>
+<p class="prose">Suppose an existing IFS screen already has a client file, but the business requires:</p>
+<div class="bullet">• Adding a new field.</div>
+<div class="bullet">• Removing an existing field from the UI.</div>
+<div class="bullet">• Adding a new button.</div>
+<div class="bullet">• Changing the page layout.</div>
+<div class="bullet">• Adding a new list.</div>
+<div class="bullet">• Changing a command.</div>
+<div class="bullet">• Adding a navigator entry.</div>
+<p class="prose">You should generally customize the existing client rather than modify the original Core model.</p>
+<h2 id="19-1-core-vs-cust">19.1 Core vs Cust</h2>
+<div class="table-wrap"><table><tr><th>Core Layer</th><th>Cust Layer</th></tr><tr><td>Standard IFS implementation</td><td>Customer-specific implementation</td></tr><tr><td>Delivered by IFS</td><td>Developed for customer requirements</td></tr><tr><td>Should not be directly modified</td><td>Used for custom changes</td></tr><tr><td>Can be updated by IFS releases</td><td>Must be analyzed against new releases</td></tr></table></div>
+<h2 id="19-2-creating-a-custom-client">19.2 Creating a Custom Client</h2>
+<p class="prose">In IFS Developer Studio:</p>
+<div class="numbered">Locate the existing client file.</div>
+<div class="numbered">Right-click the client file.</div>
+<div class="numbered">Select Customize This.</div>
+<div class="numbered">Developer Studio creates a customization version.</div>
+<div class="numbered">Check that the layer is Cust.</div>
+<div class="numbered">Add the required customization.</div>
+<div class="numbered">Generate code.</div>
+<div class="numbered">Deploy and test.</div>
+<h2 id="19-3-override">19.3 <code>@Override</code></h2>
+<p class="prose">@Override is used to modify an existing definition while retaining the lower-layer implementation where applicable.</p>
+<p class="prose">Example:</p>
+<pre><code>@Override
+page CUtilityBillEntryPage {
+   label = &quot;Customized Utility Bill Entry&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The actual contents must follow the original page&#x27;s definition and the supported override rules.</p>
+<h2 id="19-4-overtake">19.4 <code>@Overtake</code></h2>
+<p class="prose">@Overtake replaces the lower-layer implementation with the customization implementation.</p>
+<p class="prose">Conceptual example:</p>
+<pre><code>@Overtake
+page CUtilityBillEntryPage {
+   label = &quot;New Utility Bill Entry&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Unlike an override, an overtake does not retain the lower-layer implementation.</p>
+<h2 id="19-5-important-difference">19.5 Important Difference</h2>
+<div class="table-wrap"><table><tr><th>@Override</th><th>@Overtake</th></tr><tr><td>Extends/modifies lower-layer definition</td><td>Replaces lower-layer definition</td></tr><tr><td>Lower-layer implementation is retained where supported</td><td>Lower-layer implementation is not executed</td></tr><tr><td>Requires appropriate override behavior</td><td>Replaces the definition</td></tr><tr><td>Useful for incremental changes</td><td>Useful when replacing existing behavior</td></tr></table></div>
+<h2 id="19-6-important-rule-for-commands">19.6 Important Rule for Commands</h2>
+<p class="prose">Commands are atomic definitions and cannot be overridden in the same way as pages and lists.</p>
+<p class="prose">When changing an existing command in the customization, use the appropriate overtake approach and rewrite the complete command.</p>
+<p class="prose">You cannot simply replace one statement inside the original command.</p>
+<h2 id="19-7-adding-new-components">19.7 Adding New Components</h2>
+<p class="prose">You do not always need to override existing components.</p>
+<p class="prose">You can add new:</p>
+<div class="bullet">• Navigator entries.</div>
+<div class="bullet">• Groups.</div>
+<div class="bullet">• Lists.</div>
+<div class="bullet">• Commands.</div>
+<div class="bullet">• Dialogs.</div>
+<div class="bullet">• Other supported client definitions.</div>
+<p class="prose">These can exist only in the customization layer.</p>
+<h2 id="19-8-what-happens-during-deployment">19.8 What Happens During Deployment?</h2>
+<p class="prose">During customization delivery:</p>
+<div class="numbered">Core and Cust models are merged.</div>
+<div class="numbered">The build environment generates the resulting deployment files.</div>
+<div class="numbered">The generated files are deployed.</div>
+<div class="numbered">The customized UI becomes available after the application is refreshed.</div>
+<p class="prose">Use Update Analyzer when upgrading IFS to identify potential conflicts between customizations and new Core implementations.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>20. Naming Conventions for Client Components</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">IFS provides naming guidelines to improve consistency and readability.</p>
+<div class="table-wrap"><table><tr><th>Component</th><th>Recommended suffix</th><th>Example</th></tr><tr><td>Group</td><td>Group</td><td>UtilityBillGroup</td></tr><tr><td>List</td><td>List</td><td>UtilityBillList</td></tr><tr><td>Card</td><td>Card</td><td>SupplierCard</td></tr><tr><td>Command</td><td>Command</td><td>ApproveBillCommand</td></tr><tr><td>Command Group</td><td>CmdGroup</td><td>BillProcessingCmdGroup</td></tr><tr><td>Advanced LOV List</td><td>LovList</td><td>SupplierLovList</td></tr><tr><td>Chart</td><td>Chart</td><td>MonthlyBillChart</td></tr><tr><td>Singleton</td><td>Singleton</td><td>UtilityConfigSingleton</td></tr><tr><td>String Variable</td><td>Str</td><td>BillNoStr</td></tr><tr><td>Number Variable</td><td>Num</td><td>TotalAmountNum</td></tr><tr><td>Date Variable</td><td>Dt</td><td>BillDateDt</td></tr><tr><td>Boolean Variable</td><td>Bool</td><td>IsApprovedBool</td></tr></table></div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>21. Advanced Client Development Concepts</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">This section covers additional concepts that become important when building more complex IFS Cloud pages.</p>
+<h2 id="21-1-entity-set-binding">21.1 Entity Set Binding</h2>
+<p class="prose">An entity set is a collection of records exposed by the projection.</p>
+<p class="prose">Example projection:</p>
+<pre><code>entityset UtilityBillEntrySet
+   for CUtilityBillEntry;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Client:</p>
+<pre><code>page UtilityBillEntryPage using UtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The page uses the entity set as its data source.</p>
+<h2 id="21-2-entity-binding">21.2 Entity Binding</h2>
+<p class="prose">A Group or List is associated with an entity to determine which attributes it can display.</p>
+<p class="prose">Example:</p>
+<pre><code>group UtilityBillGroup for CUtilityBillEntry {
+   field BillNo;
+   field BillDate;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The fields must belong to the entity exposed by the projection.</p>
+<h2 id="21-3-master-detail-relationship">21.3 Master-Detail Relationship</h2>
+<p class="prose">A common business screen has a parent record and multiple child records.</p>
+<p class="prose">Example:</p>
+<div class="bullet">• Parent: Utility Bill Header.</div>
+<div class="bullet">• Child: Utility Bill Lines.</div>
+<p class="prose">Utility Bill Header</p>
+<div class="bullet">• Bill No</div>
+<div class="bullet">• Bill Date</div>
+<div class="bullet">• Utility ID</div>
+<div class="bullet">• Supplier</div>
+<div class="bullet">• Total Amount</div>
+<p class="prose">Utility Bill Lines</p>
+<div class="table-wrap"><table><tr><th>Line No</th><th>Description</th><th>Amount</th></tr><tr><td>1</td><td>Electricity</td><td>5,000</td></tr><tr><td>2</td><td>Maintenance</td><td>1,000</td></tr><tr><td>3</td><td>Other charges</td><td>500</td></tr></table></div>
+<p class="prose">The projection must expose the relationship, normally through an array or another suitable relationship definition.</p>
+<p class="prose">The client can then display the parent and child information using suitable groups and lists.</p>
+<h2 id="21-4-virtual-attributes">21.4 Virtual Attributes</h2>
+<p class="prose">Virtual attributes are useful when the UI needs calculated or temporary values that are not stored as normal database columns.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Total Amount.</div>
+<div class="bullet">• Balance Amount.</div>
+<div class="bullet">• Display Status.</div>
+<div class="bullet">• Calculated Percentage.</div>
+<p class="prose">These values must be exposed through the projection. The client simply displays or uses them.</p>
+<h2 id="21-5-functions-vs-actions-in-client-commands">21.5 Functions vs Actions in Client Commands</h2>
+<div class="table-wrap"><table><tr><th>Function</th><th>Action</th></tr><tr><td>Read-only operation</td><td>Can perform business changes</td></tr><tr><td>Used for calculations</td><td>Used for processing</td></tr><tr><td>Returns calculated/retrieved information</td><td>Executes an operation</td></tr><tr><td>Should not have side effects</td><td>May have side effects</td></tr></table></div>
+<p class="prose">Example business requirement:</p>
+<p class="prose">Calculate total bill:</p>
+<pre><code>Function: CalculateUtilityBillAmount</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Approve bill:</p>
+<pre><code>Action: ApproveUtilityBill</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">The implementation belongs in the projection and its supported implementation files, not in the client UI model.</p>
+<h2 id="21-6-variables-and-temporary-data">21.6 Variables and Temporary Data</h2>
+<p class="prose">Variables are useful for holding information temporarily during an assistant or command execution.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Selected employee.</div>
+<div class="bullet">• Calculated amount.</div>
+<div class="bullet">• Selected date.</div>
+<div class="bullet">• Confirmation response.</div>
+<div class="bullet">• Processing result.</div>
+<p class="prose">Variables should not be confused with database attributes. A variable is temporary command state; an entity attribute represents data exposed by the application model.</p>
+<h2 id="21-7-dynamic-visibility">21.7 Dynamic Visibility</h2>
+<p class="prose">Some client controls support conditions that determine whether they are displayed.</p>
+<p class="prose">For example:</p>
+<div class="bullet">• Show Approve button only for pending records.</div>
+<div class="bullet">• Show Cancel button only when cancellation is allowed.</div>
+<div class="bullet">• Show a group only when a particular record type is selected.</div>
+<p class="prose">The visibility condition should use supported expressions and available data bindings. Business authorization must still be enforced on the server.</p>
+<h2 id="21-8-dynamic-enablement">21.8 Dynamic Enablement</h2>
+<p class="prose">Enablement determines whether a user can interact with a control.</p>
+<p class="prose">Example:</p>
+<div class="bullet">• Enable Submit only when required fields are populated.</div>
+<div class="bullet">• Disable Approve for already approved records.</div>
+<div class="bullet">• Enable a processing command only when a record is selected.</div>
+<p class="prose">Visibility and enablement are different:</p>
+<div class="table-wrap"><table><tr><th>Visibility</th><th>Enablement</th></tr><tr><td>Determines whether the control is shown</td><td>Determines whether the control can be used</td></tr><tr><td>Hidden controls are not displayed</td><td>Disabled controls remain displayed</td></tr><tr><td>Used for conditional UI presentation</td><td>Used to restrict interaction</td></tr></table></div>
+<h2 id="21-9-search-filtering-and-sorting">21.9 Search, Filtering and Sorting</h2>
+<p class="prose">Lists can support:</p>
+<div class="bullet">• Search.</div>
+<div class="bullet">• Filtering.</div>
+<div class="bullet">• Sorting.</div>
+<div class="bullet">• Different views.</div>
+<div class="bullet">• Selection.</div>
+<div class="bullet">• Editing.</div>
+<p class="prose">These features depend on the list configuration and the entity set/projection capabilities.</p>
+<p class="prose">For large datasets, filtering and pagination should be designed carefully to avoid unnecessary data retrieval.</p>
+<h2 id="21-10-charts-and-data-visualization">21.10 Charts and Data Visualization</h2>
+<p class="prose">Client controls can be used to present business information visually.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Monthly expenditure.</div>
+<div class="bullet">• Employee attendance.</div>
+<div class="bullet">• Supplier invoice analysis.</div>
+<div class="bullet">• Inventory availability.</div>
+<div class="bullet">• Utility consumption.</div>
+<p class="prose">The underlying data must be exposed through the projection in a suitable structure.</p>
+<h2 id="21-11-singleton">21.11 Singleton</h2>
+<p class="prose">A Singleton is useful for representing a single instance of a configuration or settings object rather than a collection of business records.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• Application settings.</div>
+<div class="bullet">• Default processing parameters.</div>
+<div class="bullet">• User-specific configuration.</div>
+<p class="prose">It is not a replacement for an ordinary entity set when multiple records are needed.</p>
+<h2 id="21-12-markdown-text">21.12 Markdown Text</h2>
+<p class="prose">Markdown Text controls are useful for displaying formatted information.</p>
+<p class="prose">Examples:</p>
+<div class="bullet">• User instructions.</div>
+<div class="bullet">• Process descriptions.</div>
+<div class="bullet">• Warnings.</div>
+<div class="bullet">• Help content.</div>
+<p class="prose">This can make complex pages easier to understand without creating additional database entities.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>22. Complete Practical Example – Utility Bill Entry Application</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">Now let&#x27;s combine the concepts into a practical IFS Cloud development example.</p>
+<p class="prose">Suppose the requirement is:</p>
+<p class="prose">Create a Utility Bill Entry screen with the following functionality:</p>
+<div class="numbered">Display Utility Bill Header details.</div>
+<div class="numbered">Display Utility Bill Lines.</div>
+<div class="numbered">Allow the user to select a utility.</div>
+<div class="numbered">Provide a button to calculate the bill.</div>
+<div class="numbered">Provide a button to submit the bill.</div>
+<div class="numbered">Display the bill status.</div>
+<div class="numbered">Provide a navigation entry.</div>
+<h2 id="22-1-expected-file-structure">22.1 Expected File Structure</h2>
+<pre><code>CUST/
+│
+├── Entity/
+│   ├── CUtilityBillEntry.entity
+│   ├── CUtilityBillLine.entity
+│   └── CUtilityMaster.entity
+│
+├── Client/
+│   ├── CUtilityBillHandling.projection
+│   ├── CUtilityBillHandling.client
+│   ├── CUtilityBillLine.fragment
+│   └── CUtilityBillHandling.plsvc
+│
+└── Source/
+    └── Supporting implementation files</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is an illustrative organization. Actual folder locations depend on the component and project structure.</p>
+<h2 id="22-2-projection-requirements">22.2 Projection Requirements</h2>
+<p class="prose">The projection must expose:</p>
+<div class="bullet">• Utility Bill Header entity.</div>
+<div class="bullet">• Utility Bill Line entity.</div>
+<div class="bullet">• Utility Master reference.</div>
+<div class="bullet">• Bill Header entity set.</div>
+<div class="bullet">• Child line relationship.</div>
+<div class="bullet">• Calculate Bill function.</div>
+<div class="bullet">• Submit Bill action.</div>
+<p class="prose">For example, the projection might conceptually contain:</p>
+<pre><code>projection CUtilityBillHandling;
+component CUST;
+layer Cust;
+
+entityset CUtilityBillEntrySet
+   for CUtilityBillEntry;
+
+entity CUtilityBillEntry {
+   array Lines(LineNo)
+      to CUtilityBillLine(BillNo);
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is a structural illustration; use the projection&#x27;s actual entity, array and key definitions.</p>
+<h2 id="22-3-client-model">22.3 Client Model</h2>
+<pre><code>client CUtilityBillHandling;
+component CUST;
+layer Cust;
+
+projection CUtilityBillHandling;
+
+
+// NAVIGATOR ENTRIES
+
+navigator {
+   entry UtilityBillEntryNav {
+      label = &quot;Utility Bill Entry&quot;;
+      page UtilityBillEntryPage;
+   }
+}
+
+
+// MAIN PAGES
+
+page UtilityBillEntryPage using CUtilityBillEntrySet {
+   label = &quot;Utility Bill Entry&quot;;
+
+   selector UtilityBillSelector;
+
+   arrange {
+      group UtilityBillHeaderGroup;
+      list UtilityBillLineList;
+   }
+
+   command CalculateBillCommand;
+   command SubmitBillCommand;
+}
+
+
+// VISUAL COMPONENTS
+
+selector UtilityBillSelector for CUtilityBillEntry {
+   static BillNo;
+   static BillDate;
+}
+
+group UtilityBillHeaderGroup for CUtilityBillEntry {
+   label = &quot;Bill Header&quot;;
+
+   field BillNo;
+   field BillDate;
+   field BillMonth;
+   field UtilityId;
+   field TotalAmount;
+   field Status;
+}
+
+list UtilityBillLineList for CUtilityBillLine {
+   label = &quot;Bill Lines&quot;;
+
+   field LineNo;
+   field Description;
+   field Quantity;
+   field UnitPrice;
+   field TotalAmount;
+}
+
+
+// COMMANDS
+
+command CalculateBillCommand {
+   label = &quot;Calculate Bill&quot;;
+
+   execute {
+      // Invoke the Calculate Bill projection function.
+      // Process the returned amount.
+      // Refresh the relevant data.
+   }
+}
+
+command SubmitBillCommand {
+   label = &quot;Submit Bill&quot;;
+
+   execute {
+      // Invoke the Submit Bill projection action.
+      // Handle the operation result.
+      // Refresh the bill details.
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="callout">Important: This is a combined structural example, not a copy-and-deploy-ready model. In particular, the command bodies are explanatory placeholders. You must implement the actual function/action calls using the command syntax and operation signatures generated for your target IFS release. The selector, entity set, attributes and child relationship must also match the projection exactly.</p>
+<h2 id="22-4-what-happens-when-the-user-opens-the-page">22.4 What Happens When the User Opens the Page?</h2>
+<div class="numbered">User opens Utility Bill Entry: The navigator opens UtilityBillEntryPage.</div>
+<div class="numbered">Page loads the entity set: CUtilityBillEntrySet provides the data source.</div>
+<div class="numbered">Selector displays records: User selects a Bill No.</div>
+<div class="numbered">Header group displays information: Bill No, date, utility and status appear.</div>
+<div class="numbered">Line list displays child records: All related bill lines are displayed.</div>
+<div class="numbered">User clicks Calculate Bill: The command invokes the projection function.</div>
+<div class="numbered">User clicks Submit Bill: The command invokes the projection action.</div>
+<div class="numbered">Page refreshes: Updated information is displayed.</div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>23. Code Generation and Deployment Process</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">Understanding the complete development cycle is essential.</p>
+<h2 id="23-1-creating-the-client">23.1 Creating the Client</h2>
+<p class="prose">In IFS Developer Studio:</p>
+<div class="numbered">Open the required component.</div>
+<div class="numbered">Navigate to the Client folder.</div>
+<div class="numbered">Right-click the Client folder.</div>
+<div class="numbered">Select New.</div>
+<div class="numbered">Select Client Model.</div>
+<div class="numbered">Enter the client model name.</div>
+<div class="numbered">Finish the wizard.</div>
+<h2 id="23-2-editing-the-client">23.2 Editing the Client</h2>
+<p class="prose">You can use:</p>
+<div class="bullet">• Diagram View.</div>
+<div class="bullet">• Source View.</div>
+<p class="prose">Source View is particularly useful when working with complex definitions, copying code and editing model syntax.</p>
+<p class="prose">Developer Studio provides syntax validation and code completion.</p>
+<h2 id="23-3-generate-code">23.3 Generate Code</h2>
+<p class="prose">After creating or modifying the model:</p>
+<div class="numbered">Select the .client file.</div>
+<div class="numbered">Right-click.</div>
+<div class="numbered">Select Generate Code.</div>
+<div class="numbered">Check the Output window.</div>
+<div class="numbered">Review any errors or warnings.</div>
+<h2 id="23-4-generated-file">23.4 Generated File</h2>
+<p class="prose">The expected generated file is:</p>
+<pre><code>CUtilityBillHandling.cpi</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h2 id="23-5-deployment">23.5 Deployment</h2>
+<p class="prose">The client model is deployed through the IFS build and deployment process.</p>
+<p class="prose">If you have changed both the projection and the client, generate and deploy the projection first, followed by the client.</p>
+<p class="prose">The page must be reloaded to see the deployed changes.</p>
+<h2 id="23-6-generation-reference">23.6 Generation Reference</h2>
+<div class="table-wrap"><table><tr><th>Source</th><th>Generated file</th><th>Database package</th></tr><tr><td>CUtilityBillHandling.client</td><td>CUtilityBillHandling.cpi</td><td>C_UTILITY_BILL_HANDLING_CPI</td></tr><tr><td>CUtilityBillHandling.projection</td><td>CUtilityBillHandling.svc</td><td>C_UTILITY_BILL_HANDLING_SVC</td></tr></table></div>
+<p class="prose">The client and projection generation processes are separate.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>24. Common Client File Development Errors and Troubleshooting</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">The following are common categories of problems encountered when developing client models.</p>
+<div class="table-wrap"><table><tr><th>Error / Problem</th><th>Possible cause</th><th>What to check</th></tr><tr><td>Unknown entity</td><td>Entity not exposed in projection</td><td>Projection entity definition</td></tr><tr><td>Unknown attribute</td><td>Attribute missing or misspelled</td><td>Entity attribute name</td></tr><tr><td>Unknown entity set</td><td>Incorrect entity set reference</td><td>Projection entity set</td></tr><tr><td>Invalid property</td><td>Property unsupported for the control</td><td>Control reference</td></tr><tr><td>Invalid component reference</td><td>Group/List/Selector not declared</td><td>Component declaration</td></tr><tr><td>Invalid fragment</td><td>Fragment missing or incorrect</td><td>Include statement and fragment path</td></tr><tr><td>Invalid layer</td><td>Wrong layer declaration</td><td>Core/Cust configuration</td></tr><tr><td>Invalid projection reference</td><td>Projection name incorrect</td><td>projection declaration</td></tr><tr><td>Duplicate definition</td><td>Same component declared more than once</td><td>Client model definitions</td></tr><tr><td>Invalid command</td><td>Incorrect command syntax</td><td>Command language</td></tr><tr><td>Command not available</td><td>Incorrect context or availability</td><td>Command declaration</td></tr><tr><td>LOV not working</td><td>Reference or selector configuration issue</td><td>Projection reference and LOV</td></tr><tr><td>Field not editable</td><td>Attribute is read-only or update is restricted</td><td>Projection and entity definitions</td></tr><tr><td>Data not displayed</td><td>Entity set or data binding issue</td><td>OData response and page binding</td></tr><tr><td>Customization not visible</td><td>Generated model not deployed or page not refreshed</td><td>Deployment and cache</td></tr><tr><td>Generated code fails</td><td>Invalid model definition or dependency</td><td>Developer Studio Output</td></tr></table></div>
+<h2 id="24-1-troubleshooting-checklist">24.1 Troubleshooting Checklist</h2>
+<p class="prose">When a client file does not generate successfully:</p>
+<div class="numbered">Check the client declaration.</div>
+<div class="numbered">Check the component name.</div>
+<div class="numbered">Check the layer declaration.</div>
+<div class="numbered">Check the projection name.</div>
+<div class="numbered">Verify the referenced entity set.</div>
+<div class="numbered">Verify every attribute against the projection.</div>
+<div class="numbered">Check group and list declarations.</div>
+<div class="numbered">Check command syntax.</div>
+<div class="numbered">Check fragment inclusion.</div>
+<div class="numbered">Check whether the referenced model belongs to the correct component.</div>
+<div class="numbered">Generate the projection first if it has changed.</div>
+<div class="numbered">Review the generation output.</div>
+<h2 id="24-2-important-debugging-technique">24.2 Important Debugging Technique</h2>
+<p class="prose">Use the Source View validation in Developer Studio.</p>
+<p class="prose">It can identify issues such as:</p>
+<div class="bullet">• Incorrect casing.</div>
+<div class="bullet">• Non-existing objects.</div>
+<div class="bullet">• Illegal properties.</div>
+<div class="bullet">• Invalid references.</div>
+<div class="bullet">• Syntax errors.</div>
+<p class="prose">You can also use Go To Source to inspect generated files. Generated files are for inspection, not direct modification.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>25. Important Client File Keywords – Quick Reference</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">The following is a consolidated reference of the principal declarations and concepts discussed in this guide.</p>
+<div class="table-wrap"><table><tr><th>Keyword / Concept</th><th>Meaning</th></tr><tr><td>client</td><td>Declares a client model</td></tr><tr><td>component</td><td>Defines component ownership</td></tr><tr><td>layer</td><td>Defines application layer</td></tr><tr><td>projection</td><td>References a projection</td></tr><tr><td>navigator</td><td>Defines navigation</td></tr><tr><td>entry</td><td>Creates a navigator entry</td></tr><tr><td>page</td><td>Defines a page</td></tr><tr><td>using</td><td>Associates a page with a data source</td></tr><tr><td>label</td><td>Defines display text</td></tr><tr><td>description</td><td>Provides descriptive text</td></tr><tr><td>arrange</td><td>Organizes page components</td></tr><tr><td>selector</td><td>Defines record selection</td></tr><tr><td>static</td><td>Defines selector display attributes</td></tr><tr><td>group</td><td>Defines a record-detail component</td></tr><tr><td>list</td><td>Defines a collection component</td></tr><tr><td>field</td><td>Displays an attribute</td></tr><tr><td>lov</td><td>Configures a List of Values</td></tr><tr><td>dialog</td><td>Defines a popup component</td></tr><tr><td>assistant</td><td>Defines a multi-step workflow</td></tr><tr><td>steps</td><td>Defines assistant steps</td></tr><tr><td>step</td><td>Defines an assistant stage</td></tr><tr><td>final step</td><td>Defines the final stage</td></tr><tr><td>command</td><td>Defines an executable command</td></tr><tr><td>execute</td><td>Defines command execution</td></tr><tr><td>variable</td><td>Declares a variable</td></tr><tr><td>set</td><td>Assigns a value</td></tr><tr><td>navigate</td><td>Navigates to another location</td></tr><tr><td>refresh</td><td>Refreshes data</td></tr><tr><td>enabled</td><td>Controls availability</td></tr><tr><td>visible</td><td>Controls visibility</td></tr><tr><td>valid</td><td>Represents validation state</td></tr><tr><td>optional</td><td>Marks an optional assistant step</td></tr><tr><td>init command</td><td>Initializes an assistant</td></tr><tr><td>enter command</td><td>Handles step entry</td></tr><tr><td>next command</td><td>Handles next-step processing</td></tr><tr><td>finish command</td><td>Handles assistant completion</td></tr><tr><td>cancel command</td><td>Handles cancellation</td></tr><tr><td>restart command</td><td>Handles restart</td></tr><tr><td>include fragment</td><td>Includes reusable model definitions</td></tr><tr><td>@Override</td><td>Extends or modifies a lower-layer definition</td></tr><tr><td>@Overtake</td><td>Replaces a lower-layer definition</td></tr><tr><td>icon</td><td>Defines an icon</td></tr><tr><td>style</td><td>Controls supported visual styling</td></tr><tr><td>progressfield</td><td>Displays progress</td></tr><tr><td>singleton</td><td>Defines a single-instance component</td></tr></table></div>
+<p class="callout">Note: This is a reference of principal client-model vocabulary, not an exhaustive grammar dictionary. Some entries are control-specific, some are properties, and others are command-language constructs. Their exact syntax and allowed positions must be checked in the applicable control documentation.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>26. Recommended Development Practices</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">When developing custom IFS Cloud clients, follow these practices.</p>
+<h3 id="1-keep-the-client-and-projection-separate">1. Keep the Client and Projection Separate</h3>
+<p class="prose">Do not put database business logic in the client file.</p>
+<p class="prose">Keep responsibilities separate:</p>
+<div class="bullet">• Client: UI and interaction.</div>
+<div class="bullet">• Projection: Data exposure and operations.</div>
+<div class="bullet">• Entity: Business data model.</div>
+<div class="bullet">• PL/SQL: Database-side business logic.</div>
+<h3 id="2-use-fragments-for-reusable-components">2. Use Fragments for Reusable Components</h3>
+<p class="prose">If multiple clients require the same list or group, consider using a fragment.</p>
+<h3 id="3-avoid-excessive-server-calls">3. Avoid Excessive Server Calls</h3>
+<p class="prose">Do not make unnecessary calls from commands.</p>
+<p class="prose">Where possible, consolidate processing into a projection action or function.</p>
+<h3 id="4-use-proper-naming-conventions">4. Use Proper Naming Conventions</h3>
+<p class="prose">For example:</p>
+<pre><code>UtilityBillHeaderGroup
+UtilityBillLineList
+CalculateBillCommand
+UtilityBillSelector</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="5-use-customization-instead-of-changing-core">5. Use Customization Instead of Changing Core</h3>
+<p class="prose">Keep customer changes in the Cust layer.</p>
+<h3 id="6-validate-projection-dependencies">6. Validate Projection Dependencies</h3>
+<p class="prose">Before creating a field, list or selector, verify that the relevant data is exposed by the projection.</p>
+<h3 id="7-handle-business-validation-on-the-server">7. Handle Business Validation on the Server</h3>
+<p class="prose">Do not rely exclusively on client-side visibility or enabled conditions for business restrictions.</p>
+<h3 id="8-consider-performance">8. Consider Performance</h3>
+<p class="prose">For large datasets:</p>
+<div class="bullet">• Avoid unnecessary fields.</div>
+<div class="bullet">• Use appropriate filtering.</div>
+<div class="bullet">• Avoid excessive data loading.</div>
+<div class="bullet">• Avoid unnecessary refreshes.</div>
+<div class="bullet">• Use suitable entity sets and relationships.</div>
+<h3 id="9-test-customizations-after-updates">9. Test Customizations After Updates</h3>
+<p class="prose">When upgrading IFS Cloud, use Update Analyzer to assess customization compatibility.</p>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>27. Official IFS Documentation – Further Reading</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">These official references are particularly useful because they contain additional control-specific properties, syntax rules and examples.</p>
+<p class="prose">Getting Started</p>
+<div class="bullet">• Getting Started with Aurena Page Development</div>
+<div class="bullet">• Creating a Simple IFS Cloud Web Client Page</div>
+<p class="prose">Client Controls</p>
+<div class="bullet">• Adding Rich Functionality and Controls</div>
+<div class="bullet">• Client List and Page Structure</div>
+<p class="prose">Commands</p>
+<div class="bullet">• Command – Client Control Reference</div>
+<div class="bullet">• Adding Commands – IFS Cloud</div>
+<p class="prose">Assistants</p>
+<div class="bullet">• Assistant – Client Control Reference</div>
+<p class="prose">Fragments</p>
+<div class="bullet">• Include Fragments</div>
+<div class="bullet">• Using Client and Projection Fragments</div>
+<p class="prose">Customization</p>
+<div class="bullet">• Create a New IFS Cloud Web Customization</div>
+<p class="prose">Naming Guidelines</p>
+<div class="bullet">• IFS Naming and Syntax Guidelines</div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>28. Suggested Learning Sequence</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">For someone learning IFS Cloud Client development, I recommend studying the concepts in this order:</p>
+<div class="numbered">Client fundamentals: Client, component, layer and projection.</div>
+<div class="numbered">Basic UI components: Navigator, page, group, field and list.</div>
+<div class="numbered">Data selection: Entity sets, selectors, references and LOV.</div>
+<div class="numbered">User interactions: Commands, variables, actions and functions.</div>
+<div class="numbered">Advanced UI: Dialogs, assistants, charts, progress fields and notifications.</div>
+<div class="numbered">Code reuse: Fragments and shared components.</div>
+<div class="numbered">Customizations: Core, Cust, Override and Overtake.</div>
+<div class="numbered">Deployment and debugging: Code generation, .cpi, validation and troubleshooting.</div>
+<header class="hero"><div class="eyebrow">IFS CLOUD · AURENA · DEVELOPER REFERENCE</div><h1>29. Important Version Consideration</h1><p>Client model concepts, syntax, UI controls, customization, code generation and practical examples.</p><div class="hero-meta"><span>38 sections</span><span>Technical guide</span><span>Practical examples</span></div></header>
+<p class="prose">The official references linked above include IFS Cloud 26R2 documentation, while your development experience has included IFS Cloud 24R1.</p>
+<p class="prose">The underlying concepts are useful across these versions, but you should not assume that every control, property or command syntax shown in the latest documentation exists unchanged in 24R1.</p>
+<p class="prose">Always use the target environment&#x27;s Developer Studio syntax validation and matching release documentation before implementing a model.</p>
+<p class="prose">My recommendation: Treat the .client file as a complete UI development language rather than simply a file used to create pages. Once you understand the relationship between projection entities, selectors, groups, lists, commands, assistants and fragments, you will be able to develop much more complex IFS Cloud screens independently.</p>
+<header class="hero" id="30-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>30. Expanded Client Model Architecture and File Lifecycle</h1><p>How the source models, generated artefacts, database packages and runtime UI fit together.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="client-architecture-flow">30.1 End-to-end model flow</h3><p class="prose">The client is the presentation model. The projection is the service contract. The entity model defines the business data structure. They are related but are not interchangeable. A page in a client binds to an entity set or entity exposed by its referenced projection; commands invoke projection functions/actions or client navigation behaviour.</p>
+<pre><code>Entity Model (.entity)  →  Projection (.projection)  →  Client (.client)
+          │                       │                       │
+    database/API model       OData/service contract   Aurena UI definition
+                                  │                       │
+                               .svc                    .cpi
+                                  └──── deployed runtime ┘</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">Typical development order: define or extend the entity model; expose required entities, entity sets, references, functions and actions in the projection; then build the client page, selectors, groups, lists and commands. Generate/deploy the projection before testing a client that depends on newly added projection metadata.</p>
+<h3 id="client-artifact-table">30.2 Source files, generated files and runtime artefacts</h3>
+<div class="table-wrap"><table><thead><tr><th>File / artefact</th><th>Role</th><th>Developer action</th></tr></thead><tbody>
+<tr><td><code>.client</code></td><td>Source UI model: pages, navigator, controls, commands, layouts and bindings.</td><td>Create/edit in Developer Studio.</td></tr>
+<tr><td><code>.cpi</code></td><td>Generated client implementation/deployment artefact. The generated client database package is named <code>&lt;CLIENT&gt;_CPI</code>.</td><td>Generate it; do not hand-edit.</td></tr>
+<tr><td><code>.projection</code></td><td>Source service model: entities, entity sets, references, functions/actions and service exposure.</td><td>Create/edit when UI needs data or operations not yet exposed.</td></tr>
+<tr><td><code>.svc</code></td><td>Generated projection service artefact; associated package is <code>&lt;PROJECTION&gt;_SVC</code>.</td><td>Generate/deploy from projection; not a client file.</td></tr>
+<tr><td><code>.fragment</code></td><td>Reusable client/projection model fragment, included by a client/projection where supported. Not independently generated as a standalone model.</td><td>Create for reusable definitions; include from consuming models.</td></tr>
+<tr><td><code>.entity</code></td><td>Entity model source defining persistent or logical business data structure.</td><td>Change only when the data model itself must change.</td></tr>
+<tr><td><code>.plsql</code> / implementation source</td><td>Server-side business logic used by projection functions/actions or APIs.</td><td>Implement server logic; regenerate/deploy relevant server artefacts.</td></tr>
+<tr><td>Java implementation source</td><td>Optional server implementation for supported projection operations.</td><td>Use only where the architecture and target release support it.</td></tr>
+<tr><td><code>_ant_generate_db.log</code></td><td>Build-home generation log containing database code-generation messages.</td><td>Inspect when generation/build fails.</td></tr>
+<tr><td><code>ifs-odata-provider-*.war</code></td><td>Middleware package containing OData provider and compiled Java implementations as applicable.</td><td>Build pipeline deploys it; not a client source file.</td></tr>
+</tbody></table></div>
+<p class="prose">Important distinction: the .cpi is generated from the .client. The .svc is generated from the projection. A fragment is a reusable input model, not a deployable client package on its own. Build pipelines may produce additional packaging and logs; these are not extra keywords in the client language.</p>
+<h3 id="client-generation-example">30.3 Example of the source-to-generated mapping</h3>
+<pre><code>MyOrderPage.client       → MyOrderPage.cpi       → MYORDERPAGE_CPI
+MyOrderHandling.projection → MyOrderHandling.svc   → MYORDERHANDLING_SVC
+CommonOrder.fragment       → included by models; no standalone .cpi/.svc</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<header class="hero" id="31-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>31. Customization File Types and What You Can Change</h1><p>A practical guide to creating customer-layer models and choosing the correct extension point.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="cust-client-model">31.1 Customized client model</h3><p class="prose">Use Developer Studio’s <b>Customize This</b> action on the relevant core client. It creates the customer-layer counterpart. The custom file should declare <code>layer Cust;</code>. Keep only the changed definitions where the language supports partial customization; use <code>@Override</code> for supported replacement of a definition and <code>@Overtake</code> where the complete original definition must be replaced.</p>
+<pre><code>client OrderHandling;
+component ORDER;
+layer Cust;
+projection OrderHandling;
+
+-- Add a new navigator entry without replacing the core entry.
+navigator {
+   entry MyOrderAnalysis parent OrderNavigator.Order at index 250 {
+      label = &quot;My Order Analysis&quot;;
+      page MyOrderAnalysisPage;
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="cust-override-overtake-matrix">31.2 Override versus Overtake</h3>
+<div class="table-wrap"><table><thead><tr><th>Construct</th><th>Typical treatment</th><th>Meaning / caution</th></tr></thead><tbody>
+<tr><td>Navigator entry</td><td>Add a new entry; normally no override needed.</td><td>Avoid replacing the complete navigator tree merely to add one destination.</td></tr>
+<tr><td>Page / list / group / selector</td><td>Use <code>@Override</code> where supported.</td><td>Replace or extend the named model definition according to the syntax rules for that construct.</td></tr>
+<tr><td>Command</td><td>Commands are atomic in the documented customization model. Use <code>@Overtake</code> and rewrite the whole command.</td><td>Do not expect search-and-replace or partial command-script merging.</td></tr>
+<tr><td>New custom component</td><td>Define a uniquely named component in the Cust client or reusable fragment.</td><td>Check that the projection exposes every attribute/operation it uses.</td></tr>
+<tr><td>Core source</td><td>Do not directly edit shipped Core files for customer requirements.</td><td>Core changes are overwritten or create upgrade/maintenance problems.</td></tr>
+</tbody></table></div>
+<p class="prose">Annotation examples below are structural illustrations. The exact placement and whether a construct supports Override must be checked in the target release and Developer Studio parser.</p>
+<pre><code>@Override
+page OrderOverview using Orders {
+   -- customized page body
+}
+
+@Overtake
+command ReleaseOrder {
+   -- complete replacement command definition
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="custom-file-types">31.3 Customer files you may create</h3>
+<div class="table-wrap"><table><thead><tr><th>Custom source</th><th>When to create it</th><th>What can be changed</th></tr></thead><tbody>
+<tr><td>Cust <code>.client</code></td><td>Change an existing Aurena screen or add a customer navigator/page.</td><td>Add navigator entries; customize supported pages, lists, groups, selectors, dialogs, assistants and commands.</td></tr>
+<tr><td>New Cust <code>.client</code></td><td>Create a customer-owned screen that is not a modification of a core screen.</td><td>Define its own pages, components, commands and projection binding.</td></tr>
+<tr><td><code>.fragment</code> / customer fragment</td><td>Share common client definitions across screens.</td><td>Reusable selectors, groups, lists, dialogs or supported projection fragments.</td></tr>
+<tr><td>Cust <code>.projection</code></td><td>Expose additional data or operations for a custom UI, or customize a core projection.</td><td>Add supported entity sets, references, functions/actions and attributes through projection customization rules.</td></tr>
+<tr><td>Entity/model extension files</td><td>Only if the data model itself needs a new attribute/entity/relationship.</td><td>Extend data model using supported model-layer mechanisms; assess database migration and upgrade impact.</td></tr>
+<tr><td>PL/SQL / Java implementation</td><td>Implement business rules behind projection operations.</td><td>Server-side processing, validation, calculations and integration logic; never rely on UI logic for security.</td></tr>
+</tbody></table></div>
+<h3 id="change-boundaries">31.4 What can be changed in the client versus projection?</h3>
+<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Change in .client?</th><th>Also requires projection/server change?</th></tr></thead><tbody>
+<tr><td>Change field order, labels, size, grouping or page layout</td><td>Yes</td><td>Usually no, if the attributes already exist.</td></tr>
+<tr><td>Hide/disable a button based on UI context</td><td>Often yes</td><td>Yes, server-side authorization/business validation must still protect the operation.</td></tr>
+<tr><td>Add a new attribute not exposed by the projection</td><td>No, not by itself</td><td>Yes: projection/entity model and possibly database logic.</td></tr>
+<tr><td>Add a new server operation</td><td>Client command can call it</td><td>Yes: projection function/action and implementation.</td></tr>
+<tr><td>Change data validation/business rules</td><td>Client may show immediate feedback</td><td>Yes: enforce on server/API as authoritative validation.</td></tr>
+<tr><td>Change OData entity relationship or reference</td><td>No</td><td>Yes: projection model.</td></tr>
+<tr><td>Change database persistence structure</td><td>No</td><td>Yes: entity/database model and migration/deployment.</td></tr>
+</tbody></table></div>
+<header class="hero" id="32-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>32. Client File Header and Structural Keywords</h1><p>Detailed reference for the core model declaration and reusable composition statements.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="kw-core-1">32.1 `client`</h3><p class="prose">Declares the client model identity. Usually matches the model filename without extension.</p><p class="prose"><b>Example</b></p><pre><code>client MyOrderClient;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-2">32.2 `component`</h3><p class="prose">Associates the model with the IFS component owning the model.</p><p class="prose"><b>Example</b></p><pre><code>component ORDER;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-3">32.3 `layer`</h3><p class="prose">Declares the model layer. Core is shipped application content; Cust is customer customization.</p><p class="prose"><b>Example</b></p><pre><code>layer Cust;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-4">32.4 `projection`</h3><p class="prose">Selects the projection contract consumed by this client.</p><p class="prose"><b>Example</b></p><pre><code>projection MyOrderHandling;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-5">32.5 `description`</h3><p class="prose">Optional human-readable description in model tooling where supported.</p><p class="prose"><b>Example</b></p><pre><code>description = &quot;Order handling workspace&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-6">32.6 `include fragment`</h3><p class="prose">Includes a reusable fragment model. Fragment contents and supported projection fragments are incorporated into the consuming model.</p><p class="prose"><b>Example</b></p><pre><code>include fragment CommonOrderControls;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-7">32.7 `navigator`</h3><p class="prose">Begins the navigator-entry section.</p><p class="prose"><b>Example</b></p><pre><code>navigator { entry MyEntry { label = &quot;Orders&quot;; page MyPage; } }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-8">32.8 `entry`</h3><p class="prose">Declares one navigator entry.</p><p class="prose"><b>Example</b></p><pre><code>entry MyOrdersEntry parent OrderNavigator.Orders { label = &quot;My Orders&quot;; page MyOrdersPage; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-9">32.9 `parent`</h3><p class="prose">Specifies the parent navigator entry.</p><p class="prose"><b>Example</b></p><pre><code>parent OrderNavigator.Orders</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-10">32.10 `at index`</h3><p class="prose">Sets relative ordering/index for a navigator entry when used by the relevant syntax.</p><p class="prose"><b>Example</b></p><pre><code>at index 250</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-11">32.11 `page`</h3><p class="prose">Declares a page container.</p><p class="prose"><b>Example</b></p><pre><code>page MyOrdersPage using Orders { label = &quot;My Orders&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-12">32.12 `using`</h3><p class="prose">Binds a page/list to an entity set or declares a source/context according to the construct.</p><p class="prose"><b>Example</b></p><pre><code>page MyOrdersPage using Orders { }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-13">32.13 `label`</h3><p class="prose">Sets user-facing text.</p><p class="prose"><b>Example</b></p><pre><code>label = &quot;Order Details&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-14">32.14 `arrange`</h3><p class="prose">Defines a layout arrangement for controls inside a page/group.</p><p class="prose"><b>Example</b></p><pre><code>arrange { field OrderNo; field CustomerNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-15">32.15 `group`</h3><p class="prose">Declares a group of related fields/controls.</p><p class="prose"><b>Example</b></p><pre><code>group OrderHeader for Order { field OrderNo; field CustomerNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-16">32.16 `field`</h3><p class="prose">Displays an entity attribute or field in a supported control.</p><p class="prose"><b>Example</b></p><pre><code>field OrderNo { label = &quot;Order Number&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-17">32.17 `list`</h3><p class="prose">Declares a tabular/list control based on an entity or data source.</p><p class="prose"><b>Example</b></p><pre><code>list OrderLines for OrderLine { field LineNo; field PartNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-18">32.18 `selector`</h3><p class="prose">Declares a selector control for selecting/filtering records.</p><p class="prose"><b>Example</b></p><pre><code>selector OrderSelector for Order { field OrderNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-19">32.19 `static`</h3><p class="prose">Marks a selector or definition as static in the contexts that support it.</p><p class="prose"><b>Example</b></p><pre><code>selector StatusSelector for OrderStatus { static; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-20">32.20 `lov`</h3><p class="prose">Declares a List of Values control, typically using a reference or selector.</p><p class="prose"><b>Example</b></p><pre><code>lov CustomerRef with CustomerSelector;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-21">32.21 `command`</h3><p class="prose">Declares a user-invokable command.</p><p class="prose"><b>Example</b></p><pre><code>command ReleaseOrder { execute { call ReleaseOrder(OrderNo); } }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-22">32.22 `dialog`</h3><p class="prose">Declares a dialog container.</p><p class="prose"><b>Example</b></p><pre><code>dialog ConfirmReleaseDialog { label = &quot;Confirm release&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-23">32.23 `assistant`</h3><p class="prose">Declares a multi-step assistant/wizard.</p><p class="prose"><b>Example</b></p><pre><code>assistant CreateOrderAssistant { steps { step GeneralStep { } } }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-24">32.24 `steps`</h3><p class="prose">Contains the ordered step definitions of an assistant.</p><p class="prose"><b>Example</b></p><pre><code>steps { step GeneralStep { } step ReviewStep { } }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-25">32.25 `step`</h3><p class="prose">Declares one assistant step.</p><p class="prose"><b>Example</b></p><pre><code>step GeneralStep { label = &quot;General&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-core-26">32.26 `fragment`</h3><p class="prose">Fragment model declaration/section depends on fragment file grammar; it is a reusable model unit, not a runtime page by itself.</p><p class="prose"><b>Example</b></p><pre><code>-- Create a Fragment Model in Developer Studio; include it with: include fragment CommonOrderControls;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<header class="hero" id="33-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>33. Command Language and Interaction Keywords</h1><p>Commands connect UI events to client-side navigation, data refresh and projection operations.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="kw-command-1">33.1 `execute`</h3><p class="prose">Starts the command script body.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>command RefreshOrders { execute { refresh Orders; } }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-2">33.2 `set`</h3><p class="prose">Assigns a value to a command variable or supported client context variable.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>set SelectedOrderNo = OrderNo;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-3">33.3 `if / else`</h3><p class="prose">Conditional execution based on a boolean expression.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>if [OrderStatus = &quot;Released&quot;] { alert(&quot;Already released&quot;); } else { call ReleaseOrder(OrderNo); }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-4">33.4 `call`</h3><p class="prose">Invokes a projection function/action or supported client operation.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>call ReleaseOrder(OrderNo);</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-5">33.5 `refresh`</h3><p class="prose">Refreshes a page, list, entity set or data source after a change.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>refresh Orders;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-6">33.6 `navigate`</h3><p class="prose">Navigates to a page or supported destination.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>navigate MyOrderDetailsPage(OrderNo);</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-7">33.7 `open`</h3><p class="prose">Opens a dialog/page/destination in the supported command context.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>open ConfirmReleaseDialog;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-8">33.8 `close`</h3><p class="prose">Closes a dialog or assistant context where allowed.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>close;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-9">33.9 `alert`</h3><p class="prose">Displays a message/alert to the user.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>alert(&quot;Order released successfully&quot;);</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-10">33.10 `message`</h3><p class="prose">Defines or displays message content in supported command/control contexts.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>message = &quot;Please select an order&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-11">33.11 `confirm`</h3><p class="prose">Requests user confirmation before continuing.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>confirm(&quot;Do you want to release this order?&quot;);</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-12">33.12 `enabled`</h3><p class="prose">Boolean condition controlling whether a command/control can be invoked.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>enabled = [OrderStatus = &quot;Planned&quot;];</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-13">33.13 `visible`</h3><p class="prose">Boolean condition controlling visibility of a control.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>visible = [OrderStatus != &quot;Cancelled&quot;];</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-14">33.14 `init command`</h3><p class="prose">Runs initialization logic when the assistant is initialized.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>init command { set IsReady = true; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-15">33.15 `next command`</h3><p class="prose">Runs when moving to the next assistant step.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>next command { call ValidateOrder(OrderNo); }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-16">33.16 `finish command`</h3><p class="prose">Runs when completing the assistant.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>finish command { call CreateOrder(OrderNo); }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-17">33.17 `back command`</h3><p class="prose">Runs when navigating backward if supported by the assistant step.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>back command { refresh OrderDraft; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-18">33.18 `cancel command`</h3><p class="prose">Runs when the user cancels the assistant/dialog flow where supported.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>cancel command { close; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-19">33.19 `datacleanup`</h3><p class="prose">Defines cleanup behaviour when an assistant closes in releases that support it.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>datacleanup = ClearAssistantData;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-20">33.20 `stepvalidation`</h3><p class="prose">Controls automatic validation of steps in supported assistant flows.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>stepvalidation = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-21">33.21 `autopin`</h3><p class="prose">Controls whether records are automatically pinned in the supported command context.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>autopin = false;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-22">33.22 `logout`</h3><p class="prose">Logs the user out; documented as a terminal/last operation in a command.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>logout;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-23">33.23 `httprequest`</h3><p class="prose">Executes a supported HTTP request from the client command language; observe security/CORS and release restrictions.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>httprequest { -- request properties depend on target-release grammar }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-24">33.24 `formsubmit`</h3><p class="prose">Executes a form-submit request in releases that support it.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>formsubmit { action = SubmitUrl; input = FormPayload; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-25">33.25 `wfcall`</h3><p class="prose">Executes a workflow action that has been declared/configured as a workflow action.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>wfcall MyWorkflowAction;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-26">33.26 `urlparameter`</h3><p class="prose">Declares a URL parameter accessible to command execution in supported contexts.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>urlparameter OrderNo { name = &quot;orderNo&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-command-27">33.27 `name`</h3><p class="prose">Names the actual URL parameter in a urlparameter declaration.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>name = &quot;orderNo&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<header class="hero" id="34-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>34. Control Properties and Advanced UI Syntax</h1><p>Control-level properties and specialized controls; availability depends on the IFS Cloud target release.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="kw-property-1">34.1 `orderby`</h3><p class="prose">Sets default sort order for a list/data control.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>list OrderLines for OrderLine { orderby = LineNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-2">34.2 `size`</h3><p class="prose">Controls the display size of a field/control where supported.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field OrderNo { size = Large; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-3">34.3 `description`</h3><p class="prose">Provides secondary explanatory text for a field or selector.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field CustomerRef { description = CustomerRef.Name; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-4">34.4 `format`</h3><p class="prose">Selects a display/input format supported by the attribute type.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field PhoneNo { format = Phone; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-5">34.5 `readonly`</h3><p class="prose">Makes a field display-only in the client. This is not a server security rule.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field OrderNo { readonly = true; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-6">34.6 `required`</h3><p class="prose">Marks a field as required in the UI where supported. Enforce mandatory business data on the server too.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field CustomerNo { required = true; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-7">34.7 `visible`</h3><p class="prose">Controls UI visibility conditionally.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field InternalNote { visible = [IsInternal = true]; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-8">34.8 `enabled`</h3><p class="prose">Controls whether the user can interact with a control.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field ReleaseDate { enabled = [OrderStatus = &quot;Planned&quot;]; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-9">34.9 `orderby`</h3><p class="prose">Specifies sorting property in lists.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>list Orders for Order { orderby = OrderNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-10">34.10 `chartmode`</h3><p class="prose">Enables chart-mode behaviour for supported list controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>list OrderSummary for Order { chartmode = true; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-11">34.11 `conditionalformat`</h3><p class="prose">Declares conditional formatting rules for list rows/cells.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>conditionalformat { when [OrderStatus = &quot;Blocked&quot;] { backgroundformat = Red; } }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-12">34.12 `when`</h3><p class="prose">Condition inside conditional formatting or other conditional syntax.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>when [OrderStatus = &quot;Blocked&quot;] { backgroundformat = Red; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-13">34.13 `backgroundformat`</h3><p class="prose">Specifies background visual formatting for rows/cells in conditional formatting.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>backgroundformat = Red;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-14">34.14 `toolbar`</h3><p class="prose">Customizes/replaces toolbar items in supported controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>toolbar { command RefreshOrders; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-15">34.15 `exportenabled`</h3><p class="prose">Enables/disables export option in a supported toolbar.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>exportenabled = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-16">34.16 `sortenabled`</h3><p class="prose">Enables/disables sorting in a supported toolbar.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>sortenabled = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-17">34.17 `filterenabled`</h3><p class="prose">Enables/disables filtering in a supported toolbar.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>filterenabled = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-18">34.18 `viewsettingsenabled`</h3><p class="prose">Enables/disables view settings in supported controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>viewsettingsenabled = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-19">34.19 `columnsettingsenabled`</h3><p class="prose">Enables/disables column settings in supported controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>columnsettingsenabled = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-20">34.20 `savesearchenabled`</h3><p class="prose">Controls saved-search functionality for supported controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>savesearchenabled = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-21">34.21 `currentdatafilter`</h3><p class="prose">Displays relevant toggle details in the search pane when a current-data filter is applied.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>currentdatafilter = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-22">34.22 `copy / paste`</h3><p class="prose">Controls whether copy/paste options are enabled in supported fields/lists.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>copy = [CanCopy = true]; paste = [CanPaste = true];</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-23">34.23 `pasteoption`</h3><p class="prose">Defines how a field participates when copied rows are pasted.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>pasteoption = Allow;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-24">34.24 `summaryfilter`</h3><p class="prose">Filters which rows are included in a summary calculation.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>summaryfilter = [OrderStatus = &quot;Released&quot;];</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-25">34.25 `aggregate / summarize / compute / expression`</h3><p class="prose">Defines list aggregation and calculated summary values in newer releases; verify version support before use in 24R1.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>aggregate OrderTotals { summarize Amount; compute TotalWithTax = Amount * 1.18; expression = TotalWithTax; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-26">34.26 `htmltext bind`</h3><p class="prose">Displays bound/static HTML text in supported controls; use trusted/sanitized content.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>htmltext bind OrderHelpText;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-27">34.27 `contactimage / hideimage`</h3><p class="prose">Displays or suppresses a contact image in supported contact controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>contactimage = PersonImage; hideimage = false;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-28">34.28 `displaytimezone / additionaltimezones / showtimezonebadge`</h3><p class="prose">Controls timestamp display timezone and timezone indicators in releases that support these options.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>displaytimezone = &quot;Europe/London&quot;; showtimezonebadge = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-29">34.29 `formatmask / duration`</h3><p class="prose">Controls display masks and elapsed-duration formatting in releases that support them.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field ElapsedTime { duration = true; formatmask = &quot;HH:mm&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-30">34.30 `lengthmeasure / unit / mediaattribute`</h3><p class="prose">Configures LiDAR/measurement-related capture on supported numeric controls/devices.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>field MeasuredLength { lengthmeasure = true; unit = &quot;mm&quot;; mediaattribute = MeasurementImage; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-31">34.31 `remoteassistance`</h3><p class="prose">Declares a page as enabled for Remote Assistance where configured.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>remoteassistance = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-32">34.32 `enablerevisions`</h3><p class="prose">Controls whether document-revision UI is shown for supported document attachments.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>enablerevisions = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-33">34.33 `digitalsignature for / hashcontent`</h3><p class="prose">Declares digital-signature configuration and the content used for hashing.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>digitalsignature for Order { hashcontent = OrderNo, OrderDate; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-34">34.34 `signaturemappingattribute / excludefromsignaturemapping`</h3><p class="prose">Maps signature fields to another entity’s column or excludes fields from hash calculations.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>signaturemappingattribute = OrderNo; excludefromsignaturemapping = false;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-35">34.35 `panel`</h3><p class="prose">Defines tabs displayed inside a panel section.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>panel OrderPanel { tab GeneralTab; tab LinesTab; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-36">34.36 `repeatingsection`</h3><p class="prose">Declares a repeating section in supported controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>repeatingsection OrderContacts { field ContactName; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-37">34.37 `cardclick command`</h3><p class="prose">Associates a command with clicking a card in supported card/list layouts.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>cardclick command OpenOrderDetails;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-38">34.38 `draggable / drag`</h3><p class="prose">Enables drag source behaviour and maps values needed to initiate a drag operation.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>draggable = true; drag { -- map source fields to target fields }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-39">34.39 `ganttchart / duration / startlocation / endlocation`</h3><p class="prose">Defines Gantt/timeline data and schedule geometry in supported controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>ganttchart { startlocation = PlannedStart; endlocation = PlannedEnd; duration = PlannedHours; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-40">34.40 `mapzoomlevel / radiuslimit / maxhits / heatmap`</h3><p class="prose">Configures initial map zoom, geographic result limits and heatmap behaviour.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>mapzoomlevel = 8; radiuslimit = 25; maxhits = 500; heatmap = true;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-41">34.41 `location / route / polyline / region`</h3><p class="prose">Defines geographic points, routes, lines and regions for map controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>location = SiteLocation; route = DeliveryRoute; polyline = RouteGeometry; region = ServiceArea;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-42">34.42 `pinstyle / shape / categorylabel / clustercommand`</h3><p class="prose">Controls map pin appearance, categories and cluster interactions.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>pinstyle { shape = Circle; categorylabel = &quot;Warehouse&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-43">34.43 `kanbanboard / kanbancolumn / kanbancard / groupby`</h3><p class="prose">Defines a Kanban board, its columns/cards and grouping field.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>kanbanboard OrdersBoard { groupby = OrderStatus; kanbancolumn OrderStatus; kanbancard OrderNo; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-44">34.44 `autoswitch / primary / secondary / zoomlevels`</h3><p class="prose">Configures Gantt timescale switching and primary/secondary time scales.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>autoswitch = true; primary = Month; secondary = Week;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-45">34.45 `toggle / alignment / value / unit`</h3><p class="prose">Defines legend toggle, icon alignment or snap interval values in specialized controls.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>toggle = true; alignment = Center; value = 15; unit = Minute;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-46">34.46 `colorpalette / columns / colorvalue`</h3><p class="prose">Defines palette layout and individual palette colour values.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>colorpalette StatusPalette { columns = 4; colorvalue = &quot;#2E7D32&quot;; }</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-47">34.47 `itemfocus / showdependencies / headersort / verticalmoveitems`</h3><p class="prose">Controls Gantt item focus, dependency visibility, header sorting and vertical drag movement.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>showdependencies = true; headersort = true; verticalmoveitems = false;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-48">34.48 `searchoperator`</h3><p class="prose">Chooses how multiple LOV values combine into a search filter.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>searchoperator = Or;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-49">34.49 `onlineflow / displayarea`</h3><p class="prose">Controls signing-flow mode or command placement in supported native clients.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>onlineflow = true; displayarea = Toolbar;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-50">34.50 `signdocument into / documenttype`</h3><p class="prose">Triggers document signing and declares the document type in supported signing flows.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>signdocument into SignedDocument; documenttype = &quot;ORDER&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-51">34.51 `filenameprefix`</h3><p class="prose">Sets a prefix for generated filenames in supported document/file operations.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>filenameprefix = &quot;OrderAttachment&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-52">34.52 `tab`</h3><p class="prose">Navigates to a new tab in releases that support this command syntax.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>tab MyOrderPage;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-53">34.53 `headerlogo`</h3><p class="prose">Defines a header logo in supported client configurations.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>headerlogo = CompanyLogo;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-54">34.54 `parameter / keyref / luname`</h3><p class="prose">Supplies parameter/key/LU metadata for specialized framework features; exact context is feature-specific.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>parameter = OrderNo; keyref = OrderKeyRef; luname = &quot;CustomerOrder&quot;;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="kw-property-55">34.55 `wfcall`</h3><p class="prose">Invokes a configured workflow action from a client command.</p><p class="prose"><b>Illustrative pattern</b></p><pre><code>wfcall ApproveOrderWorkflow;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<header class="hero" id="35-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>35. Specialized Controls and Model Patterns</h1><p>Advanced UI components that are not always required in a basic page, but are useful in complex IFS applications.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="pattern-1">35.1 Lists and list views</h3><p class="prose">Use a list for a collection of entity records. Configure visible fields, default ordering, selectors, row commands and toolbar options. Keep the projection entity set and list entity aligned.</p><pre><code>list UtilityBills for UtilityBill {
+   orderby = BillDate desc;
+   field BillNo;
+   field BillDate;
+   field SupplierNo;
+   command OpenBill;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-2">35.2 LOVs and references</h3><p class="prose">A LOV is a UI selection experience; a projection reference defines the data relationship. The LOV selector must expose the attributes needed for search/display and the reference must exist in the projection.</p><pre><code>lov SupplierRef with SupplierSelector {
+   label = &quot;Supplier&quot;;
+   description = SupplierRef.Name;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-3">35.3 Dialogs</h3><p class="prose">Use a dialog for a focused interaction that should not require a full page navigation. Put its fields in a group and use commands to confirm/cancel.</p><pre><code>dialog RejectDialog {
+   label = &quot;Reject Request&quot;;
+   group RejectDetails for Request {
+      field RejectionReason;
+   }
+   command ConfirmReject;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-4">35.4 Assistants</h3><p class="prose">Use an assistant for a guided multi-step process. Keep step-specific fields in groups and use next/finish commands for validation and final server calls.</p><pre><code>assistant CreateUtilityBill {
+   steps {
+      step HeaderStep { group BillHeader for UtilityBill; }
+      step LinesStep { list BillLines for UtilityBillLine; }
+   }
+   finish command { call CreateUtilityBill(...); }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-5">35.5 Fragments</h3><p class="prose">Use fragments to share definitions instead of duplicating identical selectors/groups/dialogs across client models. Avoid duplicate component names when included.</p><pre><code>-- In consuming client model
+include fragment CommonSupplierSelector;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-6">35.6 Conditional formatting</h3><p class="prose">Use conditional formatting to help users identify records visually. It should communicate state, not replace the actual status field or business rules.</p><pre><code>conditionalformat {
+   when [Status = &quot;Blocked&quot;] { backgroundformat = Red; }
+   when [Status = &quot;Released&quot;] { backgroundformat = Green; }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-7">35.7 Map controls</h3><p class="prose">A map needs a location-bearing data source and suitable coordinates/address metadata. Map controls can include pins, regions, routes and clustering depending on version.</p><pre><code>-- Conceptual map configuration
+mapzoomlevel = 7;
+location = SiteLocation;
+route = DeliveryRoute;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-8">35.8 Gantt controls</h3><p class="prose">Gantt models require row/item identity, start/end/duration and optional dependency metadata. Validate the exact data contract and syntax for your release.</p><pre><code>-- Conceptual Gantt fields
+nodeganttrow = ResourceId;
+nodeitemid = TaskId;
+nodeitemstart = PlannedStart;
+nodeitemend = PlannedEnd;</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-9">35.9 Kanban controls</h3><p class="prose">Kanban groups records into swimlanes/columns and cards. The grouping attribute and card fields must be available in the data source.</p><pre><code>kanbanboard WorkQueue {
+   groupby = Status;
+   kanbancolumn Status;
+   kanbancard TaskNo;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-10">35.10 Chart and aggregation</h3><p class="prose">Use charts/aggregates for visual summaries. Check target release availability; aggregation syntax added in later releases must not be copied into 24R1 without validation.</p><pre><code>-- Conceptual only; release-specific syntax
+aggregate MonthlyTotals {
+   summarize Amount;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-11">35.11 Digital signatures</h3><p class="prose">Digital signature syntax configures what is signed and how fields map into the signed content. Actual signing also depends on document management, certificate and server configuration.</p><pre><code>digitalsignature for PurchaseOrder {
+   hashcontent = OrderNo, OrderDate, SupplierNo;
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<h3 id="pattern-12">35.12 JSON viewer / smart editor</h3><p class="prose">These are later-release features in the public syntax catalogue. Treat as out of scope for a strict 24R1 implementation unless your target version explicitly supports them.</p><pre><code>-- Version-gated feature: check syntax catalogue before use.</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<header class="hero" id="36-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>36. Version Matrix and Safe Use of the Syntax Catalogue</h1><p>How to read the IFS client syntax reference without accidentally using a feature introduced after your application release.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<p class="prose">The public IFS Client Syntaxes catalogue lists a target-version column. Treat that version as a feature-introduction marker, not as proof that every property is available in every earlier release. For a 24R1 baseline, prioritize entries marked 24R1-GA or earlier; treat 24R1-EA as early-access/version-dependent; do not use entries introduced in 24R2, 25R1, 25R2 or 26R1/26R2 unless the installed target environment explicitly supports them.</p>
+<div class="table-wrap"><table><thead><tr><th>Catalogue marker</th><th>How to interpret for a 24R1 project</th></tr></thead><tbody>
+<tr><td>21R1 / 21R2 / 22R1 / 22R2 / 23R1 / 23R2 GA</td><td>Generally predates 24R1; still validate exact feature and syntax in your target build.</td></tr>
+<tr><td>24R1-GA</td><td>Introduced/available in 24R1 GA according to catalogue.</td></tr>
+<tr><td>24R1-EA</td><td>Early access marker; verify whether it is present and supported in your specific 24R1 update/build.</td></tr>
+<tr><td>24R2 and later</td><td>Do not assume availability in 24R1. Examples include timeline date properties introduced in 24R2 and newer control enhancements.</td></tr>
+<tr><td>25R1 / 25R2 / 26R1 / 26R2</td><td>Later release features. Exclude from 24R1 implementation unless explicitly backported/documented.</td></tr>
+</tbody></table></div>
+<p class="prose">The syntax catalogue includes specialized syntax beyond the everyday page grammar. It is a catalogue of properties/features, not a complete grammar specification. Some rows are nested properties or contextual terms rather than standalone statements; some entries have no description; some are duplicates for different contexts. The Developer Studio parser and target-version documentation remain authoritative.</p>
+<h3 id="24r1-supported-catalogue">36.1 Notable syntax-catalogue features at or before 24R1</h3>
+<div class="table-wrap"><table><thead><tr><th>Feature family</th><th>Examples listed at/before 24R1</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>Page and navigation</td><td>panel, repeatingsection, homepage</td><td>Page structure, tab panels, repeated UI sections and entity homepage behaviour.</td></tr>
+<tr><td>Formatting and lists</td><td>conditionalformat, when, backgroundformat, exportenabled, sortenabled, filterenabled, viewsettingsenabled, columnsettingsenabled</td><td>List row/cell formatting and toolbar behaviour.</td></tr>
+<tr><td>Assistant and commands</td><td>stepvalidation, autopin, logout, httprequest, signdocument into, navigateswitch, refresh using, cardclick command</td><td>Assistant validation, command flow and specialized actions.</td></tr>
+<tr><td>Maps and routes</td><td>radiuslimit, shape, mapzoomlevel, location, polyline, route, startlocation, endlocation, pinstyle</td><td>Map pins, route geometry and location visualisation.</td></tr>
+<tr><td>Gantt / scheduling</td><td>autoswitch, primary, secondary, toggle, alignment, value, unit, itemfocus, showdependencies, drag, ganttchart, duration</td><td>Timeline and scheduling interactions.</td></tr>
+<tr><td>Time zones</td><td>displaytimezone, additionaltimezones, showtimezonebadge (24R1-EA)</td><td>Displaying timestamps in configured zones.</td></tr>
+<tr><td>Digital signature</td><td>digitalsignature for, hashcontent, signaturemappingattribute, excludefromsignaturemapping</td><td>Signing and hash-content mapping.</td></tr>
+<tr><td>File / document operations</td><td>documenttype, enablerevisions, filenameprefix</td><td>Document signing and attachment behaviour.</td></tr>
+<tr><td>Other</td><td>savesearchenabled, searchoperator, contactimage, hideimage, remoteassistance, wfcall, formsubmit</td><td>Search, contact widgets, remote assistance, workflow and form submission.</td></tr>
+</tbody></table></div>
+<header class="hero" id="37-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>37. Practical End-to-End Customization Example</h1><p>A sample change showing how client, projection, fragment and server-side implementation responsibilities fit together.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<h3 id="utility-bill-example-requirement">37.1 Requirement</h3><p class="prose">Add a customer-specific Utility Bill Analysis page, display bill headers and line totals, provide a supplier selector, and add a command to recalculate the bill. Assume the required entity sets and operation are already exposed by the projection; otherwise extend the projection first.</p>
+<h3 id="utility-bill-example-projection">37.2 Projection contract checklist</h3><p class="prose">The projection must expose the UtilityBill entity set, UtilityBillLine entity set/reference, supplier reference/LOV source and RecalculateBill action/function. The client cannot invent a server operation or access an entity attribute that the projection does not expose.</p>
+<h3 id="utility-bill-example-client">37.3 Customer client model</h3>
+<pre><code>client CUtilityBillAnalysis;
+component CUST;
+layer Cust;
+projection CUtilityBillHandling;
+
+navigator {
+   entry CUtilityBillAnalysisEntry parent UtilityNavigator.Root at index 250 {
+      label = &quot;Utility Bill Analysis&quot;;
+      page CUtilityBillAnalysisPage;
+   }
+}
+
+page CUtilityBillAnalysisPage using UtilityBills {
+   label = &quot;Utility Bill Analysis&quot;;
+   group BillHeader for UtilityBill {
+      field BillNo;
+      field BillDate;
+      lov SupplierRef with SupplierSelector;
+   }
+   list BillLines for UtilityBillLine {
+      field LineNo;
+      field UtilityType;
+      field Quantity;
+      field Amount;
+   }
+   command RecalculateBillCommand;
+}
+
+command RecalculateBillCommand {
+   execute {
+      call RecalculateBill(BillNo);
+      refresh UtilityBills;
+      alert(&quot;Bill recalculated&quot;);
+   }
+}</code><button class="copy" aria-label="Copy code">Copy</button></pre>
+<p class="prose">This is a learning pattern, not a guaranteed drop-in implementation: exact entity names, reference names, command call signature and page binding must match the projection in your project. Use the generated model skeleton and syntax completion in Developer Studio.</p>
+<h3 id="customization-validation-checklist">37.4 Validation checklist</h3>
+<div class="bullet">• Use the Cust layer for customer-specific changes.</div>
+<div class="bullet">• Confirm that the projection referenced by the client exists and is deployed.</div>
+<div class="bullet">• Confirm all entity sets, references, attributes and operations exist in the projection.</div>
+<div class="bullet">• Generate the projection first when it has changed; then generate the client.</div>
+<div class="bullet">• Inspect the generation output and _ant_generate_db.log for errors.</div>
+<div class="bullet">• Deploy to a development/test environment and reload the IFS Cloud Web client.</div>
+<div class="bullet">• Test with users who have both permitted and restricted access.</div>
+<div class="bullet">• After an IFS update, run Update Analyzer and retest Override/Overtake customizations.</div>
+<header class="hero" id="38-expanded"><div class="eyebrow">IFS CLOUD · CLIENT MODEL REFERENCE</div><h1>38. Official Reference Links and Accuracy Notes</h1><p>Use the IFS syntax catalogue and release-specific technical documentation as the final authority.</p><div class="hero-meta"><span>Expanded reference</span><span>Syntax + examples</span><span>24R1 baseline</span></div></header>
+<p class="prose">Official references used to expand this guide:</p>
+<div class="bullet"><a href="https://developer.ifs.com/assets/pages/ClientSyntaxCloud.html" target="_blank" rel="noopener">IFS Client File Syntaxes catalogue</a> — syntax names, descriptions and target-version markers.</div>
+<div class="bullet"><a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/100_how_to_develop_aurena_pages/010_getting_started/" target="_blank" rel="noopener">IFS Cloud 24R1 – Getting Started with Aurena Page Development</a> — client/projection architecture and generation lifecycle.</div>
+<div class="bullet"><a href="https://docs.ifs.com/techdocs/24r1/060_development/022_user_interface/030_aurena_dev/120_handling_customizations/020_create_new_customizations/" target="_blank" rel="noopener">IFS Cloud 24R1 – Create a New Web Customization</a> — Cust layer, Override, Overtake and deployment considerations.</div>
+<div class="callout">Accuracy note: the examples in this expansion are grouped into (1) core grammar patterns already covered by the guide, (2) documented feature/property names from the public syntax catalogue, and (3) illustrative patterns where the exact grammar is context- or release-dependent. The catalogue itself contains later-release features; those are explicitly version-gated above. Never copy a later-release feature into a 24R1 project solely because it appears in the current catalogue.</div>
+    <div class="footer">IFS Cloud Client File (.client) Development Guide · Use the documentation matching your IFS Cloud release to validate exact syntax and control availability.</div>
+  </main>
+</div>
+<script>
+const search=document.getElementById('guide-search');
+search.addEventListener('input',()=>{
+ const q=search.value.toLowerCase();
+ document.querySelectorAll('.toc a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'block':'none';});
+});
+document.querySelectorAll('pre .copy').forEach(btn=>{
+ btn.addEventListener('click',async()=>{
+  const text=btn.parentElement.querySelector('code').innerText;
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200);}
+  catch(e){btn.textContent='Select code';}
+ });
+});
+const headings=[...document.querySelectorAll('.content h2[id],.content h3[id]')];
+const links=[...document.querySelectorAll('.toc a')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+  }
+ });
+},{rootMargin:'-15% 0px -75% 0px'});
+headings.forEach(h=>observer.observe(h));
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git & GitHub — Complete Command Guide</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--text:#182230;--muted:#657386;--line:#e4e9f1;--blue:#2864d8;--blue2:#eaf1ff;--code:#111827;--green:#16845b;--shadow:0 8px 28px rgba(25,45,80,.07)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 24px;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;white-space:nowrap}.logo-mark{background:#172b4d;color:#fff;border-radius:10px;padding:5px 9px;font-weight:900}
+.topnote{color:var(--muted);font-size:13px}.search{margin-left:auto;width:min(360px,40vw);position:relative}.search input{width:100%;padding:10px 13px 10px 38px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fafbfd}.search span{position:absolute;left:12px;top:8px;color:#8090a4}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 66px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto}
+.navtitle{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8995a6;font-weight:800;padding:12px 10px 5px}
+.nav button{width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:8px;color:#536174;font:inherit;font-size:13px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.nav button:hover{background:#f4f7fc;color:var(--blue)}.nav button.active{background:var(--blue2);color:#1e55bc;font-weight:700}
+main{padding:36px clamp(20px,5vw,72px) 80px;max-width:1120px;width:100%;margin:0 auto}
+.eyebrow{color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-1.4px;margin:10px 0 14px}h2{font-size:25px;letter-spacing:-.5px;margin:34px 0 12px}h3{font-size:18px;margin:25px 0 8px}
+p{color:#455366;margin:8px 0 14px}.lead{font-size:17px;max-width:760px;color:#536174}
+.hero{background:linear-gradient(120deg,#10294f,#245bc4);color:#fff;border-radius:18px;padding:32px;margin:10px 0 24px;box-shadow:var(--shadow)}
+.hero h1{max-width:700px}.hero p{color:#dce7ff;max-width:700px}.hero .eyebrow{color:#a9c5ff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pill{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;font-size:12px;color:#e8efff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 3px 12px rgba(20,40,70,.025)}.card strong{display:block;font-size:23px;color:#1f4fa8}.card span{font-size:13px;color:var(--muted)}
+.callout{border:1px solid #d8e5ff;background:#f1f6ff;border-radius:12px;padding:15px 17px;margin:18px 0;color:#344967}.callout strong{color:#194da8}
+.section{display:none;animation:fade .18s ease}.section.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 22px;font-size:13px}th{text-align:left;background:#eef3fa;color:#34445b;font-weight:750}td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td code{white-space:normal}
+pre{background:var(--code);color:#e6edf7;border-radius:11px;padding:15px 17px;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;position:relative;margin:10px 0 15px}
+.copy{position:absolute;right:9px;top:8px;background:#2b3545;border:1px solid #4a5567;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf1f7;color:#1e4c91;padding:2px 5px;border-radius:5px;font-size:.92em}
+.cmd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:13px 0;box-shadow:0 2px 9px rgba(20,40,70,.025)}
+.cmd h3{margin:0 0 4px}.cmd p{margin:5px 0 8px;font-size:14px}.cmd small{color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit;font-weight:650;color:#34445b}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn:hover{filter:brightness(.97)}
+.searchresults{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;position:absolute;top:48px;left:0;right:0;max-height:360px;overflow:auto;box-shadow:var(--shadow);z-index:8}.searchresults button{display:block;width:100%;text-align:left;padding:10px 13px;border:0;border-bottom:1px solid var(--line);background:#fff;cursor:pointer}.searchresults button:hover{background:#f4f7fc}.searchresults b{display:block}.searchresults small{color:var(--muted)}
+.quizbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}.option{display:block;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer}.option:hover{border-color:#9ab6ed;background:#f8faff}.feedback{font-weight:700;margin-top:12px}.progress{height:7px;background:#e8edf5;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
+footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;color:#8490a0;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}.nav{display:flex;overflow:auto;gap:5px}.navtitle{display:none}.nav button{white-space:nowrap;width:auto}.topnote{display:none}main{padding:25px 17px 60px}header{padding:0 14px}.search{width:45vw}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="logo-mark">git</span> Command Guide</div>
+  <div class="topnote">A practical Git & GitHub learning resource</div>
+  <div class="search"><span>⌕</span><input id="search" placeholder="Search commands, concepts..." autocomplete="off"><div id="results" class="searchresults"></div></div>
+</header>
+<div class="layout">
+<aside>
+  <div class="navtitle">Getting started</div><nav class="nav" id="nav">
+    <button class="active" data-page="home">⌂ Overview</button>
+    <button data-page="fundamentals">01 · Fundamentals</button>
+    <button data-page="setup">02 · Installation & setup</button>
+    <button data-page="basic">03 · Basic commands</button>
+    <button data-page="branch">04 · Branching & merging</button>
+    <button data-page="remote">05 · Remote & GitHub</button>
+    <button data-page="undo">06 · Undo & recovery</button>
+    <button data-page="tags">07 · Tags & releases</button>
+    <button data-page="debug">08 · Search & debugging</button>
+    <button data-page="advanced">09 · Advanced repository tools</button>
+    <button data-page="plumbing">10 · Plumbing commands</button>
+    <button data-page="keywords">11 · Flags & keywords</button>
+    <button data-page="workflow">12 · Real-world workflow</button>
+    <button data-page="conflicts">13 · Merge conflicts</button>
+    <button data-page="errors">14 · Common errors</button>
+    <button data-page="ghcli">15 · GitHub CLI</button>
+    <button data-page="cheatsheet">16 · Cheat sheet</button>
+    <button data-page="roadmap">17 · Learning roadmap</button>
+    <button data-page="resources">18 · Official resources</button>
+    <div class="navtitle">Expanded reference</div>
+    <button data-page="catalog">19 · Git command directory</button>
+    <button data-page="glossary">20 · Complete keyword glossary</button>
+    <div class="navtitle">Practice</div>
+    <button data-page="practice">✓ Knowledge check</button>
+  </nav>
+</aside>
+<main>
+<section class="section active" id="home">
+ <div class="hero"><div class="eyebrow">Interactive documentation</div><h1>Learn Git. Understand every command. Build with confidence.</h1><p>A structured reference to Git and GitHub: command meanings, proper syntax, practical examples, collaboration workflows, recovery techniques and advanced concepts.</p><div class="pills"><span class="pill">20 reference chapters</span><span class="pill">Command search</span><span class="pill">Copyable examples</span><span class="pill">Practice quiz</span></div></div>
+ <p class="lead">Use the chapter navigation to explore the guide. Search for a command such as <code>git rebase</code>, <code>git stash</code> or <code>git reset</code> to jump directly to its explanation.</p>
+ <div class="cards"><div class="card"><strong>4</strong><span>Core areas: working tree, staging, local and remote</span></div><div class="card"><strong>18</strong><span>Structured chapters</span></div><div class="card"><strong>100+</strong><span>Everyday commands and examples</span></div><div class="card"><strong>1</strong><span>Practical development workflow</span></div></div>
+ <h2>Start with the Git workflow</h2><p>Git records changes through a repeatable cycle: edit files, stage selected changes, commit a snapshot, then share commits with a remote repository.</p>
+ <pre>Working directory  →  Staging area  →  Local repository  →  Remote repository
+      edit                 git add          git commit          git push
+                         git restore --staged</pre>
+ <div class="callout"><strong>Git vs GitHub:</strong> Git is the version-control system running locally and across repositories. GitHub is a hosting and collaboration platform. You can use Git without GitHub.</div>
+ <h2>Suggested first steps</h2><ol><li>Install Git and configure your name and email.</li><li>Create a test repository with <code>git init</code>.</li><li>Practise <code>git status</code>, <code>git add</code> and <code>git commit</code>.</li><li>Create a branch and merge it.</li><li>Connect a remote and practise push, fetch and pull.</li></ol>
+ <div class="actions"><button class="btn primary" onclick="showPage('fundamentals')">Begin learning →</button><button class="btn" onclick="showPage('cheatsheet')">Open command cheat sheet</button></div>
+</section>
+<section class="section" id="fundamentals"><div class="eyebrow">Chapter 01</div><h1>Understanding Git fundamentals</h1><p class="lead">Git tracks the history of a project and lets you work safely across versions and branches.</p>
+<table><tr><th>Component</th><th>Meaning</th></tr><tr><td>Working directory</td><td>Your project files where you make changes.</td></tr><tr><td>Staging area (index)</td><td>A preparation area where you select changes for the next commit.</td></tr><tr><td>Local repository</td><td>Stores commits and project history on your computer.</td></tr><tr><td>Remote repository</td><td>A repository hosted elsewhere, such as GitHub.</td></tr></table>
+<h2>Important terminology</h2><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Repository</td><td>A project tracked by Git.</td></tr><tr><td>Commit</td><td>A saved snapshot of project content and metadata.</td></tr><tr><td>Branch</td><td>An independent line of development.</td></tr><tr><td>main</td><td>Common name for the primary branch.</td></tr><tr><td>HEAD</td><td>Reference to the current checkout position.</td></tr><tr><td>Origin</td><td>Conventional name for the default remote.</td></tr><tr><td>Upstream</td><td>The branch a local branch tracks, or a source branch it is based on depending on context.</td></tr><tr><td>Merge</td><td>Combines histories from branches.</td></tr><tr><td>Rebase</td><td>Reapplies commits on a different base.</td></tr><tr><td>Conflict</td><td>Git cannot automatically reconcile overlapping changes.</td></tr><tr><td>Tag</td><td>A named reference commonly used to mark a release.</td></tr><tr><td>Stash</td><td>Temporarily stores work in progress.</td></tr><tr><td>Clone</td><td>Creates a local copy of a repository.</td></tr><tr><td>Fetch</td><td>Downloads remote data without integrating it into the current branch.</td></tr><tr><td>Pull</td><td>Fetches and integrates remote changes.</td></tr><tr><td>Push</td><td>Uploads local commits to a remote.</td></tr><tr><td>Fork</td><td>A server-side copy of another repository, often used for contributions.</td></tr></table></section>
+<section class="section" id="setup"><div class="eyebrow">Chapter 02</div><h1>Installation & initial configuration</h1><p>Install Git from <a href="https://git-scm.com/install/" target="_blank" rel="noopener">git-scm.com/install</a>, then open Git Bash, a terminal or the VS Code terminal.</p>
+<div class="cmd"><h3>Check the installed version</h3><pre>git --version</pre><p>Prints the installed Git version.</p></div>
+<div class="cmd"><h3>Set your commit identity</h3><pre>git config --global user.name "Your Name"
+git config --global user.email "your@email.com"</pre><p>Sets the author name and email recorded in commits. Use the identity you intend to associate with your work.</p></div>
+<div class="cmd"><h3>Inspect configuration</h3><pre>git config --list
+git config user.name
+git config user.email</pre></div>
+<div class="cmd"><h3>Useful defaults and aliases</h3><pre>git config --global core.editor "code --wait"
+git config --global init.defaultBranch main
+git config --global alias.st status</pre><p>Sets VS Code as editor, chooses <code>main</code> for newly initialized repositories, and creates <code>git st</code> as an alias for <code>git status</code>.</p></div>
+<table><tr><th>Scope</th><th>Option</th><th>Applies to</th></tr><tr><td>System</td><td><code>--system</code></td><td>All users on the computer.</td></tr><tr><td>Global</td><td><code>--global</code></td><td>Your user account.</td></tr><tr><td>Local</td><td><code>--local</code></td><td>Current repository.</td></tr></table><p>Local settings generally take precedence over global and system settings.</p></section>
+<section class="section" id="basic"><div class="eyebrow">Chapter 03</div><h1>Basic Git commands</h1><p class="lead">The commands used in the everyday edit–stage–commit cycle.</p>
+<div id="basicCommands"></div></section>
+<section class="section" id="branch"><div class="eyebrow">Chapter 04</div><h1>Branching, merging & rebasing</h1><p class="lead">Use branches to isolate work, then integrate changes when they are ready.</p>
+<div id="branchCommands"></div>
+<div class="callout"><strong>Team safety:</strong> Rebasing rewrites commit identities. Avoid rebasing commits other people may already depend on unless the team has agreed on that workflow.</div></section>
+<section class="section" id="remote"><div class="eyebrow">Chapter 05</div><h1>Remote repositories & GitHub</h1><p>Remotes connect your local repository to hosted repositories. <code>origin</code> is a conventional remote name, not a special reserved word.</p><div id="remoteCommands"></div></section>
+<section class="section" id="undo"><div class="eyebrow">Chapter 06</div><h1>Undo, reset & recovery</h1><p class="lead">Choose the undo command based on whether changes are unstaged, staged, committed locally or already shared.</p><div id="undoCommands"></div><div class="callout"><strong>Destructive operations:</strong> <code>git reset --hard</code> and <code>git clean -fd</code> can permanently discard work that Git does not otherwise retain. Preview and back up first.</div></section>
+<section class="section" id="tags"><div class="eyebrow">Chapter 07</div><h1>Tags & releases</h1><p>Tags give meaningful names to particular commits, often for software releases.</p><pre>git tag
+git tag v1.0
+git tag -a v1.0 -m "First release"
+git show v1.0
+git tag -d v1.0
+git push origin v1.0
+git push origin --tags
+git push origin --delete v1.0</pre><p>A lightweight tag is a simple reference. An annotated tag stores tagger information, a date and a message.</p></section>
+<section class="section" id="debug"><div class="eyebrow">Chapter 08</div><h1>Searching, comparing & debugging</h1><table><tr><th>Command</th><th>Purpose</th><th>Example</th></tr><tr><td><code>git blame</code></td><td>Shows the last commit affecting each line.</td><td><code>git blame employee.sql</code></td></tr><tr><td><code>git grep</code></td><td>Searches tracked files.</td><td><code>git grep "SELECT"</code></td></tr><tr><td><code>git bisect</code></td><td>Uses binary search to find a problematic commit.</td><td><code>git bisect start</code></td></tr><tr><td><code>git describe</code></td><td>Names a commit relative to a nearby tag.</td><td><code>git describe --tags</code></td></tr><tr><td><code>git shortlog</code></td><td>Summarizes commits by author.</td><td><code>git shortlog -s -n</code></td></tr><tr><td><code>git range-diff</code></td><td>Compares two commit series.</td><td><code>git range-diff main...feature</code></td></tr><tr><td><code>git show-branch</code></td><td>Displays branch relationships.</td><td><code>git show-branch --all</code></td></tr></table>
+<h2>Bisect example</h2><pre>git bisect start
+git bisect bad
+git bisect good &lt;known_good_commit&gt;
+# Test the checked-out candidate:
+git bisect good
+# or:
+git bisect bad
+# Finish:
+git bisect reset</pre><p>Continue marking candidate commits good or bad until Git narrows down the first problematic change.</p></section>
+<section class="section" id="advanced"><div class="eyebrow">Chapter 09</div><h1>Advanced repository tools</h1>
+<h2>.gitignore</h2><p>Lists patterns for untracked files that Git should ignore.</p><pre># Log files
+*.log
+# Environment files
+.env
+# Temporary files
+*.tmp
+# Build output
+build/
+dist/
+# IDE settings
+.vscode/
+# Local configuration
+config.local.json</pre><pre>git check-ignore -v config.local.json
+git ls-files
+git ls-files --others --exclude-standard
+git rm --cached config.local.json</pre><p>Ignoring a file does not untrack it if it was already committed. Remove it from the index with <code>git rm --cached</code>.</p>
+<h2>Submodules</h2><pre>git submodule add &lt;repository_url&gt;
+git submodule init
+git submodule update
+git submodule update --init --recursive
+git submodule status</pre><p>Submodules embed a reference to another repository inside your project.</p>
+<h2>Worktrees</h2><pre>git worktree list
+git worktree add ../feature-folder feature-report
+git worktree add -b hotfix ../hotfix-folder main
+git worktree remove ../feature-folder</pre><p>Worktrees let you check out multiple branches in separate directories.</p>
+<h2>Other maintenance commands</h2><table><tr><th>Command</th><th>Use</th></tr><tr><td><code>git archive --format=zip HEAD -o project.zip</code></td><td>Creates a ZIP archive of a tree.</td></tr><tr><td><code>git gc</code></td><td>Runs repository cleanup and optimization.</td></tr><tr><td><code>git fsck</code></td><td>Checks object connectivity and validity.</td></tr><tr><td><code>git bundle create backup.bundle --all</code></td><td>Creates a portable repository bundle.</td></tr><tr><td><code>git bundle verify backup.bundle</code></td><td>Verifies a bundle.</td></tr><tr><td><code>git rerere</code></td><td>Reuses recorded conflict resolutions.</td></tr></table><pre>git config --global rerere.enabled true
+git rerere status
+git rerere diff</pre></section>
+<section class="section" id="plumbing"><div class="eyebrow">Chapter 10</div><h1>Plumbing & internal Git commands</h1><p>Porcelain commands are high-level commands intended for everyday users. Plumbing commands are lower-level tools for working with Git objects, references and the index.</p>
+<h2>Object inspection</h2><table><tr><th>Command</th><th>Meaning</th><th>Example</th></tr><tr><td><code>git cat-file</code></td><td>Displays object contents or metadata.</td><td><code>git cat-file -p HEAD</code></td></tr><tr><td><code>git hash-object</code></td><td>Calculates an object hash.</td><td><code>git hash-object employee.sql</code></td></tr><tr><td><code>git ls-tree</code></td><td>Lists a tree's contents.</td><td><code>git ls-tree HEAD</code></td></tr><tr><td><code>git rev-parse</code></td><td>Resolves revisions and repository paths.</td><td><code>git rev-parse HEAD</code></td></tr><tr><td><code>git rev-list</code></td><td>Lists reachable commits.</td><td><code>git rev-list --all</code></td></tr><tr><td><code>git show-ref</code></td><td>Lists references.</td><td><code>git show-ref</code></td></tr><tr><td><code>git for-each-ref</code></td><td>Formats references.</td><td><code>git for-each-ref</code></td></tr><tr><td><code>git merge-base</code></td><td>Finds a common ancestor.</td><td><code>git merge-base main feature</code></td></tr><tr><td><code>git count-objects</code></td><td>Reports object storage statistics.</td><td><code>git count-objects -v</code></td></tr></table>
+<h2>Index and references</h2><table><tr><th>Command</th><th>Purpose</th></tr><tr><td><code>git update-index</code></td><td>Updates the index.</td></tr><tr><td><code>git read-tree</code></td><td>Reads tree data into the index.</td></tr><tr><td><code>git write-tree</code></td><td>Creates a tree object from the index.</td></tr><tr><td><code>git update-ref</code></td><td>Updates references safely.</td></tr><tr><td><code>git symbolic-ref</code></td><td>Reads or modifies symbolic references.</td></tr><tr><td><code>git checkout-index</code></td><td>Checks out files from the index.</td></tr></table>
+<h2>Maintenance, patches & integration</h2><table><tr><th>Command</th><th>Purpose</th></tr><tr><td><code>git diagnose</code>, <code>git bugreport</code></td><td>Collect diagnostic information or prepare a bug report.</td></tr><tr><td><code>git maintenance</code>, <code>git repack</code>, <code>git pack-refs</code></td><td>Repository maintenance and storage optimization.</td></tr><tr><td><code>git prune</code>, <code>git replace</code>, <code>git notes</code></td><td>Object and reference management.</td></tr><tr><td><code>git apply</code>, <code>git am</code></td><td>Apply patches, including email-formatted patches.</td></tr><tr><td><code>git format-patch</code></td><td>Creates patch files from commits.</td></tr><tr><td><code>git request-pull</code></td><td>Generates a pull request summary for a maintainer.</td></tr><tr><td><code>git send-email</code>, <code>git imap-send</code></td><td>Send patches through email protocols.</td></tr><tr><td><code>git fast-import</code>, <code>git fast-export</code></td><td>Import/export repository data streams.</td></tr><tr><td><code>git svn</code></td><td>Git/Subversion integration.</td></tr><tr><td><code>git mergetool</code>, <code>git difftool</code></td><td>Use external merge and diff tools.</td></tr><tr><td><code>git sparse-checkout</code></td><td>Checks out selected parts of a repository.</td></tr><tr><td><code>git gui</code>, <code>gitk</code>, <code>git scalar</code></td><td>Graphical tools and large-repository support.</td></tr></table><div class="callout">This is a curated overview of major command families, not a literal list of every internal helper or command-specific option in every Git release. Consult the official command reference for exhaustive, version-specific details.</div></section>
+<section class="section" id="keywords"><div class="eyebrow">Chapter 11</div><h1>Flags, keywords & revision operators</h1><h2>Common flags</h2><table><tr><th>Flag</th><th>Meaning</th><th>Example</th></tr><tr><td><code>-m</code></td><td>Supply a message.</td><td><code>git commit -m "Update"</code></td></tr><tr><td><code>-a</code></td><td>For commit, stage tracked modifications/deletions.</td><td><code>git commit -am "Update"</code></td></tr><tr><td><code>-A</code></td><td>Stage all changes.</td><td><code>git add -A</code></td></tr><tr><td><code>-b</code></td><td>Create a branch with checkout.</td><td><code>git checkout -b feature</code></td></tr><tr><td><code>-c</code></td><td>Create a branch with switch.</td><td><code>git switch -c feature</code></td></tr><tr><td><code>-d / -D</code></td><td>Delete / force-delete a branch.</td><td><code>git branch -d feature</code></td></tr><tr><td><code>-f</code></td><td>Force, depending on command.</td><td><code>git clean -f</code></td></tr><tr><td><code>-p</code></td><td>Patch or interactive mode in supported commands.</td><td><code>git add -p</code></td></tr><tr><td><code>-u</code></td><td>Update tracked files or set upstream, depending on command.</td><td><code>git add -u</code></td></tr><tr><td><code>-v / -q</code></td><td>Verbose / quiet output.</td><td><code>git remote -v</code></td></tr><tr><td><code>-n</code></td><td>Preview/count option in some commands.</td><td><code>git clean -n</code></td></tr><tr><td><code>--all</code></td><td>All applicable references or items.</td><td><code>git branch --all</code></td></tr><tr><td><code>--amend</code></td><td>Modify the latest commit.</td><td><code>git commit --amend</code></td></tr><tr><td><code>--cached / --staged</code></td><td>Refer to the index/staged changes.</td><td><code>git diff --staged</code></td></tr><tr><td><code>--soft / --mixed / --hard</code></td><td>Reset modes with different effects on index and working tree.</td><td><code>git reset --soft HEAD~1</code></td></tr><tr><td><code>--force</code></td><td>Force an operation.</td><td><code>git push --force</code></td></tr><tr><td><code>--dry-run</code></td><td>Preview an operation where supported.</td><td><code>git push --dry-run</code></td></tr><tr><td><code>--delete</code></td><td>Delete a reference/item.</td><td><code>git push --delete origin feature</code></td></tr><tr><td><code>--recursive</code></td><td>Apply recursively where supported.</td><td><code>git submodule update --recursive</code></td></tr></table><p>Flags are command-specific; a flag does not necessarily mean the same thing everywhere.</p>
+<h2>Revision references</h2><table><tr><th>Reference</th><th>Meaning</th><th>Example</th></tr><tr><td><code>HEAD</code></td><td>Current checkout position.</td><td><code>git show HEAD</code></td></tr><tr><td><code>HEAD~1</code></td><td>First parent of HEAD.</td><td><code>git show HEAD~1</code></td></tr><tr><td><code>HEAD~2</code></td><td>Two first-parent steps back.</td><td><code>git show HEAD~2</code></td></tr><tr><td><code>HEAD^</code></td><td>First parent.</td><td><code>git show HEAD^</code></td></tr><tr><td><code>HEAD^2</code></td><td>Second parent of a merge commit.</td><td><code>git show HEAD^2</code></td></tr><tr><td><code>HEAD@{1}</code></td><td>Previous HEAD position in the reflog.</td><td><code>git show 'HEAD@{1}'</code></td></tr><tr><td><code>main</code></td><td>Local branch reference.</td><td><code>git switch main</code></td></tr><tr><td><code>origin/main</code></td><td>Remote-tracking branch.</td><td><code>git diff main origin/main</code></td></tr><tr><td><code>ORIG_HEAD</code></td><td>Saved previous position for certain operations.</td><td><code>git show ORIG_HEAD</code></td></tr><tr><td><code>FETCH_HEAD</code></td><td>Records references fetched by the latest fetch.</td><td><code>git show FETCH_HEAD</code></td></tr><tr><td><code>MERGE_HEAD</code></td><td>Commit being merged during an ongoing merge.</td><td><code>git show MERGE_HEAD</code></td></tr></table>
+<h2>Range and path operators</h2><table><tr><th>Syntax</th><th>Meaning</th><th>Example</th></tr><tr><td><code>A..B</code></td><td>Commits reachable from B but not A.</td><td><code>git log main..feature</code></td></tr><tr><td><code>A...B</code></td><td>Symmetric difference in revision ranges; for diff, compare B to the merge base of A and B.</td><td><code>git diff main...feature</code></td></tr><tr><td><code>~</code></td><td>First-parent traversal.</td><td><code>HEAD~3</code></td></tr><tr><td><code>^</code></td><td>Parent selection or exclusion, depending on context.</td><td><code>HEAD^</code></td></tr><tr><td><code>:</code></td><td>Separates tree-ish and path.</td><td><code>HEAD:employee.sql</code></td></tr><tr><td><code>--</code></td><td>Separates revisions/options from file paths.</td><td><code>git diff HEAD -- employee.sql</code></td></tr><tr><td><code>@{upstream}</code></td><td>Configured upstream tracking reference.</td><td><code>git log @{upstream}..</code></td></tr><tr><td><code>@{push}</code></td><td>Configured push destination reference, when available.</td><td><code>git rev-parse @{push}</code></td></tr></table><p>Other common output options: <code>--oneline</code>, <code>--graph</code>, <code>--decorate</code>, <code>--stat</code>, <code>--name-only</code> and <code>--name-status</code>.</p></section>
+<section class="section" id="workflow"><div class="eyebrow">Chapter 12</div><h1>Real-world development workflow</h1><p class="lead">Example: developing an employee attendance report in an IFS Cloud customization project.</p>
+<div class="cmd"><h3>1. Clone the project</h3><pre>git clone https://github.com/company/ifs-project.git
+cd ifs-project</pre></div>
+<div class="cmd"><h3>2. Inspect the repository</h3><pre>git status
+git branch -a</pre></div>
+<div class="cmd"><h3>3. Update main</h3><pre>git switch main
+git pull origin main</pre></div>
+<div class="cmd"><h3>4. Create a feature branch</h3><pre>git switch -c feature/employee-attendance</pre></div>
+<div class="cmd"><h3>5. Develop and inspect</h3><p>Create or edit <code>employee_attendance.sql</code> and <code>employee_attendance.plsql</code>.</p><pre>git status
+git diff</pre></div>
+<div class="cmd"><h3>6. Stage and commit</h3><pre>git add employee_attendance.sql
+git add employee_attendance.plsql
+git commit -m "Added employee attendance report"</pre></div>
+<div class="cmd"><h3>7. Push the feature branch</h3><pre>git push -u origin feature/employee-attendance</pre></div>
+<div class="cmd"><h3>8. Open a Pull Request</h3><p>On GitHub, create a Pull Request from <code>feature/employee-attendance</code> into <code>main</code>. Ask for review and address feedback.</p></div>
+<div class="cmd"><h3>9. Merge and update local main</h3><p>After approval, merge according to your team's policy, then update your local main:</p><pre>git switch main
+git pull origin main</pre></div></section>
+<section class="section" id="conflicts"><div class="eyebrow">Chapter 13</div><h1>Merge conflict resolution</h1><p>A conflict occurs when Git cannot automatically combine overlapping edits. A conflicted file may contain markers like these:</p><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+SELECT emp_no, emp_name
+FROM employee;
+=======
+SELECT emp_no, emp_name, company
+FROM employee;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-report</pre><table><tr><th>Marker</th><th>Meaning</th></tr><tr><td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td><td>Your current branch's version.</td></tr><tr><td><code>=======</code></td><td>Separates the versions.</td></tr><tr><td><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-report</code></td><td>Incoming branch's version.</td></tr></table><h2>Resolution steps</h2><ol><li>Open each conflicted file.</li><li>Choose or combine the intended changes.</li><li>Remove all conflict markers and save.</li><li>Stage the resolved files.</li><li>Complete the merge or rebase.</li></ol><pre>git status
+git add employee.sql
+git commit
+
+# If resolving a rebase:
+git rebase --continue</pre><p>For an ongoing merge you can use <code>git merge --abort</code> to return to the pre-merge state. For a rebase use <code>git rebase --abort</code>.</p></section>
+<section class="section" id="errors"><div class="eyebrow">Chapter 14</div><h1>Common Git errors & solutions</h1><table><tr><th>Error</th><th>Likely reason</th><th>Suggested action</th></tr><tr><td><code>fatal: not a git repository</code></td><td>Current folder is not a repository.</td><td>Navigate to the correct folder or run <code>git init</code> if appropriate.</td></tr><tr><td><code>Author identity unknown</code></td><td>Name or email is not configured.</td><td>Set <code>user.name</code> and <code>user.email</code>.</td></tr><tr><td><code>src refspec main does not match any</code></td><td>Local branch is missing or has no commit to push.</td><td>Check <code>git branch</code>; create an initial commit if needed.</td></tr><tr><td><code>remote origin already exists</code></td><td>Remote is already configured.</td><td>Use <code>git remote set-url origin URL</code>.</td></tr><tr><td><code>rejected non-fast-forward</code></td><td>Remote contains commits missing locally.</td><td>Fetch and integrate remote changes before pushing.</td></tr><tr><td><code>CONFLICT (content)</code></td><td>Overlapping changes.</td><td>Resolve the conflicted files.</td></tr><tr><td><code>detached HEAD</code></td><td>Checkout is not on a branch.</td><td>Use <code>git switch branch-name</code>, or create a branch if needed.</td></tr><tr><td><code>Permission denied (publickey)</code></td><td>SSH authentication problem.</td><td>Check SSH keys and remote URL.</td></tr><tr><td><code>Authentication failed</code></td><td>HTTPS authentication problem.</td><td>Check supported credentials or token setup.</td></tr><tr><td><code>nothing to commit</code></td><td>No staged changes.</td><td>Check <code>git status</code> and stage the intended files.</td></tr><tr><td><code>You have not concluded your merge</code></td><td>A previous merge is incomplete.</td><td>Resolve conflicts and commit, or abort.</td></tr><tr><td><code>Your local changes would be overwritten</code></td><td>Switching would overwrite uncommitted work.</td><td>Commit, stash or deliberately discard the changes.</td></tr></table><h2>Useful diagnostic sequence</h2><pre>git status
+git log --oneline --graph --all
+git remote -v
+git branch -vv
+git reflog
+git diff
+git diff --staged
+git fsck</pre></section>
+<section class="section" id="ghcli"><div class="eyebrow">Chapter 15</div><h1>GitHub CLI commands</h1><p>GitHub CLI is the optional <code>gh</code> command-line tool. Install it from <a href="https://cli.github.com/" target="_blank" rel="noopener">cli.github.com</a>. It is separate from the <code>git</code> executable.</p><table><tr><th>Command</th><th>Meaning</th></tr><tr><td><code>gh auth login</code></td><td>Log in to GitHub.</td></tr><tr><td><code>gh auth status</code></td><td>Check authentication status.</td></tr><tr><td><code>gh repo create</code></td><td>Create a repository.</td></tr><tr><td><code>gh repo clone owner/repo</code></td><td>Clone a repository.</td></tr><tr><td><code>gh repo view</code></td><td>View repository details.</td></tr><tr><td><code>gh repo fork</code></td><td>Fork a repository.</td></tr><tr><td><code>gh pr create</code></td><td>Create a Pull Request.</td></tr><tr><td><code>gh pr list</code></td><td>List Pull Requests.</td></tr><tr><td><code>gh pr view</code></td><td>View Pull Request details.</td></tr><tr><td><code>gh pr checkout 123</code></td><td>Check out PR 123 locally.</td></tr><tr><td><code>gh pr review 123</code></td><td>Review a Pull Request.</td></tr><tr><td><code>gh pr merge 123</code></td><td>Merge a Pull Request.</td></tr><tr><td><code>gh issue create/list/view</code></td><td>Create, list and view issues.</td></tr><tr><td><code>gh release create v1.0</code></td><td>Create a release.</td></tr><tr><td><code>gh workflow list</code></td><td>List GitHub Actions workflows.</td></tr><tr><td><code>gh run list</code></td><td>List workflow runs.</td></tr></table><h2>Create a Pull Request</h2><pre>gh pr create \\
+  --base main \\
+  --head feature/employee-attendance \\
+  --title "Employee Attendance Report" \\
+  --body "Added the employee attendance report."</pre></section>
+<section class="section" id="cheatsheet"><div class="eyebrow">Chapter 16</div><h1>Git command cheat sheet</h1><p class="lead">A quick lookup of common tasks and their commands.</p><input id="cheatFilter" placeholder="Filter this cheat sheet..." style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;width:100%;font:inherit">
+<table id="cheatTable"><thead><tr><th>Requirement</th><th>Command</th></tr></thead><tbody></tbody></table></section>
+<section class="section" id="roadmap"><div class="eyebrow">Chapter 17</div><h1>Recommended learning sequence</h1><p>Learn by doing. Practise each level in a disposable test repository before using commands in a work project.</p><div class="cmd"><h3>Level 1 — Fundamentals</h3><p><code>git init</code>, <code>git status</code>, <code>git add</code>, <code>git commit</code>, <code>git log</code>, <code>git diff</code></p></div><div class="cmd"><h3>Level 2 — Branching</h3><p><code>git branch</code>, <code>git switch</code>, <code>git checkout</code>, <code>git merge</code>, <code>git branch -d</code></p></div><div class="cmd"><h3>Level 3 — GitHub integration</h3><p><code>git clone</code>, <code>git remote</code>, <code>git fetch</code>, <code>git pull</code>, <code>git push</code></p></div><div class="cmd"><h3>Level 4 — Undo & recovery</h3><p><code>git restore</code>, <code>git reset</code>, <code>git revert</code>, <code>git reflog</code>, <code>git stash</code></p></div><div class="cmd"><h3>Level 5 — Collaboration</h3><p>Pull Requests, merge conflicts, code reviews, upstream branches and tags.</p></div><div class="cmd"><h3>Level 6 — Advanced Git</h3><p><code>git rebase</code>, <code>git cherry-pick</code>, <code>git bisect</code>, <code>git worktree</code>, <code>git submodule</code></p></div><div class="cmd"><h3>Level 7 — Internals</h3><p>Git objects, references, trees, blobs, index and repository maintenance.</p></div></section>
+<section class="section" id="resources"><div class="eyebrow">Chapter 18</div><h1>Official learning resources</h1><p>Use official documentation for exact options and behaviour in the Git version you have installed.</p><div class="cmd"><h3>Git documentation</h3><p><a href="https://git-scm.com/docs" target="_blank" rel="noopener">Complete Git command reference ↗</a></p></div><div class="cmd"><h3>Git tutorial</h3><p><a href="https://git-scm.com/docs/gittutorial" target="_blank" rel="noopener">Official beginner tutorial ↗</a></p></div><div class="cmd"><h3>Git glossary</h3><p><a href="https://git-scm.com/docs/gitglossary" target="_blank" rel="noopener">Git terminology ↗</a></p></div><div class="cmd"><h3>GitHub documentation</h3><p><a href="https://docs.github.com/en/get-started/using-git" target="_blank" rel="noopener">Using Git with GitHub ↗</a></p></div><div class="cmd"><h3>Interactive Git practice</h3><p><a href="https://learngitbranching.js.org/" target="_blank" rel="noopener">Learn Git Branching ↗</a></p></div><div class="cmd"><h3>Install Git / GitHub CLI</h3><p><a href="https://git-scm.com/install/" target="_blank" rel="noopener">Git installation ↗</a> · <a href="https://cli.github.com/" target="_blank" rel="noopener">GitHub CLI ↗</a></p></div><div class="callout"><strong>Final safety reminder:</strong> Practise in a test repository before using destructive commands such as <code>git reset --hard</code>, <code>git clean -fd</code> or force-push on a real development repository. Check <code>git status</code> and inspect diffs regularly.</div></section>
+<section class="section" id="catalog"><div class="eyebrow">Expanded reference · Chapter 19</div><h1>Git command directory</h1><p class="lead">A broader directory of Git's user-facing commands, specialized workflows, and lower-level utilities. Select a category or search the page to find a command.</p><input id="catalogFilter" placeholder="Filter commands by name or purpose..." style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;width:100%;font:inherit"><div id="catalogContent"></div><div class="callout"><strong>Scope note:</strong> Git's exact command set depends on the installed version and build. This directory covers the major documented command families and commonly encountered helpers; it is not a promise that every internal alias, transport helper, or version-specific command is listed. Use <code>git help -a</code> on your machine to see commands available in your installed Git.</div></section>
+<section class="section" id="glossary"><div class="eyebrow">Expanded reference · Chapter 20</div><h1>Complete keyword & syntax glossary</h1><p class="lead">Understand the meaning of Git's revision notation, path syntax, options, configuration terms, status codes, and common vocabulary.</p><input id="glossaryFilter" placeholder="Filter keywords, symbols or meanings..." style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;width:100%;font:inherit"><div id="glossaryContent"></div><div class="callout"><strong>Important:</strong> A flag's meaning is command-specific. For example, <code>-f</code> means force in some commands, while <code>-p</code> can mean patch mode, pretty output or pagination depending on the command.</div></section>
+<section class="section" id="practice"><div class="eyebrow">Knowledge check</div><h1>Test your Git knowledge</h1><p class="lead">Answer these quick questions to reinforce the fundamentals.</p><div class="progress"><div id="progressBar"></div></div><div class="quizbox"><div id="quiz"></div><div id="feedback" class="feedback"></div><div class="actions"><button class="btn primary" id="checkAnswer">Check answer</button><button class="btn" id="nextQuestion" style="display:none">Next question →</button></div></div><p id="scoreText" style="color:var(--muted)"></p></section>
+<footer>Git & GitHub Command Guide · Educational reference. Command behaviour can vary by Git version and configuration; consult official documentation.</footer>
+</main>
+</div>
+<script>
+const commandGroups = {
+basic:[
+["git init","Initialize a new Git repository.","git init","Creates the hidden .git directory. Use `git init -b main` to choose the initial branch name."],
+["git status","Display the repository's current state.","git status\ngit status -s\ngit status --short","Short status gives compact file indicators. Common indicators include ?? (untracked), M (modified), A (added), D (deleted) and R (renamed)."],
+["git add","Stage selected changes for the next commit.","git add employee.sql\ngit add .\ngit add -A\ngit add -u\ngit add -p","A file path stages one file. `.` stages changes under the current directory. `-A` stages additions, modifications and deletions throughout the repository. `-u` stages changes/deletions to tracked files. `-p` interactively selects hunks."],
+["git commit","Save the staged snapshot to local history.","git commit -m \"Added attendance report\"\ngit commit\ngit commit -am \"Update report\"\ngit commit --amend","`-m` supplies the message. `-am` includes modifications/deletions to tracked files but not untracked files. `--amend` replaces the latest commit; it can rewrite shared history."],
+["git log","Inspect commit history.","git log\ngit log --oneline\ngit log --graph --oneline --all\ngit log -5\ngit log -- employee.sql","Use `--oneline` for compact output, `--graph` for branch relationships, `-5` for five commits, and a path to inspect a file's history."],
+["git diff","Compare file content between states.","git diff\ngit diff --staged\ngit diff HEAD\ngit diff main feature\ngit diff --stat","Default shows unstaged changes. `--staged` (also `--cached`) shows staged changes against HEAD. `HEAD` compares tracked changes against HEAD. `--stat` summarizes."],
+["git show","Display a commit, tag or Git object.","git show HEAD\ngit show a1b2c3d\ngit show HEAD~1\ngit show --stat HEAD","Useful for inspecting commit details and changes."],
+["git rm","Remove tracked files and stage the removal.","git rm old_query.sql\ngit rm --cached config.local.json","`--cached` removes the file from the index but leaves it on disk. Use it when a file should no longer be tracked."],
+["git mv","Move or rename a tracked file.","git mv old_report.sql new_report.sql","The rename is staged automatically."],
+["git restore","Restore working-tree or staged content.","git restore employee.sql\ngit restore --staged employee.sql\ngit restore --source=HEAD~1 employee.sql","The first discards unstaged changes. The second unstages while retaining working changes. The third restores content from an older commit. Check diffs first."]
+],
+branch:[
+["git branch","List, create, rename or delete branches.","git branch\ngit branch -a\ngit branch -r\ngit branch feature-report\ngit branch -d feature-report\ngit branch -D feature-report\ngit branch -m old-name new-name\ngit branch -vv","`-a` lists local and remote-tracking branches; `-r` remote-tracking branches; `-d` deletes a merged branch; `-D` force-deletes; `-vv` shows tracking information."],
+["git switch","Switch branches; optionally create one.","git switch main\ngit switch -c feature-report\ngit switch -","`-c` creates and switches. `-` returns to the previously checked-out branch."],
+["git checkout","Older multifunctional branch and file checkout command.","git checkout main\ngit checkout -b feature-report\ngit checkout <commit-id>\ngit checkout -- employee.sql","Can switch branches, create branches, check out a commit (detached HEAD), or restore a file. Prefer `switch` and `restore` for clarity."],
+["git merge","Integrate another branch into the current branch.","git switch main\ngit merge feature-report\ngit merge --no-ff feature-report\ngit merge --abort\ngit merge --squash feature-report","`--no-ff` creates a merge commit even when fast-forward is possible. `--abort` stops an in-progress merge. `--squash` prepares combined changes without creating the merge commit."],
+["git rebase","Reapply commits on a new base.","git switch feature-report\ngit rebase main\ngit rebase -i HEAD~3\ngit rebase --continue\ngit rebase --abort\ngit rebase --skip","Interactive rebase edits a commit series. Continue after resolving conflicts; abort to stop. Rebase rewrites commit identities, so avoid rebasing shared work without agreement."],
+["git cherry-pick","Apply a selected commit to the current branch.","git switch main\ngit cherry-pick a1b2c3d\ngit cherry-pick -n a1b2c3d\ngit cherry-pick --continue\ngit cherry-pick --abort","`-n` applies changes without creating a commit immediately. Continue or abort after conflict resolution."],
+["git stash","Temporarily store work in progress.","git stash\ngit stash push -m \"Attendance changes\"\ngit stash -u\ngit stash list\ngit stash apply\ngit stash pop\ngit stash drop\ngit stash clear\ngit stash show -p","`-u` includes untracked files. `apply` keeps the stash; `pop` applies and removes it if successful. `clear` deletes all stashes."]
+],
+remote:[
+["git clone","Create a local copy of a remote repository.","git clone https://github.com/username/project.git\ngit clone <url> my-project\ngit clone --branch development <url>\ngit clone --depth 1 <url>","Can choose a destination directory, branch or shallow history."],
+["git remote","Manage remote repository connections.","git remote\ngit remote -v\ngit remote add origin <url>\ngit remote set-url origin <new-url>\ngit remote remove origin\ngit remote show origin","Lists remotes, shows URLs, adds a remote, changes its URL, removes it or inspects it."],
+["git fetch","Download remote objects and references without integrating them into the current branch.","git fetch origin\ngit fetch --all\ngit fetch --prune origin","`--prune` removes stale remote-tracking references."],
+["git pull","Fetch and integrate remote changes into the current branch.","git pull origin main\ngit pull --rebase origin main\ngit pull --ff-only","`--rebase` rebases local commits on the fetched branch. `--ff-only` refuses a non-fast-forward integration."],
+["git push","Upload local commits to a remote repository.","git push origin main\ngit push -u origin feature-report\ngit push\ngit push --all origin\ngit push --tags\ngit push --delete origin feature-report\ngit push --force-with-lease","`-u` sets upstream tracking. `--all` pushes branches; `--tags` pushes tags; `--delete` deletes a remote branch. `--force-with-lease` is safer than blind force-push but still rewrites remote history."]
+],
+undo:[
+["git reset","Move the current branch reference and optionally reset index/worktree.","git reset --soft HEAD~1\ngit reset --mixed HEAD~1\ngit reset HEAD employee.sql\ngit reset --hard HEAD~1","`--soft` keeps changes staged; `--mixed` (default) unstages while retaining working files; `--hard` resets tracked working files too and can discard work."],
+["git revert","Create a new commit that reverses an earlier commit.","git revert a1b2c3d","Usually the safer way to undo a commit already shared with others because it preserves existing history."],
+["git reflog","Inspect recent movements of HEAD and references.","git reflog\ngit reflog --oneline\ngit reset --hard 'HEAD@{2}'","Can help recover from accidental resets or branch movements. Resetting to a reflog entry changes the working state; inspect before doing so."],
+["git clean","Remove untracked files and directories.","git clean -n\ngit clean -f\ngit clean -fd\ngit clean -fdn","`-n` previews; `-f` removes untracked files; `-d` includes directories. Always preview first."]
+]
+};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCommands(id, group){document.getElementById(id).innerHTML=group.map(([name,meaning,syntax,detail])=>`<div class="cmd"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(meaning)}</p><small>Syntax & examples</small><pre>${escapeHtml(syntax)}<button class="copy" onclick="copyCode(this)">Copy</button></pre><p>${escapeHtml(detail)}</p></div>`).join('');}
+renderCommands('basicCommands',commandGroups.basic);renderCommands('branchCommands',commandGroups.branch);renderCommands('remoteCommands',commandGroups.remote);renderCommands('undoCommands',commandGroups.undo);
+const cheat=[
+["Check Git version","git --version"],["Configure username",'git config --global user.name "Name"'],["Configure email",'git config --global user.email "email"'],["Initialize repository","git init"],["Clone repository","git clone URL"],["Check status","git status"],["Stage one file","git add file.sql"],["Stage all changes","git add -A"],["Commit changes",'git commit -m "Message"'],["View history","git log"],["Compact history","git log --oneline"],["View differences","git diff"],["View staged differences","git diff --staged"],["List branches","git branch"],["Create branch","git branch branch-name"],["Switch branch","git switch branch-name"],["Create and switch","git switch -c branch-name"],["Merge branch","git merge branch-name"],["Rebase branch","git rebase main"],["Delete merged branch","git branch -d branch-name"],["Fetch changes","git fetch origin"],["Pull changes","git pull origin main"],["Push changes","git push origin main"],["Add remote","git remote add origin URL"],["View remotes","git remote -v"],["Stash changes","git stash"],["Apply stash","git stash apply"],["Undo commit, keep staged","git reset --soft HEAD~1"],["Undo commit, keep working files","git reset HEAD~1"],["Revert commit","git revert commit-id"],["Inspect reflog","git reflog"],["Preview untracked cleanup","git clean -n"],["Create annotated tag",'git tag -a v1.0 -m "Release"'],["Push tag","git push origin v1.0"],["Inspect line history","git blame file.sql"],["Search tracked files",'git grep "keyword"'],["Compare branches","git diff main feature"],["Show current branch","git branch --show-current"],["Show repository root","git rev-parse --show-toplevel"]
+];
+function drawCheat(filter=''){const tbody=document.querySelector('#cheatTable tbody');tbody.innerHTML=cheat.filter(r=>r.join(' ').toLowerCase().includes(filter.toLowerCase())).map(r=>`<tr><td>${escapeHtml(r[0])}</td><td><code>${escapeHtml(r[1])}</code> <button class="btn" style="padding:3px 7px;font-size:11px" onclick="copyText('${escapeHtml(r[1]).replace(/'/g,"&#39;")}')">Copy</button></td></tr>`).join('')||'<tr><td colspan="2">No matching commands.</td></tr>'}
+drawCheat();document.getElementById('cheatFilter').addEventListener('input',e=>drawCheat(e.target.value));
+function copyText(text){navigator.clipboard?.writeText(text).then(()=>{}).catch(()=>{});}
+function copyCode(btn){const pre=btn.parentElement;const text=Array.from(pre.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();copyText(text);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200);}
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('results').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const search=document.getElementById('search'),results=document.getElementById('results');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();if(!q){results.style.display='none';return}const found=searchable.filter(x=>(x.name+' '+x.meaning).toLowerCase().includes(q)).slice(0,12);results.innerHTML=found.map(x=>`<button data-page="${x.page}"><b>${escapeHtml(x.name)}</b><small>${escapeHtml(x.meaning)}</small></button>`).join('')||'<button>No matching commands found</button>';results.style.display='block';results.querySelectorAll('button[data-page]').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.page);search.value='';}));});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))results.style.display='none';});
+
+const fullCatalog = [
+["Everyday workflow",[
+["git init","Create an empty Git repository or reinitialize an existing one."],
+["git clone","Copy an existing repository into a new directory."],
+["git status","Show working-tree and staging-area status."],
+["git add","Add file content to the index for the next commit."],
+["git commit","Record staged changes as a commit."],
+["git diff","Show changes between commits, working tree and index."],
+["git log","Show commit history."],
+["git show","Show objects such as commits, tags and blobs."],
+["git rm","Remove files from the working tree and index."],
+["git mv","Move or rename a file, updating the index."],
+["git restore","Restore working-tree files or unstage changes."],
+["git reset","Reset current HEAD, index and/or working tree to a specified state."],
+["git revert","Create a new commit that reverses an earlier commit."],
+["git clean","Remove untracked files from the working tree."],
+["git stash","Temporarily save changes in a stash entry."]
+]],
+["Branches and integration",[
+["git branch","List, create, rename or delete branches."],
+["git switch","Switch branches; optionally create a branch."],
+["git checkout","Switch branches or restore paths; older multi-purpose command."],
+["git merge","Join development histories together."],
+["git mergetool","Launch a configured visual merge-resolution tool."],
+["git rebase","Reapply commits on top of another base."],
+["git cherry-pick","Apply changes introduced by existing commits."],
+["git am","Apply patches from a mailbox, commonly created by format-patch."],
+["git apply","Apply a patch to files and/or the index."],
+["git range-diff","Compare two versions of a commit series."],
+["git merge-base","Find best common ancestor(s) between commits."],
+["git show-branch","Show branches and their commits."],
+["git worktree","Manage multiple working trees attached to one repository."]
+]],
+["Remote, sharing and transport",[
+["git remote","Manage named remote repositories."],
+["git fetch","Download objects and refs from another repository."],
+["git pull","Fetch and integrate from another repository."],
+["git push","Update remote refs and transfer required objects."],
+["git ls-remote","List references advertised by a remote repository."],
+["git archive","Create an archive of files from a named tree."],
+["git bundle","Move repository objects and refs in a single file."],
+["git request-pull","Generate a summary asking a maintainer to pull changes."],
+["git send-email","Send patches by email."],
+["git imap-send","Send a mailbox of patches through IMAP."],
+["git daemon","A simple server for serving Git repositories using the Git protocol."],
+["git http-backend","Server-side CGI implementation for Git over HTTP."],
+["git upload-pack","Serve objects to a fetch/clone client."],
+["git receive-pack","Receive objects and update refs from a push client."]
+]],
+["Inspection, search and diagnostics",[
+["git grep","Search tracked files for text or patterns."],
+["git blame","Show which commit and author last changed each line."],
+["git bisect","Use binary search to find a commit that introduced a problem."],
+["git describe","Create a human-readable name based on an available tag."],
+["git shortlog","Summarize git log output by author or subject."],
+["git reflog","Show the history of local reference movements."],
+["git fsck","Verify object connectivity and validity."],
+["git count-objects","Count unpacked objects and estimate storage."],
+["git diagnose","Collect diagnostic information about the repository."],
+["git bugreport","Create an archive useful for reporting Git problems."],
+["git instaweb","Instantly browse a repository using a web server."],
+["git whatchanged","Show commit logs with changes; largely superseded by git log."],
+["git difftool","Show differences using an external diff tool."],
+["git grep","Search working-tree or index content tracked by Git."]
+]],
+["Tags, notes and references",[
+["git tag","Create, list, delete or verify tags."],
+["git notes","Add or inspect notes attached to Git objects."],
+["git replace","Create replacement refs that substitute one object for another."],
+["git symbolic-ref","Read or update symbolic references."],
+["git update-ref","Safely update or delete references."],
+["git show-ref","List references in the local repository."],
+["git for-each-ref","Output references using configurable formatting."],
+["git pack-refs","Pack refs into a file for efficient reference lookup."],
+["git update-server-info","Update auxiliary information used by dumb transports."]
+]],
+["Repository objects and plumbing",[
+["git cat-file","Inspect object type, size or content."],
+["git hash-object","Compute an object ID and optionally write the object."],
+["git ls-tree","List the contents of a tree object."],
+["git ls-files","Show information about files in the index and working tree."],
+["git rev-parse","Resolve revisions and report repository paths or IDs."],
+["git rev-list","List commit objects reachable from specified revisions."],
+["git read-tree","Read tree information into the index."],
+["git write-tree","Create a tree object from the current index."],
+["git update-index","Register file content information in the index."],
+["git checkout-index","Copy index entries into the working tree."],
+["git diff-tree","Compare the content and mode of tree objects."],
+["git diff-index","Compare a tree with the working tree or index."],
+["git diff-files","Compare working-tree files with the index."],
+["git commit-tree","Create a commit object from a tree and parent commits."],
+["git mktag","Create a tag object."],
+["git mktree","Build a tree object from textual tree entries."],
+["git unpack-file","Create a temporary file containing a blob's contents."],
+["git unpack-objects","Unpack objects from a packed archive."],
+["git pack-objects","Create a packed archive of objects."],
+["git index-pack","Build an index file for a packed archive."],
+["git verify-pack","Validate packed Git objects."],
+["git prune","Remove unreachable objects (normally handled by maintenance)."],
+["git repack","Pack unpacked objects into pack files."],
+["git gc","Run housekeeping tasks such as packing and pruning."],
+["git maintenance","Run scheduled repository maintenance tasks."],
+["git rerere","Reuse recorded resolutions of conflicted merges."]
+]],
+["Project structure and integrations",[
+["git submodule","Initialize, update and inspect nested repositories."],
+["git sparse-checkout","Limit the working tree to selected paths."],
+["git subtree","Merge and manage a project subtree; commonly installed as an additional command."],
+["git svn","Bidirectional operation between Git and Subversion repositories."],
+["git p4","Bidirectional operation between Git and Perforce depots."],
+["git fast-import","Import repository history from a fast-import stream."],
+["git fast-export","Export repository data in fast-import stream format."],
+["git filter-branch","Rewrite branches using filters; generally avoid in favour of git-filter-repo."],
+["git cvsexportcommit","Export a commit to a CVS checkout."],
+["git cvsimport","Import history from a CVS repository."]
+]],
+["Configuration and user interface",[
+["git config","Read and write Git configuration."],
+["git help","Display help for Git commands and concepts."],
+["git version","Print the Git version."],
+["git gui","Start Git's graphical interface, if installed."],
+["git citool","Launch the graphical commit tool, if installed."],
+["gitk","Browse repository history graphically, if installed."],
+["git credential","Retrieve and store credentials through configured helpers."],
+["git credential-cache","Temporarily cache credentials in memory."],
+["git credential-store","Store credentials on disk; use with security awareness."],
+["git var","Show Git logical variables."],
+["git column","Display data in columns."],
+["git stripspace","Remove unnecessary whitespace from text."],
+["git interpret-trailers","Add or parse structured trailers in commit messages."],
+["git check-ignore","Debug ignore rules for paths."],
+["git check-attr","Display attributes assigned to paths."],
+["git check-mailmap","Resolve names and email addresses using mailmap rules."],
+["git mailinfo","Extract patch and authorship information from an email message."],
+["git mailsplit","Split an mbox file into individual messages."],
+["git fmt-merge-msg","Produce a merge commit message."],
+["git sh-i18n","Shell internationalization support helper."],
+["git sh-setup","Shell script setup helper used by Git scripts."]
+]]
+];
+const keywordRows = [
+["HEAD","Reference to the current checkout position. Usually points to a branch name; in detached HEAD state it points directly to a commit.","git show HEAD"],
+["HEAD~n","Follow the first-parent chain n commits backwards. It is not the same as selecting the nth parent of a merge commit.","git show HEAD~3"],
+["HEAD^","Select the first parent of HEAD.","git show HEAD^"],
+["HEAD^n","Select parent number n of a commit, useful for merge commits.","git show HEAD^2"],
+["HEAD@{n}","Select the nth prior value of HEAD in its reflog. Reflog positions are local and can expire.","git show 'HEAD@{1}'"],
+["@","Shorthand for HEAD in revision syntax.","git show @"],
+["@{upstream} / @{u}","The upstream tracking branch configured for the current branch, if one exists.","git log @{u}.."],
+["@{push}","The configured push destination for the current branch, if available.","git rev-parse '@{push}'"],
+["ORIG_HEAD","A safety reference Git sets before certain operations that move HEAD, such as reset or merge.","git show ORIG_HEAD"],
+["FETCH_HEAD","File/reference information recording what the most recent fetch obtained.","git show FETCH_HEAD"],
+["MERGE_HEAD","Records the commit(s) being merged during an in-progress merge.","git show MERGE_HEAD"],
+["CHERRY_PICK_HEAD","Identifies the commit currently being cherry-picked when an operation stops for conflict resolution.","git show CHERRY_PICK_HEAD"],
+["REBASE_HEAD","Identifies the commit being applied when a rebase stops, for example due to a conflict.","git show REBASE_HEAD"],
+["A..B","Revision range: commits reachable from B but not reachable from A.","git log main..feature"],
+["A...B","For revision walks, symmetric difference: commits reachable from either side but not both. For git diff, compares B with the merge base of A and B.","git log main...feature"],
+["^!","Select a commit but exclude its parents from the revision set.","git log HEAD^!"],
+["^-n","Select a merge commit and its first-parent side while excluding the selected parent side according to revision syntax.","git log HEAD^-"],
+[":(path)","Pathspec magic syntax; a colon introduces pathspec modifiers such as literal, glob, exclude or top.","git add ':(glob)**/*.sql'"],
+["--","End of options/revisions; following arguments are treated as paths.","git diff HEAD -- employee.sql"],
+["./ and ../","Filesystem path notation for current and parent directories; not Git revision operators.","git add ./reports/"],
+[":/text","Find a commit whose message matches the given text, searching reachable history.","git show ':/attendance fix'"],
+["^{type}","Peel a tag or object to a requested object type, such as commit or tree.","git rev-parse 'v1.0^{commit}'"],
+["^0","Peel a tag to the commit it ultimately references.","git rev-parse 'v1.0^0'"],
+["--soft","For git reset: move HEAD but leave index and working tree unchanged.","git reset --soft HEAD~1"],
+["--mixed","For git reset: move HEAD and reset the index, but leave working-tree files unchanged. This is the default reset mode.","git reset --mixed HEAD~1"],
+["--hard","For git reset: move HEAD and reset both index and tracked working-tree content. Can discard work.","git reset --hard HEAD~1"],
+["--merge","A reset mode that resets index and updates working tree while preserving certain unstaged changes; also used by merge abort workflows.","git reset --merge"],
+["--keep","A reset mode that aborts if local changes would be overwritten.","git reset --keep HEAD~1"],
+["-m","Meaning depends on command: commit message in git commit; mainline parent selection in git revert/cherry-pick for merge commits.","git commit -m \"Fix report\""],
+["-a","Meaning depends on command: in git commit, automatically stage tracked modified/deleted files; does not include untracked files.","git commit -am \"Update\""],
+["-A","In git add, stage all changes, including additions and deletions.","git add -A"],
+["-u","In git add, stage modifications and deletions of tracked files, excluding untracked files.","git add -u"],
+["-p","Patch/interactive mode in commands such as add, reset and checkout; in other commands it may mean something else.","git add -p"],
+["-f / --force","Force an operation where the command supports it. Exact effect is command-specific.","git branch -f feature main"],
+["-n / --dry-run","Often requests a preview or dry run, but exact behaviour is command-specific.","git clean -n"],
+["-v / --verbose","Request more detailed output where supported.","git remote -v"],
+["-q / --quiet","Suppress nonessential output where supported.","git fetch -q"],
+["--all","Operate on all applicable items; exact scope depends on command.","git branch --all"],
+["--no-verify","Skip configured pre-operation hooks for commands that support it. Use cautiously.","git commit --no-verify"],
+["--amend","Replace the tip commit with a new commit, often to adjust message or staged content.","git commit --amend"],
+["--cached / --staged","Usually refers to the index (staging area), though exact meaning is command-specific.","git diff --cached"],
+["--no-ff","Disable fast-forward merging and create a merge commit when possible.","git merge --no-ff feature"],
+["--ff-only","Allow integration only when it can be performed as a fast-forward.","git pull --ff-only"],
+["--rebase","For pull, integrate fetched changes by rebasing local commits rather than merging.","git pull --rebase"],
+["--prune","Remove stale remote-tracking refs or other stale data where supported.","git fetch --prune"],
+["--recursive","Apply an operation recursively, for example through nested submodules.","git submodule update --recursive"],
+["--stat","Show a summary of changed files and line counts.","git diff --stat"],
+["--name-only","Show only changed path names.","git diff --name-only"],
+["--name-status","Show path names with change status letters.","git diff --name-status"],
+["--oneline","Compact log output: abbreviated commit ID and subject.","git log --oneline"],
+["--graph","Draw an ASCII graph of commit ancestry in log output.","git log --graph --oneline --all"],
+["--decorate","Show branch and tag names next to commits in log output.","git log --decorate"],
+["--pretty / --format","Control the format of commit log output.","git log --pretty=format:'%h %an %s'"],
+["--since / --after","Limit commits to those after a date/time.","git log --since='2 weeks ago'"],
+["--until / --before","Limit commits to those before a date/time.","git log --until=2026-01-01"],
+["--author","Filter commits by author identity pattern.","git log --author='Kalpesh'"],
+["--grep","Filter commits by commit-message pattern.","git log --grep='attendance'"],
+["--follow","Continue a file's history across renames in supported log commands.","git log --follow -- employee.sql"],
+["--ours / --theirs","During conflict resolution, choose the current branch or the other side for a path in commands that support these options.","git checkout --ours employee.sql"],
+["--base","Often identifies the base side in three-way conflict tools or merge-related commands; check the specific command.","git checkout --conflict=merge employee.sql"],
+["??","Short status code for an untracked file.","git status --short"],
+["M","Modified file status; position in short status output distinguishes index vs worktree changes.","git status --short"],
+["A","Added file in the index.","git status --short"],
+["D","Deleted file in the index or working tree.","git status --short"],
+["R","Renamed path in status/diff output.","git status --short"],
+["C","Copied path status in commands that detect copies.","git diff --summary"],
+["U","Unmerged/conflicted path status.","git status"],
+["Porcelain","Stable, script-oriented output format for commands such as git status.","git status --porcelain=v1"],
+["Blob","Git object storing file content.","git cat-file -t HEAD:README.md"],
+["Tree","Git object representing a directory snapshot and its entries.","git ls-tree HEAD"],
+["Commit object","Object containing a tree reference, parent(s), author/committer and message.","git cat-file -p HEAD"],
+["Tag object","Annotated tag object containing tag metadata and target.","git cat-file -p v1.0"],
+["Index","Git's staging area, stored internally in the index file.","git ls-files --stage"],
+["Ref","A named pointer to an object, commonly a branch or tag.","git show-ref"],
+["Remote-tracking branch","Local reference recording the last observed state of a remote branch, such as origin/main.","git branch -r"],
+["Detached HEAD","State where HEAD points directly to a commit rather than a local branch.","git switch --detach HEAD~1"],
+["Fast-forward","Move a branch pointer forward when its history is already an ancestor of the target.","git merge --ff-only feature"],
+["Squash","Combine multiple changes into one resulting commit or staged change, depending on operation.","git merge --squash feature"],
+["Shallow clone","Clone with truncated history, often created with --depth.","git clone --depth 1 URL"],
+["Bare repository","Repository without a checked-out working tree, often used as a central remote.","git init --bare project.git"],
+["Submodule","A repository embedded by recording a specific commit of another repository.","git submodule status"],
+["Worktree","A separate working directory attached to the same repository metadata.","git worktree list"],
+["Hook","A script Git can run at certain points in its workflow.",".git/hooks/pre-commit"],
+["Reflog","Local log of updates to references such as HEAD and branch tips.","git reflog"],
+["Pathspec","Git syntax used to identify paths, with support for magic modifiers.","git add ':(glob)**/*.sql'"],
+["Refspec","Syntax specifying how refs map between local and remote repositories.","git fetch origin main:refs/remotes/origin/main"],
+["Upstream","For a branch, its configured tracking branch; in contribution workflows, can also mean the source project.","git branch -vv"],
+["Origin","Conventional default name assigned to the remote a repository was cloned from.","git remote -v"],
+["GIT_DIR","Environment variable that can specify the Git repository metadata directory.","git rev-parse --git-dir"],
+["GIT_WORK_TREE","Environment variable that can specify the working tree directory.","git rev-parse --show-toplevel"]
+];
+const searchable=[...fullCatalog.flatMap(([cat,items])=>items.map(x=>({name:x[0],meaning:x[1],page:'catalog'}))),...keywordRows.map(x=>({name:x[0],meaning:x[1],page:'glossary'})),...Object.entries(commandGroups).flatMap(([group,items])=>items.map(x=>({name:x[0],meaning:x[1],page:group==='basic'?'basic':group==='branch'?'branch':group==='remote'?'remote':'undo'}))),...cheat.map(x=>({name:x[1],meaning:x[0],page:'cheatsheet'})),...['git tag','git blame','git grep','git bisect','git submodule','git worktree','git archive','git gc','git fsck','git bundle','git cat-file','git hash-object','git ls-tree','git rev-parse','git rev-list','git show-ref','git merge-base','git format-patch','git apply','git sparse-checkout'].map(x=>({name:x,meaning:'Advanced Git command reference',page:'plumbing'}))];
+function renderCatalog(filter=""){const root=document.getElementById("catalogContent");const q=filter.toLowerCase();root.innerHTML=fullCatalog.map(([cat,items])=>{const hits=items.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q));if(!hits.length)return "";return `<h2>${escapeHtml(cat)}</h2><table><tr><th style="width:25%">Command</th><th>Purpose</th></tr>${hits.map(x=>`<tr><td><code>${escapeHtml(x[0])}</code></td><td>${escapeHtml(x[1])}</td></tr>`).join("")}</table>`}).join("")||"<p>No matching commands.</p>";}
+function renderGlossary(filter=""){const q=filter.toLowerCase();const hits=keywordRows.filter(x=>x.join(" ").toLowerCase().includes(q));document.getElementById("glossaryContent").innerHTML=`<table><tr><th style="width:20%">Keyword / term</th><th>Meaning</th><th style="width:26%">Example</th></tr>${hits.map(x=>`<tr><td><code>${escapeHtml(x[0])}</code></td><td>${escapeHtml(x[1])}</td><td><code>${escapeHtml(x[2])}</code></td></tr>`).join("")}</table>`+(hits.length?"": "<p>No matching keywords.</p>");}
+renderCatalog();renderGlossary();
+document.getElementById("catalogFilter").addEventListener("input",e=>renderCatalog(e.target.value));
+document.getElementById("glossaryFilter").addEventListener("input",e=>renderGlossary(e.target.value));
+
+const questions=[
+{q:"Which command initializes a new Git repository?",a:["git clone","git init","git commit","git push"],c:1,e:"git init creates a new local repository in the current directory."},
+{q:"Which command stages all additions, modifications and deletions throughout the repository?",a:["git add -u","git commit -a","git add -A","git status"],c:2,e:"git add -A stages all changes, including new untracked files and deletions."},
+{q:"What does git fetch do?",a:["Deletes remote branches","Downloads remote data without integrating it into the current branch","Commits staged changes","Creates a new repository"],c:1,e:"Fetch downloads objects and refs. It does not merge them into your current branch."},
+{q:"Which command creates a new branch and switches to it?",a:["git branch -d feature","git switch -c feature","git merge feature","git stash feature"],c:1,e:"git switch -c creates a branch and checks it out."},
+{q:"Which command is usually preferred to undo a commit already shared with a team?",a:["git reset --hard","git clean -fd","git revert","git init"],c:2,e:"git revert creates a new commit that reverses the earlier commit without rewriting shared history."},
+{q:"What does git stash pop do?",a:["Pushes commits to GitHub","Applies the latest stash and removes it if successful","Deletes all branches","Creates a tag"],c:1,e:"stash pop applies the stash and drops it if the application succeeds."},
+{q:"What does HEAD usually identify?",a:["The GitHub website","The current checkout position","The remote URL","The ignore file"],c:1,e:"HEAD is the reference to the current checkout position."}
+];let qi=0,score=0,answered=false;
+function drawQuiz(){const q=questions[qi];document.getElementById('quiz').innerHTML=`<small>QUESTION ${qi+1} OF ${questions.length}</small><h3>${q.q}</h3>${q.a.map((a,i)=>`<label class="option"><input type="radio" name="answer" value="${i}"> ${escapeHtml(a)}</label>`).join('')}`;document.getElementById('feedback').textContent='';document.getElementById('checkAnswer').style.display='inline-block';document.getElementById('nextQuestion').style.display='none';document.getElementById('progressBar').style.width=(qi/questions.length*100)+'%';answered=false;}
+document.getElementById('checkAnswer').addEventListener('click',()=>{if(answered)return;const selected=document.querySelector('input[name=answer]:checked');if(!selected){document.getElementById('feedback').textContent='Select an answer first.';return}const q=questions[qi],ok=Number(selected.value)===q.c;if(ok)score++;document.getElementById('feedback').textContent=(ok?'Correct! ':'Not quite. ')+q.e;document.getElementById('feedback').style.color=ok?'#16845b':'#b44a36';document.getElementById('checkAnswer').style.display='none';document.getElementById('nextQuestion').style.display='inline-block';answered=true;document.getElementById('scoreText').textContent=`Score so far: ${score} / ${qi+1}`;});
+document.getElementById('nextQuestion').addEventListener('click',()=>{qi++;if(qi>=questions.length){document.getElementById('quiz').innerHTML=`<h2>Practice complete</h2><p>You scored <strong>${score} out of ${questions.length}</strong>.</p><button class="btn primary" onclick="restartQuiz()">Try again</button>`;document.getElementById('feedback').textContent='';document.getElementById('checkAnswer').style.display='none';document.getElementById('nextQuestion').style.display='none';document.getElementById('progressBar').style.width='100%';document.getElementById('scoreText').textContent='';}else drawQuiz();});
+function restartQuiz(){qi=0;score=0;drawQuiz();document.getElementById('scoreText').textContent='';}
+drawQuiz();
+</script>
+</body>
+</html>

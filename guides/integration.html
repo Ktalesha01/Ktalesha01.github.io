@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFS Cloud Integration — Complete Technical Guide</title>
+<meta name="description" content="A beginner-to-advanced technical learning guide to integration in IFS Cloud, including REST, OData, IFS Connect, PL/SQL, events, JSON, XML and troubleshooting.">
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172235;--muted:#627087;--line:#e2e8f0;--blue:#2457a6;--blue2:#eaf1ff;--teal:#087f8c;--code:#101b2b;--shadow:0 8px 28px rgba(23,34,53,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 Inter,Segoe UI,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(120deg,#10294d,#2457a6 62%,#087f8c);color:white;padding:48px max(24px,calc((100% - 1240px)/2)) 42px}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:700;opacity:.8}
+header h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0;max-width:850px}
+header p{max-width:850px;color:#e5edff;font-size:17px;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:12px;color:#f2f6ff}
+.layout{max-width:1420px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px}
+#search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin-bottom:14px}
+nav a{display:block;padding:6px 9px;border-radius:7px;color:#34435a;font-size:13px;line-height:1.35}
+nav a:hover,nav a.active{background:var(--blue2);color:var(--blue);text-decoration:none}
+main{min-width:0}
+.intro,.chapter{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:18px;box-shadow:var(--shadow)}
+.intro{border-left:5px solid var(--teal)}
+h2{font-size:25px;line-height:1.25;margin:0 0 16px;color:#17365d}
+h3{font-size:18px;margin:25px 0 9px;color:#214c7d}
+h4{font-size:15px;margin:18px 0 7px;color:#294e77}
+p{margin:9px 0 13px}ul,ol{padding-left:23px}li{margin:5px 0}
+.callout{background:#edf6f8;border-left:4px solid var(--teal);padding:13px 16px;border-radius:7px;margin:15px 0}
+.note{background:#fff7e8;border-left:4px solid #d99a25;padding:13px 16px;border-radius:7px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:15px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfcff}
+.tile strong{display:block;color:#214c7d;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;min-width:115px}
+th{background:#eaf1fa;color:#17365d;font-weight:700}
+tr:nth-child(even) td{background:#fbfcfe}
+pre{background:var(--code);color:#e8eef8;padding:17px;border-radius:10px;overflow:auto;font:13px/1.6 Consolas,Monaco,monospace;margin:12px 0 17px;white-space:pre}
+code{font-family:Consolas,Monaco,monospace}
+.tag{display:inline-block;background:#eaf1ff;color:#2457a6;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-right:5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.flow span{background:#eef3fb;border:1px solid #d9e4f3;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:600}
+.flow b{color:var(--teal)}
+footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:13px}
+.hidden{display:none!important}
+.toplink{font-size:12px;float:right}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}nav{columns:2}}
+@media(max-width:560px){header{padding:34px 20px}.layout{padding:0 12px;margin:14px auto}.chapter,.intro{padding:19px}nav{columns:1}h2{font-size:22px}}
+@media print{body{background:white}.layout{display:block}aside{display:none}.chapter,.intro{box-shadow:none;break-inside:avoid}header{background:#17365d!important;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="eyebrow">IFS Cloud · Technical Learning Library</div>
+  <h1>Complete Guide to Integration in IFS Cloud</h1>
+  <p>A structured beginner-to-advanced reference covering integration architecture, REST APIs, OData, projections, IFS Connect, PL/SQL, events, JSON/XML, security, practical projects and troubleshooting.</p>
+  <div class="meta"><span class="pill">36 chapters</span><span class="pill">Code examples</span><span class="pill">Practical scenarios</span><span class="pill">Developer reference</span></div>
+</header>
+
+<div class="layout">
+<aside>
+  <h2>Contents</h2>
+  <input id="search" type="search" placeholder="Search this guide…" aria-label="Search chapters">
+  <nav id="nav">
+    <a href="#c1">1. Integration fundamentals</a>
+    <a href="#c2">2. Terminologies</a>
+    <a href="#c3">3. Integration types</a>
+    <a href="#c4">4. REST API & OData</a>
+    <a href="#c5">5. IFS Connect</a>
+    <a href="#c6">6. Inbound integration</a>
+    <a href="#c7">7. Outbound integration</a>
+    <a href="#c8">8. PL/SQL integration</a>
+    <a href="#c9">9. JSON processing</a>
+    <a href="#c10">10. XML processing</a>
+    <a href="#c11">11. SOAP web services</a>
+    <a href="#c12">12. Event-based integration</a>
+    <a href="#c13">13. IFS Connectivity</a>
+    <a href="#c14">14. File-based integration</a>
+    <a href="#c15">15. Middleware</a>
+    <a href="#c16">16. Security & OAuth</a>
+    <a href="#c17">17. HTTP status codes</a>
+    <a href="#c18">18. Invoice integration project</a>
+    <a href="#c19">19. Error handling</a>
+    <a href="#c20">20. IFS screens & tools</a>
+    <a href="#c21">21. Developer Studio</a>
+    <a href="#c22">22. Real project scenarios</a>
+    <a href="#c23">23. Troubleshooting</a>
+    <a href="#c24">24. Key differences</a>
+    <a href="#c25">25. Learning path</a>
+    <a href="#c26">26. Practice projects</a>
+    <a href="#c27">27. Documentation</a>
+    <a href="#c29">29. Integration setup checklist</a>
+    <a href="#c30">30. Configure OAuth & API access</a>
+    <a href="#c31">31. Build and test a projection API</a>
+    <a href="#c32">32. Fetch REST data from PL/SQL</a>
+    <a href="#c33">33. Parse, validate and handle responses</a>
+    <a href="#c34">34. IFS Connect setup walkthrough</a>
+    <a href="#c35">35. Inbound API: receive and process data</a>
+    <a href="#c36">36. Production readiness & testing</a>
+    <a href="#c28">28. Interview questions</a>
+  </nav>
+</aside>
+
+<main id="content">
+<section class="intro searchable">
+<h2>How to use this guide</h2>
+<p>Start with the fundamentals, then move through REST/OData and projections, followed by IFS Connect, PL/SQL and event-driven integration. Use the practical invoice project to connect the concepts into one end-to-end implementation.</p>
+<div class="callout"><strong>Important:</strong> IFS Cloud functionality, syntax, API availability, authentication and deployment details can vary by release and environment. Validate implementation details against the documentation and metadata for your installed IFS version.</div>
+<div class="grid">
+<div class="tile"><strong>Inbound</strong>Information flows from an external system into IFS Cloud.</div>
+<div class="tile"><strong>Outbound</strong>Information flows from IFS Cloud to an external system.</div>
+<div class="tile"><strong>Synchronous</strong>The caller waits for the response.</div>
+<div class="tile"><strong>Asynchronous</strong>The message is accepted and processed separately.</div>
+</div>
+</section>
+
+<section class="chapter searchable" id="c1">
+<h2>1. What is Integration in IFS Cloud?</h2>
+<p>Integration means establishing communication between IFS Cloud and another application so that information can be exchanged automatically. Companies may use IFS for ERP, a third-party application for invoice processing, a banking application for supplier payments, an HR application for employee management, and an e-commerce application for sales orders.</p>
+<h3>Example: Supplier invoice integration</h3>
+<p>An external application sends supplier ID, invoice number, invoice date, amount, currency, invoice lines and tax details. IFS receives the information, validates it, executes the relevant business logic and stores the invoice.</p>
+<div class="flow"><span>External application</span><b>→</b><span>REST / SOAP / IFS Connect</span><b>→</b><span>IFS integration layer</span><b>→</b><span>Projection / business logic</span><b>→</b><span>IFS database</span></div>
+<p>Integration should normally use supported APIs and business logic rather than direct database manipulation.</p>
+</section>
+
+<section class="chapter searchable" id="c2">
+<h2>2. Important integration terminologies</h2>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>API</td><td>Interface that allows applications to communicate.</td></tr><tr><td>REST</td><td>Architectural style for API communication.</td></tr><tr><td>SOAP</td><td>Protocol for exchanging structured messages, commonly XML.</td></tr><tr><td>HTTP</td><td>Protocol used for web communication.</td></tr><tr><td>Endpoint</td><td>URL through which an API can be accessed.</td></tr><tr><td>Request / Response</td><td>Information sent to an API / information returned by it.</td></tr><tr><td>JSON / XML</td><td>Structured data exchange formats.</td></tr><tr><td>Payload</td><td>Actual data transferred in a request or message.</td></tr><tr><td>Header</td><td>Additional request information, such as content type or authorization.</td></tr><tr><td>Authentication</td><td>Verification of an application or user's identity.</td></tr><tr><td>Authorization</td><td>Determines what an authenticated identity can access.</td></tr><tr><td>Middleware</td><td>Software that connects applications.</td></tr><tr><td>Webhook</td><td>HTTP notification sent when an event occurs.</td></tr><tr><td>Message queue</td><td>Mechanism for holding messages until processing.</td></tr><tr><td>Mapping</td><td>Conversion between source and target data structures.</td></tr><tr><td>Retry</td><td>Attempting failed processing again.</td></tr><tr><td>Idempotency</td><td>Ensuring repeated processing does not create duplicate results.</td></tr></table>
+<h3>Inbound integration</h3><p>Data comes from an external system into IFS Cloud. Typical flow: external application prepares data → calls an IFS API → IFS receives and validates the request → business logic executes → information is saved.</p>
+<h3>Outbound integration</h3><p>Data goes from IFS Cloud to an external system. A business event or scheduled process can prepare a message, send it through an API or integration broker, and handle the response.</p>
+<h3>Synchronous vs asynchronous</h3>
+<p><strong>Synchronous:</strong> the calling application waits for a response, for example a supplier lookup.</p>
+<p><strong>Asynchronous:</strong> the sender submits a message without waiting for the entire business process to finish. It is useful for long-running or bulk processing and temporary external-system failures.</p>
+</section>
+
+<section class="chapter searchable" id="c3">
+<h2>3. Types of integration available in IFS Cloud</h2>
+<table><tr><th>Type</th><th>Purpose</th></tr>
+<tr><td>REST API</td><td>Communicate using HTTP methods and JSON/OData.</td></tr><tr><td>IFS Connect</td><td>Message-based integration using transport connectors, routing and transformations.</td></tr><tr><td>SOAP web services</td><td>Exchange structured XML messages using SOAP.</td></tr><tr><td>Projection-based integration</td><td>Expose IFS business logic and data through projections.</td></tr><tr><td>PL/SQL-based integration</td><td>Invoke supported PL/SQL integration methods.</td></tr><tr><td>IFS Connectivity</td><td>Use supported input/output interfaces and connectivity mechanisms.</td></tr><tr><td>Event-based integration</td><td>Trigger actions when business events occur.</td></tr><tr><td>File-based integration</td><td>Exchange CSV, XML, JSON and other files through supported connectors.</td></tr><tr><td>Middleware integration</td><td>Connect applications through platforms such as Boomi or MuleSoft.</td></tr></table>
+<p>These methods can be combined. For example, a business event can initiate an outbound IFS Connect message, which uses an HTTP connector to send JSON to an external application.</p>
+</section>
+
+<section class="chapter searchable" id="c4">
+<h2>4. REST API integration in IFS Cloud</h2>
+<p>REST (Representational State Transfer) allows applications to communicate through HTTP requests. IFS Cloud exposes business functionality through REST APIs, commonly based on OData.</p>
+<h3>4.1 Example GET request</h3>
+<pre>GET https://ifs.example.com/main/ifsapplications/projection/v1/SupplierHandling.svc/Suppliers</pre>
+<p>Illustrative response:</p>
+<pre>{
+  "@odata.context": "$metadata#Suppliers",
+  "value": [
+    {
+      "SupplierId": "SUP100",
+      "Name": "ABC Technologies",
+      "Country": "India",
+      "CurrencyCode": "INR"
+    }
+  ]
+}</pre>
+<p>The endpoint and property names depend on the API exposed in your IFS environment.</p>
+<h3>4.2 HTTP methods</h3>
+<table><tr><th>Method</th><th>Purpose</th><th>Example</th></tr><tr><td>GET</td><td>Retrieve information</td><td>Fetch supplier</td></tr><tr><td>POST</td><td>Create information or execute an action</td><td>Create supplier</td></tr><tr><td>PUT</td><td>Replace/update a resource</td><td>Replace resource values</td></tr><tr><td>PATCH</td><td>Update selected properties</td><td>Update supplier name</td></tr><tr><td>DELETE</td><td>Delete an eligible resource</td><td>Delete record</td></tr></table>
+<h3>GET – retrieve data</h3><pre>GET /Suppliers?$filter=SupplierId eq 'SUP100'</pre>
+<h3>POST – create data</h3><pre>POST /Suppliers
+Content-Type: application/json
+
+{
+  "SupplierId": "SUP200",
+  "Name": "New Supplier",
+  "Country": "India",
+  "CurrencyCode": "INR"
+}</pre>
+<p>Actual mandatory properties must be obtained from the relevant API metadata.</p>
+<h3>PATCH – update selected data</h3><pre>PATCH /Suppliers('SUP200')
+Content-Type: application/json
+
+{
+  "Name": "Updated Supplier Name"
+}</pre>
+<h3>DELETE – delete data</h3><pre>DELETE /Suppliers('SUP200')</pre>
+<p>Deletion is subject to business validations and API permissions.</p>
+<h3>4.3 OData query parameters</h3>
+<table><tr><th>Parameter</th><th>Purpose</th><th>Example</th></tr>
+<tr><td><code>$select</code></td><td>Select particular properties</td><td><code>?$select=SupplierId,Name</code></td></tr>
+<tr><td><code>$filter</code></td><td>Filter records</td><td><code>?$filter=Country eq 'India'</code></td></tr>
+<tr><td><code>$orderby</code></td><td>Sort records</td><td><code>?$orderby=Name asc</code></td></tr>
+<tr><td><code>$top</code></td><td>Limit returned records</td><td><code>?$top=10</code></td></tr>
+<tr><td><code>$skip</code></td><td>Skip records</td><td><code>?$skip=10</code></td></tr>
+<tr><td><code>$expand</code></td><td>Retrieve related entities</td><td><code>?$expand=SupplierAddresses</code></td></tr>
+<tr><td><code>$count</code></td><td>Request record count</td><td><code>?$count=true</code></td></tr>
+<tr><td><code>$search</code></td><td>Search, where supported</td><td>API-dependent</td></tr></table>
+<h4>Common OData operators</h4>
+<table><tr><th>Operator</th><th>Meaning</th></tr><tr><td>eq / ne</td><td>Equal / not equal</td></tr><tr><td>gt / ge</td><td>Greater than / greater than or equal</td></tr><tr><td>lt / le</td><td>Less than / less than or equal</td></tr><tr><td>and / or / not</td><td>Logical operators</td></tr><tr><td>contains</td><td>Contains text</td></tr><tr><td>startswith / endswith</td><td>Starts or ends with text</td></tr></table>
+<pre>GET /Suppliers?$filter=Country eq 'India' and CurrencyCode eq 'INR'
+GET /Suppliers?$orderby=Country asc,Name desc
+GET /Suppliers?$skip=10&$top=10
+GET /Suppliers?$expand=SupplierAddresses</pre>
+<p>Navigation-property names must be verified in projection metadata. For paging, follow the API's actual paging and next-link behavior.</p>
+<h3>4.4 What is a projection?</h3>
+<p>A projection exposes IFS business logic and data through an API. It can expose entity sets, CRUD operations, functions, actions, nested structures and relationships.</p>
+<h3>4.5 Finding an existing IFS REST API</h3>
+<ol><li>Open IFS Cloud and navigate to API Explorer.</li><li>Search for the required API and open the projection.</li><li>Identify the entity set and review properties.</li><li>Review functions, actions and authentication requirements.</li><li>Test the endpoint.</li></ol>
+<p>Another useful approach is to inspect the IFS page using the Debug Console, identify the projection used by the screen, and search for it in API Explorer.</p>
+<h3>4.6 Custom REST API using a projection</h3>
+<p>For a custom supplier invoice API, a projection could expose an entity with Company, SupplierId, InvoiceNo, InvoiceDate, Currency and GrossAmount, plus actions such as CreateInvoice and ValidateInvoice.</p>
+<pre>projection C_SupplierInvoiceHandling;
+component CUST;
+
+entityset SupplierInvoices for SupplierInvoice;</pre>
+<pre>entity SupplierInvoice {
+   key Company TEXT(20);
+   key InvoiceNo TEXT(50);
+
+   attribute SupplierId TEXT(50);
+   attribute InvoiceDate DATE;
+   attribute Currency TEXT(3);
+   attribute GrossAmount NUMBER;
+}</pre>
+<div class="note">This is an illustrative structure, not a complete deployable invoice implementation. Entity implementation, validations, permissions and exact syntax must be checked for your IFS release.</div>
+</section>
+
+<section class="chapter searchable" id="c5">
+<h2>5. IFS Connect – integration broker</h2>
+<p>IFS Connect is an integration broker used to exchange messages between IFS Cloud and external applications. It supports multiple communication protocols and data formats through transport connectors.</p>
+<h3>5.1 Why use IFS Connect?</h3>
+<ul><li>Message handling and routing</li><li>Transport connectors</li><li>Request and response transformations</li><li>Synchronous and asynchronous communication</li><li>Application Message monitoring</li><li>Message processing and retry mechanisms</li></ul>
+<h3>5.2 Main architecture components</h3>
+<table><tr><th>Component</th><th>Meaning</th></tr><tr><td>Application Message</td><td>Message being processed</td></tr><tr><td>Message Processor</td><td>Processes an application message</td></tr><tr><td>Routing Rule</td><td>Determines where a message should go</td></tr><tr><td>Routing Address</td><td>Identifies the destination</td></tr><tr><td>Transport Connector</td><td>Handles communication with external systems</td></tr><tr><td>Transformer</td><td>Converts message formats</td></tr><tr><td>Connect Reader</td><td>Reads incoming messages</td></tr><tr><td>SOAP Gateway</td><td>Receives supported inbound web service requests</td></tr><tr><td>PLSQL Access Provider</td><td>Allows PL/SQL components to send outbound messages</td></tr></table>
+<h3>5.3 Transport connectors</h3>
+<table><tr><th>Connector</th><th>Purpose</th></tr><tr><td>HTTP / HTTPS</td><td>HTTP communication / secure HTTP communication</td></tr><tr><td>FTP / FTPS</td><td>File transfer / secure FTP</td></tr><tr><td>SFTP</td><td>File transfer over SSH</td></tr><tr><td>Mail</td><td>Send and receive emails</td></tr><tr><td>JMS</td><td>Java Message Service communication</td></tr><tr><td>File</td><td>Read or write files through supported file transport</td></tr></table>
+<h3>5.4 Routing rules</h3>
+<p>A routing rule decides how an incoming or outgoing message should be processed. It can use message information and configured conditions to determine the destination.</p>
+<div class="flow"><span>Message received</span><b>→</b><span>Routing rule</span><b>→</b><span>Invoice projection / Supplier projection / Payment API</span></div>
+<h3>5.5 Routing addresses</h3>
+<p>A routing address specifies the destination to which IFS Connect should deliver a message. Examples include a projection action or function, a PL/SQL method, an HTTP destination or another configured connector destination.</p>
+<div class="callout"><strong>Remember:</strong> Routing Rule = which route should the message follow? Routing Address = where should the message be delivered?</div>
+<h3>5.6 Transformers</h3>
+<p>A transformer changes the structure or format of a message. For example, an external system may send <code>supplier_code</code>, <code>invoice_number</code> and <code>invoice_amount</code>, while IFS logic expects <code>SupplierId</code>, <code>InvoiceNo</code> and <code>GrossAmount</code>.</p>
+<pre>Source JSON:
+{
+  "supplier_code": "SUP100",
+  "invoice_number": "INV001",
+  "invoice_amount": 5000
+}
+
+Target JSON:
+{
+  "SupplierId": "SUP100",
+  "InvoiceNo": "INV001",
+  "GrossAmount": 5000
+}</pre>
+<p>Common transformation technologies include XSLT for XML, Java-based custom transformers and other supported implementations.</p>
+<h3>5.7 Application Messages</h3>
+<p>An Application Message represents an individual message being processed through IFS Connect. It contains information such as message ID, status, sender, receiver, message type, content, processing information and error information.</p>
+<h3>5.8 Monitoring and investigation</h3>
+<ol><li>Identify a failed message.</li><li>Inspect its payload and error information.</li><li>Identify the routing rule and routing address.</li><li>Determine whether the message reached its destination.</li><li>Reprocess or retry where appropriate.</li></ol>
+<div class="flow"><span>Application Message</span><b>→</b><span>Status</span><b>→</b><span>Error details</span><b>→</b><span>Routing</span><b>→</b><span>Transformer</span><b>→</b><span>Destination</span></div>
+</section>
+
+<section class="chapter searchable" id="c6">
+<h2>6. Inbound integration using IFS Connect</h2>
+<p>Inbound integration means an external application sends a message to IFS Connect. For example, an external application sends supplier invoice information.</p>
+<h3>Detailed execution flow</h3>
+<ol><li>External application prepares a message.</li><li>It sends the message using HTTP, HTTPS, SFTP or another configured transport connector.</li><li>IFS Connect receives the message through the configured connector or reader.</li><li>Message Processor identifies the message and applies routing configuration.</li><li>Routing Rule identifies the destination.</li><li>A transformer executes if configured.</li><li>IFS business logic validates and performs the requested operation.</li><li>IFS returns a response or records the processing result, depending on the integration type.</li></ol>
+<h3>6.1 Synchronous inbound integration</h3>
+<p>The external application waits for IFS to process the request and return a response.</p>
+<div class="flow"><span>External app</span><b>→</b><span>IFS Connect</span><b>→</b><span>Message Processor</span><b>→</b><span>Projection</span><b>→</b><span>Business operation</span><b>→</b><span>Response</span></div>
+<pre>{
+  "Status": "SUCCESS",
+  "InvoiceNo": "INV001",
+  "Message": "Invoice created successfully"
+}</pre>
+<h3>6.2 Asynchronous inbound integration</h3>
+<p>The message is accepted and processed in the background. The sender does not need to wait for the complete business process. This is useful for bulk processing.</p>
+<div class="flow"><span>External app</span><b>→</b><span>IFS Connect</span><b>→</b><span>Application Message</span><b>→</b><span>Queue / processing</span><b>→</b><span>Business logic</span></div>
+</section>
+
+<section class="chapter searchable" id="c7">
+<h2>7. Outbound integration using IFS Connect</h2>
+<p>Outbound integration means IFS Cloud sends information to an external application. Example: when a supplier payment is rolled back, send a notification to an external application.</p>
+<ol><li>A business event or custom process is triggered.</li><li>IFS prepares the required message.</li><li>The message is submitted to IFS Connect.</li><li>IFS Connect applies the routing rule.</li><li>The routing address identifies the destination.</li><li>A transformer converts the payload if necessary.</li><li>The configured connector sends the message.</li><li>The external system receives the information.</li></ol>
+<pre>{
+  "Company": "100",
+  "SupplierId": "SUP100",
+  "PaymentNo": "PAY001",
+  "RollbackType": "PARTIAL",
+  "Status": "ROLLED_BACK"
+}</pre>
+<p>Outbound integration is useful for supplier payment notifications, sales order updates, purchase order confirmations, inventory synchronization, employee data synchronization and invoice status updates.</p>
+</section>
+
+<section class="chapter searchable" id="c8">
+<h2>8. PL/SQL-based integration in IFS Cloud</h2>
+<p>IFS Cloud provides PL/SQL integration methods that allow database-side business logic to communicate with external applications through supported integration mechanisms. Two scenarios are important: calling an external REST API from PL/SQL, and sending an outbound message through IFS Connect from PL/SQL.</p>
+<h3>8.1 Calling an external REST API from PL/SQL</h3>
+<p>A REST-related utility API you may encounter is <code>Plsql_Rest_Sender_API</code>, including the method <code>Call_Rest_EndPoint_Json</code>. It is used to invoke an external REST endpoint with JSON data. The exact call signature and configuration must be checked in the installed IFS release.</p>
+<pre>DECLARE
+   l_url          VARCHAR2(4000);
+   l_json         CLOB;
+   l_response     CLOB;
+BEGIN
+   l_url := 'https://api.example.com/invoices';
+
+   l_json := '{
+      "invoice_no": "INV001",
+      "supplier_id": "SUP100",
+      "amount": 15000
+   }';
+
+   -- Invoke the supported REST sender API here.
+   -- Configure endpoint, headers, authentication
+   -- and response handling according to the
+   -- installed IFS release.
+END;
+/</pre>
+<table><tr><th>Concept</th><th>Purpose</th></tr><tr><td>URL</td><td>External API endpoint</td></tr><tr><td>HTTP method</td><td>GET, POST, PATCH, etc.</td></tr><tr><td>Request body</td><td>Data being sent</td></tr><tr><td>Header</td><td>Content-Type, authorization, etc.</td></tr><tr><td>Authentication</td><td>API authentication</td></tr><tr><td>Response</td><td>Data returned by external API</td></tr><tr><td>Status code</td><td>Indicates HTTP result</td></tr><tr><td>Exception handling</td><td>Handles failures</td></tr></table>
+<h3>8.2 Sending messages through IFS Connect from PL/SQL</h3>
+<p>Instead of calling an external system directly, PL/SQL business logic can submit an outbound message through supported IFS Connect PL/SQL interfaces.</p>
+<div class="flow"><span>PL/SQL procedure</span><b>→</b><span>Connect access provider</span><b>→</b><span>Application Message</span><b>→</b><span>Routing</span><b>→</b><span>Connector</span><b>→</b><span>External app</span></div>
+<p>This separates business logic from external communication. The business logic does not need to know whether the message is ultimately sent through HTTP, SFTP or another configured connector.</p>
+<h3>8.3 Direct REST vs IFS Connect</h3>
+<table><tr><th>Feature</th><th>Direct REST from PL/SQL</th><th>IFS Connect</th></tr><tr><td>Communication</td><td>Direct API invocation</td><td>Message-based integration</td></tr><tr><td>Routing rules</td><td>Not inherently required</td><td>Supported</td></tr><tr><td>Transformers</td><td>Handle separately or through API-specific logic</td><td>Framework support</td></tr><tr><td>Monitoring</td><td>Application-specific logging required</td><td>Application Messages</td></tr><tr><td>Asynchronous processing</td><td>Must be designed separately</td><td>Supported</td></tr><tr><td>Protocol flexibility</td><td>HTTP/HTTPS</td><td>Multiple connectors</td></tr><tr><td>Best suited for</td><td>Direct API operations</td><td>Enterprise messaging</td></tr></table>
+<div class="note">Do not confuse the REST sender API with IFS Connect message-sending APIs. Both can send data externally, but their processing and monitoring mechanisms differ.</div>
+</section>
+
+<section class="chapter searchable" id="c9">
+<h2>9. JSON integration in IFS Cloud</h2>
+<p>JSON (JavaScript Object Notation) is a lightweight data format widely used in REST API integration.</p>
+<pre>{
+  "SupplierId": "SUP100",
+  "SupplierName": "ABC Technologies",
+  "Country": "India",
+  "Active": true,
+  "CreditLimit": 50000
+}</pre>
+<h3>JSON data types</h3>
+<table><tr><th>Type</th><th>Example</th></tr><tr><td>String</td><td><code>"India"</code></td></tr><tr><td>Number</td><td><code>50000</code></td></tr><tr><td>Boolean</td><td><code>true</code></td></tr><tr><td>Null</td><td><code>null</code></td></tr><tr><td>Object</td><td><code>{ "id": 1 }</code></td></tr><tr><td>Array</td><td><code>[1,2,3]</code></td></tr></table>
+<h3>Objects, arrays and nested JSON</h3>
+<pre>{
+  "Invoices": [
+    {"InvoiceNo": "INV001", "Amount": 5000},
+    {"InvoiceNo": "INV002", "Amount": 7000}
+  ]
+}</pre>
+<pre>{
+  "Supplier": {
+    "SupplierId": "SUP100",
+    "SupplierName": "ABC Technologies"
+  },
+  "Invoice": {
+    "InvoiceNo": "INV001",
+    "Amount": 5000
+  }
+}</pre>
+<h3>9.1 Reading JSON in PL/SQL</h3>
+<pre>DECLARE
+   l_json       CLOB;
+   l_object     JSON_OBJECT_T;
+   l_supplier   VARCHAR2(100);
+   l_invoice    VARCHAR2(100);
+   l_amount     NUMBER;
+BEGIN
+   l_json := '{
+      "SupplierId": "SUP100",
+      "InvoiceNo": "INV001",
+      "Amount": 5000
+   }';
+
+   l_object := JSON_OBJECT_T.PARSE(l_json);
+   l_supplier := l_object.GET_STRING('SupplierId');
+   l_invoice := l_object.GET_STRING('InvoiceNo');
+   l_amount := l_object.GET_NUMBER('Amount');
+
+   DBMS_OUTPUT.PUT_LINE(l_supplier);
+   DBMS_OUTPUT.PUT_LINE(l_invoice);
+   DBMS_OUTPUT.PUT_LINE(l_amount);
+END;
+/</pre>
+<h3>9.2 Generating JSON in PL/SQL</h3>
+<pre>DECLARE
+   l_json CLOB;
+BEGIN
+   SELECT JSON_OBJECT(
+      'SupplierId' VALUE 'SUP100',
+      'InvoiceNo' VALUE 'INV001',
+      'Amount' VALUE 5000
+      RETURNING CLOB
+   )
+   INTO l_json
+   FROM dual;
+
+   DBMS_OUTPUT.PUT_LINE(l_json);
+END;
+/</pre>
+<h3>9.3 Generating JSON arrays</h3>
+<pre>SELECT JSON_ARRAYAGG(
+          JSON_OBJECT(
+             'InvoiceNo' VALUE invoice_no,
+             'Amount' VALUE invoice_amount
+          )
+          RETURNING CLOB
+       )
+INTO l_json
+FROM supplier_invoice;</pre>
+<p>This generates an array containing invoice information.</p>
+</section>
+
+<section class="chapter searchable" id="c10">
+<h2>10. XML integration in IFS Cloud</h2>
+<p>XML (Extensible Markup Language) is a structured format used for exchanging information. It is particularly relevant to SOAP web services, IFS Connect, legacy enterprise applications, XML file integrations and XSLT transformations.</p>
+<h3>XML elements and attributes</h3>
+<pre>&lt;InvoiceNo&gt;INV001&lt;/InvoiceNo&gt;
+
+&lt;Invoice status="Approved"&gt;
+    &lt;InvoiceNo&gt;INV001&lt;/InvoiceNo&gt;
+&lt;/Invoice&gt;</pre>
+<p>In the first example, InvoiceNo is the element name and INV001 is its value. In the second, status is an attribute.</p>
+<h3>Nested XML</h3>
+<pre>&lt;SupplierInvoice&gt;
+    &lt;Header&gt;
+        &lt;SupplierId&gt;SUP100&lt;/SupplierId&gt;
+        &lt;InvoiceNo&gt;INV001&lt;/InvoiceNo&gt;
+    &lt;/Header&gt;
+    &lt;Lines&gt;
+        &lt;Line&gt;
+            &lt;LineNo&gt;1&lt;/LineNo&gt;
+            &lt;Amount&gt;2000&lt;/Amount&gt;
+        &lt;/Line&gt;
+        &lt;Line&gt;
+            &lt;LineNo&gt;2&lt;/LineNo&gt;
+            &lt;Amount&gt;3000&lt;/Amount&gt;
+        &lt;/Line&gt;
+    &lt;/Lines&gt;
+&lt;/SupplierInvoice&gt;</pre>
+<h3>10.1 Reading XML using PL/SQL</h3>
+<p>Oracle provides <code>XMLTYPE</code> for XML processing. <code>EXTRACTVALUE</code> is deprecated in modern Oracle versions; prefer XMLQuery or XMLTable for new implementations.</p>
+<pre>SELECT x.supplier_id
+FROM XMLTABLE(
+   '/Supplier'
+   PASSING XMLTYPE(
+      '&lt;Supplier&gt;
+         &lt;SupplierId&gt;SUP100&lt;/SupplierId&gt;
+       &lt;/Supplier&gt;'
+   )
+   COLUMNS
+      supplier_id VARCHAR2(100)
+      PATH 'SupplierId'
+) x;</pre>
+<h3>10.2 JSON vs XML</h3>
+<table><tr><th>Feature</th><th>JSON</th><th>XML</th></tr><tr><td>Structure</td><td>Key-value pairs</td><td>Elements and attributes</td></tr><tr><td>Size</td><td>Usually smaller</td><td>Usually larger</td></tr><tr><td>Readability</td><td>Simple</td><td>More verbose</td></tr><tr><td>REST APIs</td><td>Very common</td><td>Also supported</td></tr><tr><td>SOAP</td><td>Not standard SOAP payload</td><td>Commonly used</td></tr><tr><td>Transformation</td><td>JSON mapping</td><td>XSLT</td></tr><tr><td>Arrays</td><td>Native arrays</td><td>Repeated elements</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c11">
+<h2>11. SOAP web services integration</h2>
+<p>SOAP (Simple Object Access Protocol) is a messaging protocol that allows applications to exchange structured information. SOAP generally uses XML and is common in enterprise and legacy integrations.</p>
+<h3>SOAP components</h3>
+<table><tr><th>Component</th><th>Meaning</th></tr><tr><td>SOAP Client</td><td>Application sending the request</td></tr><tr><td>SOAP Server</td><td>Application receiving the request</td></tr><tr><td>SOAP Envelope</td><td>Root element of SOAP message</td></tr><tr><td>SOAP Header</td><td>Additional information</td></tr><tr><td>SOAP Body</td><td>Actual request or response</td></tr><tr><td>WSDL</td><td>Describes the web service</td></tr><tr><td>XSD</td><td>Defines XML data structures</td></tr></table>
+<h3>SOAP message structure</h3>
+<pre>&lt;?xml version="1.0"?&gt;
+&lt;soap:Envelope
+ xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+    &lt;soap:Header&gt;
+    &lt;/soap:Header&gt;
+    &lt;soap:Body&gt;
+        &lt;GetSupplierDetails&gt;
+            &lt;SupplierId&gt;SUP100&lt;/SupplierId&gt;
+        &lt;/GetSupplierDetails&gt;
+    &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</pre>
+<p>The Envelope defines the SOAP message boundary. The Header carries metadata such as security information. The Body contains the actual request or response.</p>
+<h3>What is WSDL?</h3>
+<p>WSDL (Web Services Description Language) describes available operations, input and output parameters, data types, service endpoint and communication binding. A supplier service might expose GetSupplierDetails, CreateSupplier, UpdateSupplier and DeleteSupplier.</p>
+<h3>SOAP through IFS Connect</h3>
+<div class="flow"><span>External SOAP client</span><b>→</b><span>SOAP Gateway</span><b>→</b><span>Message Processor</span><b>→</b><span>Routing</span><b>→</b><span>IFS business logic</span><b>→</b><span>SOAP response</span></div>
+<p>IFS Connect provides SOAP-related processing, including SOAP enveloping and transformation capabilities.</p>
+</section>
+
+<section class="chapter searchable" id="c12">
+<h2>12. Event-based integration in IFS Cloud</h2>
+<p>Events trigger actions when a business or application occurrence takes place. Examples include supplier invoice creation, purchase order approval, supplier payment rollback, customer order release and employee information modification.</p>
+<h3>Event concept</h3>
+<div class="flow"><span>Business occurrence</span><b>→</b><span>Event</span><b>→</b><span>Event action</span><b>→</b><span>Integration / notification</span><b>→</b><span>External system</span></div>
+<h3>Example: supplier payment rollback notification</h3>
+<ol><li>Create an event, for example <code>CE_NOTIFY_SUPP_PAY_ROLLBCK</code>.</li><li>Identify the triggering condition for the rollback operation.</li><li>Configure an event action to initiate the required notification or integration process.</li><li>Prepare the message.</li><li>Send it using an appropriate configured integration mechanism.</li><li>Log the result and handle failures.</li></ol>
+<pre>{
+  "Company": "100",
+  "PaymentNo": "PAY001",
+  "SupplierId": "SUP100",
+  "RollbackType": "COMPLETE"
+}</pre>
+<h3>Event vs event action</h3>
+<table><tr><th>Event</th><th>Event action</th></tr><tr><td>Defines what happened</td><td>Defines what should happen</td></tr><tr><td>Detects a business occurrence</td><td>Executes the configured response</td></tr><tr><td>Example: payment rollback</td><td>Example: send notification</td></tr><tr><td>Trigger</td><td>Action</td></tr></table>
+<h3>Event-based vs scheduled integration</h3>
+<table><tr><th>Event-based</th><th>Scheduled</th></tr><tr><td>Triggered by business activity</td><td>Triggered by time</td></tr><tr><td>Can be near real-time</td><td>Runs at configured intervals</td></tr><tr><td>Example: invoice created</td><td>Example: send invoices every night</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c13">
+<h2>13. IFS Connectivity</h2>
+<p>IFS Connectivity is different from IFS Connect. It provides integration capabilities using input and output tables for supported interfaces and is also used as a foundation for platform replication functionality.</p>
+<div class="flow"><span>External application</span><b>→</b><span>IFS Connectivity interface</span><b>→</b><span>Supported input/output interface</span><b>→</b><span>IFS processing</span><b>→</b><span>Business data</span></div>
+<table><tr><th>IFS Connectivity</th><th>IFS Connect</th></tr><tr><td>Uses supported input/output table interfaces</td><td>Uses message processing and transport connectors</td></tr><tr><td>Supports specific connectivity mechanisms</td><td>Supports multiple integration protocols</td></tr><tr><td>Used in platform replication</td><td>Used for general message integration</td></tr><tr><td>Interface-specific</td><td>Routing-based architecture</td></tr></table>
+<div class="note">Do not assume arbitrary custom database tables can be used as IFS Connectivity interfaces. Use supported interfaces and documented structures.</div>
+</section>
+
+<section class="chapter searchable" id="c14">
+<h2>14. File-based integration</h2>
+<p>File-based integration is useful when applications exchange files instead of directly calling APIs. Common formats include CSV, XML, JSON, TXT, fixed-width files and application-specific formats.</p>
+<h3>Example CSV</h3>
+<pre>SupplierId,InvoiceNo,InvoiceDate,Amount
+SUP100,INV001,2026-12-27,5000
+SUP101,INV002,2026-12-27,7000</pre>
+<h3>File integration flow</h3>
+<ol><li>External application generates a file.</li><li>File is placed in a configured location.</li><li>IFS Connect reader picks up the file.</li><li>Message Processor processes it.</li><li>Routing Rule determines the destination.</li><li>Transformer changes the format if needed.</li><li>IFS business logic processes the data.</li><li>Processing result is recorded.</li></ol>
+<h3>CSV integration considerations</h3>
+<ul><li>File parsing and column mapping</li><li>Data type conversion and date validation</li><li>Mandatory field validation</li><li>Duplicate checking</li><li>Error logging</li></ul>
+<h3>SFTP integration</h3>
+<p>SFTP (Secure File Transfer Protocol) allows applications to transfer files securely. Common scenarios include importing supplier invoices, exporting payment files, importing bank statements, exporting inventory information and exchanging payroll files.</p>
+<div class="flow"><span>External system</span><b>→</b><span>SFTP server</span><b>→</b><span>IFS Connect</span><b>→</b><span>IFS Cloud</span></div>
+</section>
+
+<section class="chapter searchable" id="c15">
+<h2>15. Middleware integration</h2>
+<p>Middleware is software that acts as an intermediary between two or more applications. Examples include Dell Boomi, MuleSoft, Microsoft Azure Integration Services and Apache Camel.</p>
+<h3>Why middleware?</h3>
+<p>Suppose an external application sends one supplier message containing supplier, address and payment details, while IFS APIs expose these operations separately. Middleware can split the source message into multiple requests.</p>
+<div class="flow"><span>External application</span><b>→</b><span>Middleware: mapping / transformation / orchestration</span><b>→</b><span>Supplier API</span><b>+</b><span>Address API</span><b>+</b><span>Payment API</span><b>→</b><span>IFS Cloud</span></div>
+<p>Middleware can handle authentication, transformation, error handling, retry logic, logging, API orchestration and data validation. It is useful for complex integrations involving multiple applications.</p>
+</section>
+
+<section class="chapter searchable" id="c16">
+<h2>16. Authentication and security</h2>
+<p>Authentication is essential because external applications should not access IFS Cloud without proper authorization.</p>
+<h3>OAuth 2.0</h3>
+<p>OAuth 2.0 is an authorization framework used by IFS Cloud APIs. A simplified flow: external application requests an access token from the identity provider, receives a token, sends an API request with a Bearer token, and IFS Cloud performs authorization checks.</p>
+<pre>Authorization: Bearer ACCESS_TOKEN
+Content-Type: application/json
+Accept: application/json</pre>
+<h3>Client credentials flow</h3>
+<p>This is commonly used for machine-to-machine integration. The external application authenticates using client credentials and obtains an access token.</p>
+<pre>POST https://identity.example.com/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials
+&client_id=YOUR_CLIENT_ID
+&client_secret=YOUR_CLIENT_SECRET</pre>
+<pre>{
+  "access_token": "ACCESS_TOKEN_VALUE",
+  "token_type": "Bearer",
+  "expires_in": 3600
+}</pre>
+<div class="note">Store client secrets securely. Never hardcode secrets into source code or expose them in logs.</div>
+<h3>Basic authentication</h3>
+<pre>Authorization: Basic BASE64_VALUE</pre>
+<p>Basic authentication encodes credentials in Base64; Base64 is encoding, not encryption. Follow the OAuth requirements of your IFS release for new integrations.</p>
+<h3>Authentication vs authorization</h3>
+<p>Authentication confirms who is accessing the system. Authorization determines what that identity is allowed to do. An authenticated application may still receive an authorization error if it lacks the required permissions.</p>
+<table><tr><th>API operation</th><th>Permission concept</th></tr><tr><td>Read supplier</td><td>Read permission</td></tr><tr><td>Create supplier</td><td>Create permission</td></tr><tr><td>Update supplier</td><td>Update permission</td></tr><tr><td>Delete supplier</td><td>Delete permission</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c17">
+<h2>17. HTTP status codes in IFS integration</h2>
+<table><tr><th>Code</th><th>Meaning</th><th>Common reason</th></tr>
+<tr><td>200</td><td>OK</td><td>Successful request</td></tr><tr><td>201</td><td>Created</td><td>Resource created</td></tr><tr><td>202</td><td>Accepted</td><td>Request accepted for processing</td></tr><tr><td>204</td><td>No Content</td><td>Successful request without response body</td></tr><tr><td>400</td><td>Bad Request</td><td>Invalid request or payload</td></tr><tr><td>401</td><td>Unauthorized</td><td>Missing or invalid authentication</td></tr><tr><td>403</td><td>Forbidden</td><td>Insufficient permissions</td></tr><tr><td>404</td><td>Not Found</td><td>API endpoint or record not found</td></tr><tr><td>405</td><td>Method Not Allowed</td><td>Unsupported HTTP method</td></tr><tr><td>408</td><td>Request Timeout</td><td>Request timed out</td></tr><tr><td>409</td><td>Conflict</td><td>Duplicate or conflicting operation</td></tr><tr><td>415</td><td>Unsupported Media Type</td><td>Incorrect Content-Type</td></tr><tr><td>422</td><td>Unprocessable Content</td><td>Business validation failure, where used</td></tr><tr><td>429</td><td>Too Many Requests</td><td>Rate limit exceeded</td></tr><tr><td>500</td><td>Internal Server Error</td><td>Server-side failure</td></tr><tr><td>502</td><td>Bad Gateway</td><td>Invalid upstream response</td></tr><tr><td>503</td><td>Service Unavailable</td><td>Service unavailable</td></tr><tr><td>504</td><td>Gateway Timeout</td><td>Upstream response took too long</td></tr></table>
+<h3>401 Unauthorized</h3><p>Possible causes: incorrect or expired token, invalid authentication configuration or incorrect OAuth client. Check token generation, expiration and API authentication requirements.</p>
+<h3>403 Forbidden</h3><p>Possible causes: missing permission set, missing API access or insufficient privileges. Check the identity and assigned permissions.</p>
+<h3>400 Bad Request</h3><p>Possible causes: incorrect JSON structure, missing mandatory properties, incorrect data types, invalid date format or incorrect entity property names. Compare the payload with projection metadata.</p>
+<h3>504 Gateway Timeout</h3><p>A gateway or proxy did not receive a timely response from an upstream service. Possible causes include complex <code>$expand</code>, large datasets, expensive queries, missing pagination, long-running logic and server resource constraints.</p>
+<ol><li>Check whether the API works with fewer records.</li><li>Remove unnecessary <code>$expand</code> properties.</li><li>Reduce the <code>$select</code> columns.</li><li>Add suitable filters.</li><li>Implement paging.</li><li>Review SQL performance.</li><li>Check IFS and gateway logs.</li><li>Verify timeout configuration with the administrator.</li></ol>
+<p>Increasing the timeout alone may hide an inefficient query rather than solve the underlying problem.</p>
+</section>
+
+<section class="chapter searchable" id="c18">
+<h2>18. Practical project: external invoice API to IFS Cloud</h2>
+<p><strong>Requirement:</strong> an external application has supplier invoice information. Retrieve it and create supplier invoices in IFS Cloud. This example uses PL/SQL to retrieve information from an external REST API and process it in IFS. Another possible approach is IFS Connect-based integration.</p>
+<h3>18.1 Architecture</h3>
+<div class="flow"><span>External invoice application</span><b>→</b><span>REST API</span><b>→</b><span>IFS integration PL/SQL</span><b>→</b><span>JSON parsing and validation</span><b>→</b><span>IFS invoice business logic</span></div>
+<h3>18.2 Example external response</h3>
+<pre>{
+  "invoice_header": {
+    "company": "100",
+    "supplier_id": "SUP100",
+    "invoice_no": "INV001",
+    "invoice_date": "2026-12-27",
+    "currency": "INR"
+  },
+  "invoice_lines": [
+    {
+      "line_no": 1,
+      "description": "Consulting Services",
+      "quantity": 2,
+      "unit_price": 5000
+    },
+    {
+      "line_no": 2,
+      "description": "Support Services",
+      "quantity": 1,
+      "unit_price": 5000
+    }
+  ]
+}</pre>
+<h3>18.3 Staging tables</h3>
+<p>For troubleshooting and staging, custom tables may be used where appropriate. These are illustrative staging tables, not standard IFS invoice tables.</p>
+<pre>CREATE TABLE C_SUPP_INV_TEMP (
+    COMPANY       VARCHAR2(20),
+    SUPPLIER_ID   VARCHAR2(50),
+    INVOICE_NO    VARCHAR2(50),
+    INVOICE_DATE  DATE,
+    CURRENCY      VARCHAR2(10),
+    STATUS        VARCHAR2(30),
+    ERROR_MESSAGE VARCHAR2(4000)
+);</pre>
+<pre>CREATE TABLE C_SUPP_INV_LINE_TEMP (
+    COMPANY       VARCHAR2(20),
+    INVOICE_NO    VARCHAR2(50),
+    LINE_NO       NUMBER,
+    DESCRIPTION   VARCHAR2(500),
+    QUANTITY      NUMBER,
+    UNIT_PRICE    NUMBER
+);</pre>
+<h3>18.4 Parse JSON with JSON_TABLE</h3>
+<p>Header extraction:</p>
+<pre>SELECT *
+FROM JSON_TABLE(
+    :P_JSON,
+    '$.invoice_header'
+    COLUMNS (
+       COMPANY      VARCHAR2(20) PATH '$.company',
+       SUPPLIER_ID  VARCHAR2(50) PATH '$.supplier_id',
+       INVOICE_NO   VARCHAR2(50) PATH '$.invoice_no',
+       INVOICE_DATE VARCHAR2(30) PATH '$.invoice_date',
+       CURRENCY     VARCHAR2(10) PATH '$.currency'
+    )
+);</pre>
+<p>Line extraction:</p>
+<pre>SELECT *
+FROM JSON_TABLE(
+    :P_JSON,
+    '$.invoice_lines[*]'
+    COLUMNS (
+       LINE_NO     NUMBER PATH '$.line_no',
+       DESCRIPTION VARCHAR2(500) PATH '$.description',
+       QUANTITY    NUMBER PATH '$.quantity',
+       UNIT_PRICE  NUMBER PATH '$.unit_price'
+    )
+);</pre>
+<h3>18.5 Validate data</h3>
+<p>Validate that the company exists, supplier exists and is active, currency is valid, invoice number is not duplicated, invoice date is valid, quantity is greater than zero, unit price is valid and total amount is correct.</p>
+<pre>IF l_supplier_id IS NULL THEN
+   RAISE_APPLICATION_ERROR(
+      -20001,
+      'Supplier ID is mandatory'
+   );
+END IF;</pre>
+<h3>18.6 Create the invoice</h3>
+<p>After validation, use supported IFS supplier invoice business logic or an appropriate public API. Avoid directly inserting records into standard IFS application tables. Standard business logic handles validations, accounting rules, tax calculations and other required operations.</p>
+<h3>18.7 Log the result</h3>
+<p>Record external reference, IFS invoice reference, processing status, processing date and error details. Possible statuses include:</p>
+<div class="grid"><div class="tile">RECEIVED</div><div class="tile">VALIDATED</div><div class="tile">PROCESSING</div><div class="tile">SUCCESS</div><div class="tile">FAILED</div></div>
+<h3>18.8 Prevent duplicate messages</h3>
+<p>If the external application sends the same invoice twice, duplicate protection is needed. Use a unique external reference or another suitable business key.</p>
+<pre>IF NOT Invoice_Already_Processed(
+          l_external_reference
+       )
+THEN
+   Process_Invoice();
+ELSE
+   Log_Duplicate_Message();
+END IF;</pre>
+<p>The function above is illustrative. Production implementation should use reliable transaction and uniqueness controls.</p>
+</section>
+
+<section class="chapter searchable" id="c19">
+<h2>19. Integration error handling</h2>
+<table><tr><th>Scenario</th><th>Expected handling</th></tr><tr><td>API unavailable</td><td>Retry or record failure</td></tr><tr><td>Invalid supplier</td><td>Business validation error</td></tr><tr><td>Invalid JSON</td><td>Parsing error</td></tr><tr><td>Expired token</td><td>Obtain a valid token</td></tr><tr><td>Duplicate invoice</td><td>Reject or handle idempotently</td></tr><tr><td>Database error</td><td>Rollback and log</td></tr><tr><td>External timeout</td><td>Retry according to policy</td></tr><tr><td>Invalid response</td><td>Record response and investigate</td></tr></table>
+<h3>19.1 Exception handling in PL/SQL</h3>
+<pre>DECLARE
+   l_error_message VARCHAR2(4000);
+BEGIN
+   -- Integration processing logic
+   NULL;
+EXCEPTION
+   WHEN OTHERS THEN
+      l_error_message := SQLERRM;
+      -- Log using a suitable persistent mechanism.
+      RAISE;
+END;
+/</pre>
+<p>This illustrates exception handling only. A production integration needs an appropriate transaction strategy and logging implementation.</p>
+<h3>19.2 Retry mechanism</h3>
+<table><tr><th>Attempt</th><th>Illustrative action</th></tr><tr><td>First</td><td>Immediate attempt</td></tr><tr><td>Second</td><td>Retry after 1 minute</td></tr><tr><td>Third</td><td>Retry after 5 minutes</td></tr><tr><td>Fourth</td><td>Retry after 15 minutes</td></tr><tr><td>Final</td><td>Mark for manual investigation</td></tr></table>
+<p>This schedule is illustrative, not a default IFS configuration. Avoid retrying permanent business errors such as invalid supplier IDs without correcting the data.</p>
+<h3>19.3 Logging</h3>
+<p>A useful integration log should include integration ID, external reference, message ID, request date, response date, request and response payload references, processing status, error message and retry count. Never store access tokens, passwords or confidential personal information in plain-text logs.</p>
+</section>
+
+<section class="chapter searchable" id="c20">
+<h2>20. Important IFS integration screens and tools</h2>
+<p>Exact page names and navigation can vary between IFS Cloud releases and configured permissions.</p>
+<table><tr><th>Screen / tool</th><th>Purpose</th></tr><tr><td>API Explorer</td><td>Discover and inspect REST APIs</td></tr><tr><td>Application Messages</td><td>Monitor IFS Connect messages</td></tr><tr><td>Routing Rules</td><td>Configure message routing</td></tr><tr><td>Routing Addresses</td><td>Define message destinations</td></tr><tr><td>Connect Readers</td><td>Configure inbound message reading</td></tr><tr><td>Connect Senders</td><td>Configure outbound communication</td></tr><tr><td>Transformers</td><td>Configure message transformation</td></tr><tr><td>Event Configuration</td><td>Configure business events</td></tr><tr><td>Event Actions</td><td>Configure event responses</td></tr><tr><td>Scheduled Tasks</td><td>Run integration jobs periodically</td></tr><tr><td>Permission Sets</td><td>Configure access permissions</td></tr><tr><td>Identity Provider / OAuth</td><td>Configure API authentication</td></tr></table>
+<h3>API Explorer</h3><p>Search projections, check entity sets, view properties, find API operations and view OpenAPI specifications.</p>
+<h3>Application Messages</h3><p>View message details, check status, investigate failures, inspect payloads and monitor processing.</p>
+<h3>Routing Rules</h3><p>Define message routing, connect message types with destinations and configure routing conditions.</p>
+<h3>Connect Readers and Senders</h3><p>Configure how messages are received and sent using supported transport connectors.</p>
+</section>
+
+<section class="chapter searchable" id="c21">
+<h2>21. Integration development in IFS Developer Studio</h2>
+<table><tr><th>Development component</th><th>Integration purpose</th></tr><tr><td>Entity Model</td><td>Define business data structures</td></tr><tr><td>Projection</td><td>Expose business APIs</td></tr><tr><td>PL/SQL Package</td><td>Implement database-side business logic</td></tr><tr><td>Client</td><td>Develop the IFS user interface</td></tr><tr><td>Events</td><td>Detect business occurrences</td></tr><tr><td>Custom Utility</td><td>Implement reusable business operations</td></tr><tr><td>IFS Connect configuration</td><td>Configure messaging and routing</td></tr></table>
+<h3>Illustrative custom development structure</h3>
+<pre>C_SUPP_INTEGRATION
+  Model
+    C_SuppInvoice.entity
+  Projection
+    C_SuppInvoiceHandling.projection
+  Database
+    C_SuppInvoice_API
+  Event
+    C_NOTIFY_SUPP_INVOICE</pre>
+<p>The actual files and component structure depend on your Developer Studio project and implementation pattern.</p>
+<h3>Projection integration vs PL/SQL integration</h3>
+<table><tr><th>Projection</th><th>PL/SQL</th></tr><tr><td>Exposes APIs</td><td>Implements business logic</td></tr><tr><td>Uses REST/OData</td><td>Executes database-side operations</td></tr><tr><td>Can expose entities and actions</td><td>Can invoke supported database operations</td></tr><tr><td>External systems can call it</td><td>Used internally or through supported interfaces</td></tr><tr><td>Supports API metadata</td><td>Supports PL/SQL data processing</td></tr></table>
+<p>A common design is to expose a projection that invokes required business logic, rather than exposing internal database implementation details.</p>
+</section>
+
+<section class="chapter searchable" id="c22">
+<h2>22. Common integration scenarios in real projects</h2>
+<table><tr><th>Business requirement</th><th>Suggested approach</th></tr><tr><td>Import supplier master</td><td>REST API or IFS Connect</td></tr><tr><td>Import supplier invoices</td><td>REST API, IFS Connect or middleware</td></tr><tr><td>Export supplier payments</td><td>Event + IFS Connect</td></tr><tr><td>Import bank statements</td><td>File/SFTP integration</td></tr><tr><td>Synchronize employee data</td><td>REST API</td></tr><tr><td>Send invoice status</td><td>Event + REST/IFS Connect</td></tr><tr><td>Exchange large files</td><td>File/SFTP connector</td></tr><tr><td>Connect legacy SOAP application</td><td>SOAP + IFS Connect</td></tr><tr><td>Retrieve supplier information</td><td>REST GET</td></tr><tr><td>Create purchase orders</td><td>Projection API</td></tr><tr><td>Send external notifications</td><td>Event + outbound integration</td></tr><tr><td>Integrate multiple applications</td><td>Middleware + IFS APIs</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c23">
+<h2>23. Common integration problems and solutions</h2>
+<table><tr><th>Error / problem</th><th>Possible reason</th><th>What to check</th></tr>
+<tr><td>401 Unauthorized</td><td>Token problem</td><td>OAuth configuration</td></tr><tr><td>403 Forbidden</td><td>Missing permissions</td><td>API access and permission sets</td></tr><tr><td>404 Not Found</td><td>Incorrect endpoint</td><td>Projection URL and entity set</td></tr><tr><td>400 Bad Request</td><td>Incorrect payload</td><td>JSON properties and data types</td></tr><tr><td>415 Unsupported Media Type</td><td>Incorrect content type</td><td>HTTP headers</td></tr><tr><td>500 Internal Server Error</td><td>Server-side exception</td><td>IFS application logs</td></tr><tr><td>502 Bad Gateway</td><td>Upstream failure</td><td>Gateway and service health</td></tr><tr><td>504 Gateway Timeout</td><td>Long processing time</td><td>Query, paging and timeout</td></tr><tr><td>Message remains queued</td><td>Background processing issue</td><td>Batch Processor and message status</td></tr><tr><td>Message not routed</td><td>Incorrect routing configuration</td><td>Routing rules and addresses</td></tr><tr><td>No outbound message</td><td>Trigger or submission issue</td><td>Event and message creation</td></tr><tr><td>JSON parsing failure</td><td>Invalid JSON</td><td>Payload structure</td></tr><tr><td>XML transformation failure</td><td>Incorrect XSLT or XML</td><td>Transformer configuration</td></tr><tr><td>No running IFS Connect container</td><td>Connect runtime unavailable</td><td>Deployment and container health</td></tr><tr><td>Duplicate invoice</td><td>Missing duplicate prevention</td><td>External reference and transaction control</td></tr></table>
+<h3>No running IFS Connect container</h3>
+<pre>WARNING! There is no running IFS Connect container</pre>
+<p>This suggests the relevant IFS Connect runtime/container was not running or available when the operation was attempted. It does not necessarily mean the PL/SQL code or JSON payload is incorrect.</p>
+<ol><li>Check whether IFS Connect is deployed.</li><li>Check whether its container is running.</li><li>Check whether the environment completed the required deployment.</li><li>Check whether the message processor and associated services are healthy.</li><li>Check whether the required integration configuration exists.</li></ol>
+<p>In a managed cloud environment, involve the IFS administrator or service team if the runtime is unavailable.</p>
+</section>
+
+<section class="chapter searchable" id="c24">
+<h2>24. Important differences to remember</h2>
+<table><tr><th>Concept</th><th>Main responsibility</th></tr><tr><td>REST API</td><td>Communicate through HTTP requests</td></tr><tr><td>OData</td><td>Standardized way of exposing and querying data</td></tr><tr><td>Projection</td><td>Expose IFS business logic and data</td></tr><tr><td>IFS Connect</td><td>Manage integration messages and communication</td></tr><tr><td>Routing Rule</td><td>Decide where a message should go</td></tr><tr><td>Routing Address</td><td>Specify the destination</td></tr><tr><td>Transformer</td><td>Convert message formats</td></tr><tr><td>Transport Connector</td><td>Communicate through a particular protocol</td></tr><tr><td>SOAP</td><td>Structured XML-based web service messaging</td></tr><tr><td>Event</td><td>Detect a business occurrence</td></tr><tr><td>Event Action</td><td>Execute a configured action</td></tr><tr><td>PL/SQL integration</td><td>Execute database-side integration logic</td></tr><tr><td>Middleware</td><td>Coordinate communication between applications</td></tr><tr><td>OAuth</td><td>Secure API authorization</td></tr><tr><td>JSON / XML</td><td>Data exchange formats</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c25">
+<h2>25. Recommended learning path</h2>
+<ol>
+<li><strong>Integration fundamentals:</strong> inbound, outbound, synchronous, asynchronous, APIs, HTTP and JSON.</li>
+<li><strong>REST API and OData:</strong> HTTP methods, query parameters, projections, entity sets and API Explorer.</li>
+<li><strong>Projection development:</strong> entities, structures, actions, functions, CRUD operations and API exposure.</li>
+<li><strong>JSON and XML:</strong> JSON_OBJECT_T, JSON_TABLE, XMLTYPE, XMLTABLE and message transformation.</li>
+<li><strong>PL/SQL integration:</strong> REST sender APIs, response processing, exception handling and logging.</li>
+<li><strong>IFS Connect:</strong> transport connectors, Application Messages, routing rules, routing addresses and transformers.</li>
+<li><strong>Event-based integration:</strong> event definitions, conditions, event actions and outbound messaging.</li>
+<li><strong>Security:</strong> OAuth 2.0, client credentials, tokens, API authorization and secure credential management.</li>
+<li><strong>Complete projects:</strong> inbound invoice, outbound payment, supplier synchronization and file-based integrations.</li>
+</ol>
+</section>
+
+<section class="chapter searchable" id="c26">
+<h2>26. Practical projects to build</h2>
+<table><tr><th>Project</th><th>What you will learn</th></tr><tr><td>1. Fetch Supplier Details</td><td>REST GET, OData, JSON</td></tr><tr><td>2. Create Supplier</td><td>REST POST, projection</td></tr><tr><td>3. Update Supplier</td><td>PATCH, API permissions</td></tr><tr><td>4. Import Supplier Invoices</td><td>JSON parsing, PL/SQL, business logic</td></tr><tr><td>5. Export Supplier Payments</td><td>Outbound integration, IFS Connect</td></tr><tr><td>6. Import CSV Invoice Files</td><td>File connector, transformation</td></tr><tr><td>7. Send Rollback Notifications</td><td>Events, event actions, outbound messages</td></tr><tr><td>8. Integrate External SOAP API</td><td>SOAP, XML, WSDL</td></tr><tr><td>9. Build Invoice Middleware</td><td>API orchestration, mapping</td></tr><tr><td>10. Build a Retry Mechanism</td><td>Error handling, message monitoring</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c27">
+<h2>27. Official IFS documentation</h2>
+<p>Use the official IFS documentation portal and select the documentation version matching your environment. Useful topics to search include:</p>
+<ul><li>Integration Development – IFS Cloud</li><li>IFS Connect – Integration Broker</li><li>IFS Connect Architecture</li><li>Inbound Integrations Using IFS Connect</li><li>API Explorer Overview</li><li>Getting Started with REST APIs</li><li>IFS Cloud Integration Administration</li></ul>
+<p><a href="https://docs.ifs.com/" target="_blank" rel="noopener">Open IFS Documentation</a></p>
+<div class="note"><strong>Version note:</strong> Your work has involved IFS Cloud 24R1. Fundamentals remain useful across releases, but syntax, API availability, authentication configuration, connectors and deployment procedures should be checked against your installed release. Runtime and platform changes may affect integration configuration.</div>
+</section>
+
+
+<section class="chapter searchable" id="c29">
+<h2>29. Integration setup checklist – before writing code</h2>
+<p>Before developing an integration, identify the source system, target system, direction, data contract, security model, expected volume, response requirement and failure-handling approach. Do not begin by writing a PL/SQL call before confirming the endpoint and the supported IFS interface.</p>
+<h3>29.1 Collect the integration requirements</h3>
+<table><tr><th>Question</th><th>What you must establish</th></tr>
+<tr><td>What is the business purpose?</td><td>For example, create supplier invoices in IFS or export payment status.</td></tr>
+<tr><td>Which system is the source?</td><td>External application, IFS Cloud, file server or middleware.</td></tr>
+<tr><td>Which system is the target?</td><td>IFS Cloud or the external application.</td></tr>
+<tr><td>What is the direction?</td><td>Inbound, outbound or two-way.</td></tr>
+<tr><td>What triggers it?</td><td>API call, business event, scheduled task, file arrival or manual action.</td></tr>
+<tr><td>What is the volume?</td><td>Single record, batches, daily totals, peak volume and maximum payload size.</td></tr>
+<tr><td>What response is expected?</td><td>Immediate business result, accepted message ID or later status notification.</td></tr>
+<tr><td>How is identity verified?</td><td>OAuth client, certificate, service account or the supported method.</td></tr>
+<tr><td>What is the unique key?</td><td>External ID, source system + document number or another stable business key.</td></tr>
+<tr><td>Who supports failures?</td><td>Business owner, IFS administrator, integration developer and external-system owner.</td></tr></table>
+<h3>29.2 Prepare the technical details</h3>
+<ul>
+<li>IFS Cloud environment URL and release.</li>
+<li>API/projection name, entity set, action or function.</li>
+<li>API metadata or OpenAPI document.</li>
+<li>HTTP method, endpoint path, request schema and response schema.</li>
+<li>Authentication/token URL, client ID and approved scopes/audience.</li>
+<li>Required IFS permission sets and API access configuration.</li>
+<li>Network allow-list, certificates, proxy and firewall requirements, if applicable.</li>
+<li>Expected HTTP status codes and business error format.</li>
+<li>Timeout, retry, paging, duplicate prevention and monitoring approach.</li>
+</ul>
+<h3>29.3 Decide which integration pattern to use</h3>
+<table><tr><th>Requirement</th><th>Pattern to evaluate</th></tr>
+<tr><td>External system needs an immediate answer from IFS</td><td>IFS projection REST API.</td></tr>
+<tr><td>IFS needs to call an external REST API from a PL/SQL process</td><td>Supported REST sender capability, after confirming release-specific API and security configuration.</td></tr>
+<tr><td>Messages need routing, transformation and monitoring</td><td>IFS Connect.</td></tr>
+<tr><td>Large files need to be exchanged</td><td>Supported file/SFTP integration pattern.</td></tr>
+<tr><td>Several systems and APIs must be orchestrated</td><td>Middleware plus IFS APIs.</td></tr>
+<tr><td>Send a notification after a business event</td><td>Event plus an approved outbound integration mechanism.</td></tr></table>
+<div class="note"><strong>Important architecture rule:</strong> use supported public APIs and business logic. Do not insert or update standard IFS application tables directly to simulate an API operation.</div>
+<h3>29.4 Environment setup checklist</h3>
+<ol>
+<li>Confirm that the target IFS environment is available and deployed.</li>
+<li>Confirm the required projection/API is deployed and visible in API Explorer.</li>
+<li>Confirm the identity provider and OAuth client configuration with the IFS administrator.</li>
+<li>Assign only the permissions needed by the integration identity.</li>
+<li>Confirm that the integration endpoint can be reached from the caller's network/runtime.</li>
+<li>Configure secrets and certificates in an approved secure store or supported configuration area.</li>
+<li>Prepare a non-production test identity and test data.</li>
+<li>Set up logging, monitoring, error ownership and support procedures.</li>
+<li>Run positive, negative, duplicate, timeout and volume tests before production.</li>
+</ol>
+</section>
+
+<section class="chapter searchable" id="c30">
+<h2>30. Configure OAuth and API access</h2>
+<p>OAuth configuration differs by IFS Cloud release, identity-provider setup and deployment. The following is the end-to-end checklist and conceptual client-credentials flow. Ask the IFS identity/security administrator to configure or approve the client; do not assume every tenant uses identical URLs, scopes or audience values.</p>
+<h3>30.1 Information required from the administrator</h3>
+<table><tr><th>Item</th><th>Description</th></tr>
+<tr><td>Token endpoint</td><td>Identity-provider URL that issues access tokens.</td></tr>
+<tr><td>Client ID</td><td>Identifier assigned to the integration application.</td></tr>
+<tr><td>Client secret or certificate</td><td>Credential used to authenticate the client; protect it.</td></tr>
+<tr><td>Grant type</td><td>For server-to-server calls, client credentials may be appropriate if supported.</td></tr>
+<tr><td>Scope / audience / resource</td><td>Values required by the identity provider and IFS API configuration.</td></tr>
+<tr><td>API permissions</td><td>Permissions that allow the identity to call the required projection operations.</td></tr>
+<tr><td>Token lifetime</td><td>How long the access token remains valid.</td></tr></table>
+<h3>30.2 Request a token – generic OAuth example</h3>
+<p>This is a generic OAuth 2.0 client-credentials example. The exact form fields, scope, audience, client authentication method and token endpoint must match the configuration provided for your IFS environment.</p>
+<pre>POST https://identity.example.com/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials
+&client_id=YOUR_CLIENT_ID
+&client_secret=YOUR_CLIENT_SECRET
+&scope=YOUR_APPROVED_SCOPE</pre>
+<p>Illustrative token response:</p>
+<pre>{
+  "access_token": "eyJ...token-value",
+  "token_type": "Bearer",
+  "expires_in": 3600
+}</pre>
+<h3>30.3 Call the IFS API with the token</h3>
+<pre>GET https://ifs.example.com/main/ifsapplications/projection/v1/SupplierHandling.svc/Suppliers?$top=5
+Authorization: Bearer ACCESS_TOKEN
+Accept: application/json</pre>
+<h3>30.4 Verify permissions separately from authentication</h3>
+<ol><li>Obtain a token successfully.</li><li>Call a simple GET endpoint that the identity should be allowed to read.</li><li>Call the required operation using the intended API identity.</li><li>If the response is 401, investigate token validity, issuer, audience and authentication setup.</li><li>If the response is 403, investigate permissions and API authorization.</li></ol>
+<h3>30.5 Security rules</h3>
+<ul><li>Never hardcode client secrets, passwords or bearer tokens in PL/SQL source, projection files, client code or Git.</li><li>Do not print tokens into DBMS_OUTPUT, application messages or debug logs.</li><li>Use TLS/HTTPS and validate certificates.</li><li>Use a dedicated integration identity and least-privilege access.</li><li>Rotate credentials according to organizational policy.</li><li>Do not reuse a personal user account for unattended production integration unless explicitly approved.</li></ul>
+</section>
+
+<section class="chapter searchable" id="c31">
+<h2>31. Build and test a projection API in IFS Cloud</h2>
+<p>A projection is the API contract through which a client can access exposed IFS functionality. The actual entity and projection syntax depends on the IFS Cloud release and the development model used by your project. Treat the following as a development sequence and illustrative syntax, not a complete deployable component.</p>
+<h3>31.1 Development sequence</h3>
+<ol>
+<li>Identify the business object and standard IFS public API that owns the business operation.</li>
+<li>Decide whether a standard projection already exposes the required operation. Reuse it when it meets the requirement.</li>
+<li>If a custom API is required, create the entity/model and its implementation using the supported Developer Studio pattern.</li>
+<li>Define keys, attributes, data types, mandatory fields and relationships.</li>
+<li>Implement business operations through supported application logic or public APIs.</li>
+<li>Create the projection and expose only the required entity sets, functions or actions.</li>
+<li>Configure authorization and permissions.</li>
+<li>Build, deploy and verify the component in a non-production environment.</li>
+<li>Open API Explorer and inspect the generated API metadata.</li>
+<li>Test GET/POST/action calls using an authorized identity.</li>
+</ol>
+<h3>31.2 Example of an API contract</h3>
+<p>Suppose an integration must submit an external invoice reference for validation. The API contract could contain an action with inputs such as Company, SupplierId, InvoiceNo and ExternalReference, and return a validation status and message.</p>
+<pre>Illustrative request:
+{
+  "Company": "100",
+  "SupplierId": "SUP100",
+  "InvoiceNo": "INV-EXT-1001",
+  "ExternalReference": "EXT-90001"
+}
+
+Illustrative response:
+{
+  "Valid": true,
+  "Message": "Invoice reference passed validation"
+}</pre>
+<h3>31.3 What to verify in API Explorer</h3>
+<ul><li>Projection/service name and service root URL.</li><li>Entity set and entity key structure.</li><li>Property names, types, nullability and mandatory values.</li><li>Navigation properties and supported $expand behavior.</li><li>Available actions and functions, including parameter names.</li><li>Request and response content types.</li><li>Authorization requirements.</li><li>OpenAPI specification and metadata document.</li></ul>
+<h3>31.4 Test a GET call</h3>
+<pre>GET /Suppliers?$select=SupplierId,Name&$top=10
+Authorization: Bearer ACCESS_TOKEN
+Accept: application/json</pre>
+<h3>31.5 Test a create/update operation</h3>
+<p>Use the exact operation and payload generated by the API metadata. Do not assume that every projection supports generic CRUD or that a business object can be created with only a few visible properties. IFS business operations may require additional attributes, child records, validations or an action call.</p>
+<div class="note">Do not copy a guessed projection declaration into a production component. The generated API metadata and the syntax templates for your exact IFS Cloud release are authoritative.</div>
+</section>
+
+<section class="chapter searchable" id="c32">
+<h2>32. Fetch data from an external REST API using PL/SQL</h2>
+<p>This chapter explains the complete data-handling sequence: prepare endpoint → authenticate → send request → receive HTTP response → check status → parse JSON → validate fields → use the values → log outcome. In IFS Cloud, use the supported IFS REST sender API/configuration for your release. The exact overload of <code>Plsql_Rest_Sender_API.Call_Rest_EndPoint_Json</code> must be verified in the installed environment; do not assume an argument list from an example written for another release.</p>
+<h3>32.1 First test the external API outside IFS</h3>
+<p>Before writing PL/SQL, test the external endpoint with an approved API client such as Postman or an equivalent tool. Confirm the URL, method, headers, authentication, sample response, status codes and timeout behavior. This separates external API problems from IFS implementation problems.</p>
+<h3>32.2 Example response to fetch</h3>
+<pre>{
+  "status": "SUCCESS",
+  "data": {
+    "invoice_id": "EXT-INV-1001",
+    "supplier_id": "SUP100",
+    "invoice_no": "INV-1001",
+    "amount": 12500.75,
+    "currency": "INR",
+    "is_approved": true
+  }
+}</pre>
+<h3>32.3 Generic PL/SQL parsing example – after response is in a CLOB</h3>
+<p>The following code demonstrates how to read and handle a JSON response already stored in a CLOB. It does not make the HTTP call; it focuses on extracting values safely.</p>
+<pre>DECLARE
+   l_response       CLOB;
+   l_root           JSON_OBJECT_T;
+   l_data           JSON_OBJECT_T;
+
+   l_status         VARCHAR2(30);
+   l_invoice_id     VARCHAR2(100);
+   l_supplier_id    VARCHAR2(50);
+   l_invoice_no     VARCHAR2(50);
+   l_amount         NUMBER;
+   l_currency       VARCHAR2(3);
+   l_is_approved    BOOLEAN;
+BEGIN
+   l_response := '{
+     "status":"SUCCESS",
+     "data":{
+       "invoice_id":"EXT-INV-1001",
+       "supplier_id":"SUP100",
+       "invoice_no":"INV-1001",
+       "amount":12500.75,
+       "currency":"INR",
+       "is_approved":true
+     }
+   }';
+
+   l_root := JSON_OBJECT_T.PARSE(l_response);
+
+   l_status := l_root.GET_STRING('status');
+
+   IF l_root.HAS('data')
+      AND l_root.GET('data').IS_OBJECT
+   THEN
+      l_data := l_root.GET_OBJECT('data');
+
+      l_invoice_id  := l_data.GET_STRING('invoice_id');
+      l_supplier_id := l_data.GET_STRING('supplier_id');
+      l_invoice_no  := l_data.GET_STRING('invoice_no');
+      l_amount      := l_data.GET_NUMBER('amount');
+      l_currency    := l_data.GET_STRING('currency');
+      l_is_approved := l_data.GET_BOOLEAN('is_approved');
+   ELSE
+      RAISE_APPLICATION_ERROR(
+         -20001,
+         'Response does not contain a data object'
+      );
+   END IF;
+
+   DBMS_OUTPUT.PUT_LINE('Status: ' || l_status);
+   DBMS_OUTPUT.PUT_LINE('External ID: ' || l_invoice_id);
+   DBMS_OUTPUT.PUT_LINE('Supplier: ' || l_supplier_id);
+   DBMS_OUTPUT.PUT_LINE('Invoice: ' || l_invoice_no);
+   DBMS_OUTPUT.PUT_LINE('Amount: ' || TO_CHAR(l_amount));
+   DBMS_OUTPUT.PUT_LINE('Currency: ' || l_currency);
+   DBMS_OUTPUT.PUT_LINE(
+      'Approved: ' ||
+      CASE WHEN l_is_approved THEN 'YES' ELSE 'NO' END
+   );
+END;
+/</pre>
+<p>For production, handle missing properties and JSON nulls explicitly. JSON object getters may raise errors when a property is missing or has an incompatible type. Check property existence and validate the value before using it.</p>
+<h3>32.4 Extract arrays with JSON_TABLE</h3>
+<p>For a response containing multiple invoice lines, JSON_TABLE can convert JSON array elements into relational rows.</p>
+<pre>SELECT jt.line_no,
+       jt.description,
+       jt.quantity,
+       jt.unit_price
+FROM JSON_TABLE(
+   :P_RESPONSE,
+   '$.invoice_lines[*]'
+   COLUMNS (
+      line_no      NUMBER        PATH '$.line_no',
+      description  VARCHAR2(500) PATH '$.description',
+      quantity     NUMBER        PATH '$.quantity',
+      unit_price   NUMBER        PATH '$.unit_price'
+   )
+) jt;</pre>
+<h3>32.5 Handling dates and numbers</h3>
+<p>Do not rely on session-dependent implicit conversions. If the API sends an ISO date string, convert it using an explicit format model after validating the expected format.</p>
+<pre>l_invoice_date :=
+   TO_DATE(
+      l_date_text,
+      'YYYY-MM-DD'
+   );
+
+-- For an ISO timestamp with a timezone,
+-- use a matching TIMESTAMP WITH TIME ZONE
+-- format model instead of DATE conversion.</pre>
+<p>For monetary values, confirm decimal separator, currency precision and rounding rules. Avoid converting a number through a locale-dependent string unless the format is explicitly controlled.</p>
+<h3>32.6 Where should fetched values go?</h3>
+<table><tr><th>Use case</th><th>Handling</th></tr><tr><td>Display a value to a user</td><td>Return it through a suitable projection/client response.</td></tr><tr><td>Use it in business logic</td><td>Assign to correctly typed PL/SQL variables and validate it.</td></tr><tr><td>Process many records</td><td>Parse rows and process them in a controlled batch.</td></tr><tr><td>Need traceability/retry</td><td>Store the external reference and processing status in an approved staging/log table.</td></tr><tr><td>Create or update IFS business data</td><td>Call supported IFS business logic/public APIs, not direct table DML.</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c33">
+<h2>33. Handle the REST response, validate values and manage failures</h2>
+<p>Receiving HTTP 200 does not automatically mean the business operation succeeded. The response may contain a business-level failure, missing fields, invalid values or a warning. Handle transport status and business status separately.</p>
+<h3>33.1 Recommended processing sequence</h3>
+<div class="flow"><span>HTTP response</span><b>→</b><span>Check HTTP status</span><b>→</b><span>Check response body</span><b>→</b><span>Parse JSON</span><b>→</b><span>Validate required values</span><b>→</b><span>Business processing</span><b>→</b><span>Log result</span></div>
+<h3>33.2 Validate required values</h3>
+<pre>IF l_status IS NULL OR l_status <> 'SUCCESS' THEN
+   RAISE_APPLICATION_ERROR(
+      -20002,
+      'External API did not return SUCCESS'
+   );
+END IF;
+
+IF l_invoice_id IS NULL THEN
+   RAISE_APPLICATION_ERROR(
+      -20003,
+      'External invoice ID is missing'
+   );
+END IF;
+
+IF l_supplier_id IS NULL THEN
+   RAISE_APPLICATION_ERROR(
+      -20004,
+      'Supplier ID is missing'
+   );
+END IF;
+
+IF l_amount IS NULL OR l_amount <= 0 THEN
+   RAISE_APPLICATION_ERROR(
+      -20005,
+      'Invoice amount must be greater than zero'
+   );
+END IF;
+
+IF l_currency IS NULL OR LENGTH(l_currency) <> 3 THEN
+   RAISE_APPLICATION_ERROR(
+      -20006,
+      'Currency code is invalid'
+   );
+END IF;
+
+IF NOT l_is_approved THEN
+   RAISE_APPLICATION_ERROR(
+      -20007,
+      'Invoice is not approved by the source system'
+   );
+END IF;</pre>
+<h3>33.3 Separate transport errors from business errors</h3>
+<table><tr><th>Failure category</th><th>Example</th><th>Typical response</th></tr><tr><td>Transport</td><td>DNS failure, connection refused, TLS error</td><td>Check network, endpoint, certificate and runtime.</td></tr><tr><td>Authentication</td><td>401 or expired token</td><td>Correct token acquisition and renew credentials safely.</td></tr><tr><td>Authorization</td><td>403</td><td>Correct API permissions.</td></tr><tr><td>Request contract</td><td>400 or 415</td><td>Correct method, headers and payload.</td></tr><tr><td>Timeout</td><td>408 or 504</td><td>Investigate response time, paging and retry safety.</td></tr><tr><td>Business validation</td><td>Supplier blocked or invoice rejected</td><td>Record the business error; do not blindly retry.</td></tr><tr><td>Parsing</td><td>Malformed JSON or wrong data type</td><td>Preserve safe diagnostics and correct the contract.</td></tr></table>
+<h3>33.4 PL/SQL exception handling pattern</h3>
+<pre>DECLARE
+   l_response CLOB;
+   l_status   PLS_INTEGER;
+BEGIN
+   -- 1. Make the configured REST request.
+   -- 2. Capture HTTP status and response body.
+   -- 3. Check HTTP status.
+   -- 4. Parse and validate the JSON.
+   -- 5. Execute supported IFS business logic.
+
+   IF l_status < 200 OR l_status >= 300 THEN
+      RAISE_APPLICATION_ERROR(
+         -20010,
+         'External service returned HTTP status ' ||
+         TO_CHAR(l_status)
+      );
+   END IF;
+
+EXCEPTION
+   WHEN JSON_VALUE_ERROR THEN
+      -- Record a parsing/type error without logging secrets.
+      RAISE_APPLICATION_ERROR(
+         -20011,
+         'Could not read the external JSON response'
+      );
+   WHEN OTHERS THEN
+      -- Persist an appropriate error record using
+      -- the project's approved logging mechanism.
+      RAISE;
+END;
+/</pre>
+<p>This is a control-flow template. The actual HTTP status and response variables must be populated by the specific REST API overload used in your IFS release.</p>
+<h3>33.5 Retry only when it is safe</h3>
+<ul><li>Retry temporary network failures, selected 5xx responses and throttling according to an agreed policy.</li><li>Do not automatically retry invalid payloads, missing suppliers or other permanent business validation failures.</li><li>For POST/create operations, use an idempotency key or a reliable external-reference uniqueness check before retrying.</li><li>Use bounded retries and increasing delays; do not create an endless retry loop.</li><li>Record attempt count, last error, next retry time and final status.</li></ul>
+<h3>33.6 Example status lifecycle</h3>
+<table><tr><th>Status</th><th>Meaning</th></tr><tr><td>RECEIVED</td><td>Response/message received from source.</td></tr><tr><td>PARSED</td><td>Payload structure was read successfully.</td></tr><tr><td>VALIDATED</td><td>Required values passed validation.</td></tr><tr><td>PROCESSING</td><td>IFS business operation is running.</td></tr><tr><td>SUCCESS</td><td>Business operation completed.</td></tr><tr><td>RETRY_PENDING</td><td>Temporary failure eligible for retry.</td></tr><tr><td>FAILED</td><td>Permanent or exhausted failure.</td></tr></table>
+</section>
+
+<section class="chapter searchable" id="c34">
+<h2>34. IFS Connect setup walkthrough</h2>
+<p>IFS Connect setup is environment- and release-dependent. This checklist describes the configuration objects and order to understand. The exact fields and available connector types must be verified in your IFS Cloud administration UI and documentation.</p>
+<h3>34.1 Before configuration</h3>
+<ul><li>Confirm IFS Connect runtime/container is deployed and healthy.</li><li>Confirm the required transport connector is available in the environment.</li><li>Obtain destination host, port, path, credentials/certificate and firewall requirements from the external-system owner.</li><li>Agree on message format, message type, routing criteria and destination.</li><li>Agree on synchronous/asynchronous behavior, acknowledgements and error handling.</li></ul>
+<h3>34.2 Typical outbound configuration sequence</h3>
+<ol><li><strong>Prepare the message:</strong> define the payload and message identity/type.</li><li><strong>Configure the destination:</strong> create or select the appropriate sender/transport configuration.</li><li><strong>Configure the routing address:</strong> define the destination endpoint or target interface supported by the connector.</li><li><strong>Configure the routing rule:</strong> define which messages should use the address and any applicable conditions.</li><li><strong>Configure transformation:</strong> map source XML/JSON to the destination contract if required.</li><li><strong>Connect the trigger:</strong> submit the message from supported application logic, an event action or another supported integration source.</li><li><strong>Test:</strong> send a non-production test message and verify delivery.</li><li><strong>Monitor:</strong> inspect the Application Message and related error information.</li></ol>
+<h3>34.3 Typical inbound configuration sequence</h3>
+<ol><li>Obtain the source system protocol and connection details.</li><li>Configure the supported reader/receiver endpoint or transport.</li><li>Configure authentication and network access.</li><li>Define message identification and routing criteria.</li><li>Configure routing address to the intended IFS processing interface.</li><li>Configure any required transformation.</li><li>Send a test message from the source system.</li><li>Verify that the message is received, routed and processed.</li></ol>
+<h3>34.4 How to investigate a failed Application Message</h3>
+<ol><li>Open Application Messages and search by message ID, date, sender or status.</li><li>Open the message and inspect the status and error text.</li><li>Inspect the payload structure and confirm it matches the expected message contract.</li><li>Check which routing rule matched and which routing address was selected.</li><li>Check connector configuration, destination availability and credentials.</li><li>Check transformation errors and required fields.</li><li>Check the target projection or PL/SQL/business logic error.</li><li>Correct the root cause, then reprocess only if doing so is safe and will not duplicate business data.</li></ol>
+<div class="note"><strong>Runtime warning:</strong> If you see “There is no running IFS Connect container”, first verify the Connect runtime/container and deployment health. A routing-rule change or payload change will not fix an unavailable runtime.</div>
+</section>
+
+<section class="chapter searchable" id="c35">
+<h2>35. Inbound API: receive data in IFS and handle it</h2>
+<p>This section covers the opposite direction from the external REST fetch example: an external application sends a request to an IFS projection. The projection is the API boundary; its implementation should validate the input and invoke supported IFS business logic.</p>
+<h3>35.1 Example inbound request</h3>
+<pre>POST /C_SupplierInvoiceHandling.svc/ValidateExternalInvoice
+Authorization: Bearer ACCESS_TOKEN
+Content-Type: application/json
+Accept: application/json
+
+{
+  "Company": "100",
+  "SupplierId": "SUP100",
+  "InvoiceNo": "EXT-INV-1001",
+  "ExternalReference": "EXT-90001"
+}</pre>
+<p>The path and action name above are examples only. Use the real service root, action name, parameter names and payload structure from your deployed projection's API metadata.</p>
+<h3>35.2 Processing responsibilities</h3>
+<ol><li>Authenticate the caller and authorize access to the operation.</li><li>Deserialize the request using the projection's generated contract.</li><li>Validate mandatory fields and data types.</li><li>Validate business rules, such as supplier status and company access.</li><li>Check the external reference to prevent duplicate processing.</li><li>Call supported IFS business logic/public APIs.</li><li>Return a meaningful response with a success result or validation error.</li><li>Log correlation ID, external reference and processing result without exposing secrets.</li></ol>
+<h3>35.3 Example response contract</h3>
+<pre>{
+  "Success": true,
+  "ExternalReference": "EXT-90001",
+  "InvoiceReference": "IFS-INV-20001",
+  "Message": "Invoice accepted"
+}</pre>
+<h3>35.4 Important design choices</h3>
+<ul><li>Use a projection action for a business operation when that matches the IFS development pattern.</li><li>Do not expose internal tables or unrestricted database operations as an API.</li><li>Return stable error codes/messages that the external system can interpret.</li><li>Use a correlation ID to trace one request across systems.</li><li>Decide whether the response means “accepted” or “fully processed”; do not use these meanings interchangeably.</li><li>For long-running work, consider an asynchronous acknowledgement and a separate status query/notification.</li></ul>
+</section>
+
+<section class="chapter searchable" id="c36">
+<h2>36. Production readiness, testing and deployment</h2>
+<h3>36.1 Test cases to prepare</h3>
+<table><tr><th>Test</th><th>Expected result</th></tr><tr><td>Valid request</td><td>Business operation succeeds and reference is returned.</td></tr><tr><td>Missing mandatory field</td><td>Clear validation error; no partial business record.</td></tr><tr><td>Invalid data type</td><td>Request rejected safely.</td></tr><tr><td>Unknown supplier</td><td>Business validation failure.</td></tr><tr><td>Expired token</td><td>Authentication failure handled without leaking credentials.</td></tr><tr><td>Insufficient permission</td><td>Authorization failure.</td></tr><tr><td>Duplicate external reference</td><td>No duplicate business record.</td></tr><tr><td>External API unavailable</td><td>Controlled failure or bounded retry.</td></tr><tr><td>Malformed JSON</td><td>Parsing error logged safely.</td></tr><tr><td>Large response</td><td>Paging/batching works within resource limits.</td></tr><tr><td>Timeout during create</td><td>Check whether the remote operation committed before retrying.</td></tr></table>
+<h3>36.2 Deployment checklist</h3>
+<ol><li>Build and deploy custom model, projection and PL/SQL components to the target environment.</li><li>Confirm that the projection appears in API Explorer.</li><li>Apply the correct permission configuration for the integration identity.</li><li>Configure environment-specific endpoint URLs and secrets outside source code.</li><li>Configure IFS Connect readers, senders, routing rules, addresses and transformers where used.</li><li>Confirm events and event actions are enabled and correctly filtered where used.</li><li>Verify runtime/container health and scheduled processing services.</li><li>Run smoke tests and end-to-end tests in the target environment.</li><li>Confirm monitoring, support ownership and rollback/recovery procedure.</li></ol>
+<h3>36.3 Production support information</h3>
+<p>For each integration, document the business owner, technical owner, source and target, environment, endpoint, authentication owner, message type, schedule/trigger, expected volume, retry policy, log location, alerting, recovery steps and external support contact.</p>
+<h3>36.4 Final architecture checklist</h3>
+<ul><li>Is the integration using supported IFS APIs?</li><li>Is the API identity least-privileged?</li><li>Are secrets protected?</li><li>Are payloads validated before business processing?</li><li>Are duplicate requests safe?</li><li>Are transport and business failures separated?</li><li>Are retries bounded and idempotent?</li><li>Can support teams trace a request end to end?</li><li>Has the integration been tested under realistic volume?</li><li>Does the implementation match the installed IFS Cloud release?</li></ul>
+</section>
+
+<section class="chapter searchable" id="c28">
+<h2>28. Integration interview questions</h2>
+<ol>
+<li>What is integration in IFS Cloud?</li><li>What is the difference between inbound and outbound integration?</li><li>What is synchronous and asynchronous integration?</li><li>What is the difference between REST and SOAP?</li><li>What is OData?</li><li>What is a projection?</li><li>What is the purpose of API Explorer?</li><li>What are GET, POST, PUT, PATCH and DELETE?</li><li>What is the difference between JSON and XML?</li><li>What is IFS Connect?</li><li>What is a transport connector?</li><li>What is a routing rule?</li><li>What is a routing address?</li><li>What is a transformer?</li><li>What is an Application Message?</li><li>What is a Connect Reader?</li><li>What is a SOAP Gateway?</li><li>What is the difference between IFS Connect and IFS Connectivity?</li><li>How can PL/SQL communicate with an external REST API?</li><li>What is the purpose of Plsql_Rest_Sender_API?</li><li>What is OAuth 2.0?</li><li>What is the difference between authentication and authorization?</li><li>How do you prevent duplicate invoice creation?</li><li>How do you troubleshoot a failed Application Message?</li><li>How do you implement retry logic?</li><li>How do you integrate an external SFTP server?</li><li>How do you trigger outbound integration using an IFS event?</li><li>What is the role of middleware?</li><li>How do you handle a 504 Gateway Timeout?</li><li>Why should direct database inserts be avoided during standard IFS business integration?</li>
+</ol>
+</section>
+
+<section class="intro searchable">
+<h2>Recommended focus areas</h2>
+<p>For practical IFS technical development, give particular attention to these five areas:</p>
+<div class="grid">
+<div class="tile"><strong>Projection + REST API</strong>Understand how to expose and consume IFS APIs.</div>
+<div class="tile"><strong>IFS Connect</strong>Understand routing, messages, connectors and transformers.</div>
+<div class="tile"><strong>PL/SQL + REST</strong>Practise calling external APIs and processing JSON responses.</div>
+<div class="tile"><strong>Event + IFS Connect</strong>Learn how to automatically send business information to external applications.</div>
+<div class="tile"><strong>Troubleshooting</strong>Investigate failed messages, authentication errors and timeouts.</div>
+</div>
+<p>The most valuable practical exercise is to complete a supplier invoice integration end to end: external API communication, JSON parsing, staging, invoice creation, duplicate prevention, error handling and logging.</p>
+<div class="callout"><strong>Technical note:</strong> Code examples are educational. Where marked illustrative, adapt them to the exact IFS Cloud release, projection metadata, supported public APIs, security configuration and deployment model in your environment.</div>
+</section>
+</main>
+</div>
+<footer>IFS Cloud Integration — Technical Learning Guide · Use the search box to filter topics · Print this page to save a PDF</footer>
+<script>
+const search=document.getElementById('search');
+const sections=[...document.querySelectorAll('.searchable')];
+const links=[...document.querySelectorAll('#nav a')];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ sections.forEach(s=>s.classList.toggle('hidden',q && !s.innerText.toLowerCase().includes(q)));
+ links.forEach(a=>{
+   const target=document.querySelector(a.getAttribute('href'));
+   a.classList.toggle('hidden',q && (!target || !target.innerText.toLowerCase().includes(q)));
+ });
+});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }
+ });
+},{rootMargin:'-15% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
